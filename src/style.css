@@ -230,7 +230,7 @@ h3{
 
   #collections {
     width: 100vw;
-    height: 140px;
+    height: 110px;
     display: flex;
     align-items: start;
    flex-wrap: nowrap;
@@ -242,6 +242,7 @@ h3{
     overflow-x: scroll; 
     overflow-y: hidden;
     order: 2;
+    padding-bottom: 15px;
    
   
   }
@@ -254,7 +255,7 @@ h3{
     align-items: center;
    
    width: 100px;
-   height: 120px;
+   height: 100px;
     
     margin: 5px 8px;
     transition: box-shadow 0.3s;
@@ -661,4 +662,23 @@ font-size: 9px;
   height: 100px;
 
 }
+}
+
+@media all and (max-width: 386px) {
+
+  #options button{
+  width: 27%;
+  height: 130px;
+  
+ 
+}
+#collections{
+  height: 100px;
+  padding-bottom: 10px;
+}
+.collections button{
+  height: 90%;
+  
+}
+  
 }
