@@ -28,7 +28,7 @@ export default async function show3d(id: number) {
       () => {
         fetch(`https://traumwerkdesign.de/api/getProductConfig/${id}`)
       .then((res) => res.json())
-      .then((data) => {
+      .then(async (data) => {
         const variants = data.data.variants[0].model_link;
         const a = data.data.variants[0].alloys[0].layer;
         const b = data.data.variants[0].alloys[0].label;
@@ -40,11 +40,16 @@ export default async function show3d(id: number) {
         const c = data.data.variants[0].stoneconfigs[0].layer;
     
         const d = data.data.variants[0].stoneconfigs[0].hash;
+        console.log(d);
+        let asa= await (await fetch(`https://traumwerkdesign.de/api/getStones/${d}`)).json();
+      
+        
+        
       
       
        ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(
           c,
-          getDiamondUrl("diamond")
+          getDiamondUrl(asa.data[0].type)
           
         );
         const e = configurations1[0].stone_configs[1].name;
