@@ -1,15 +1,15 @@
 import { getMaterialUrl } from "../viewer/Shared";
 
 export default function Alloys(categoryName: string, label: string) {
-  let image="";
+  let image = "";
   if (label.includes("Yellow Gold")) {
     image = "yellowgold.png";
-} else if (label.includes("White Gold")) {
+  } else if (label.includes("White Gold")) {
     image = "whitegold.png";
-} else if (label.includes("Rose Gold")) {
+  } else if (label.includes("Rose Gold")) {
     image = "rosegold.png";
-}
-const cleanedLabel = label.replace(/^\d+\s*[-\s]*/, '');
+  }
+  const cleanedLabel = label.replace(/^\d+\s*[-\s]*/, "");
 
   let temp = document.createElement("template");
   const html = /*html*/ `<div class="alloy">
@@ -23,23 +23,35 @@ const cleanedLabel = label.replace(/^\d+\s*[-\s]*/, '');
   const AlloysButton = temp.content.firstElementChild as HTMLElement;
 
   AlloysButton.addEventListener("click", () => {
-    console.log(categoryName[0],cleanedLabel)
+    console.log(categoryName[0], cleanedLabel);
     handleClickAlloy(AlloysButton, categoryName[0], cleanedLabel);
-    
   });
 
+  
   return AlloysButton;
+  
 }
+
+
 
 let currentSelectedAlloys: HTMLElement | null = null;
 
-function handleClickAlloy(clickedAlloy: HTMLElement, categoryName: string, name: string) {
+function handleClickAlloy(
+  clickedAlloy: HTMLElement,
+  categoryName: string,
+  name: string
+) {
   if (currentSelectedAlloys) {
     currentSelectedAlloys.style.color = "#777777";
-    currentSelectedAlloys.querySelector(".alloy-image")?.classList.remove("rounded-border");
+    currentSelectedAlloys
+      .querySelector(".alloy-image")
+      ?.classList.remove("rounded-border");
   }
 
-  (window as any).materialPresetsPlugin.apply(categoryName, getMaterialUrl(name));
+  (window as any).materialPresetsPlugin.apply(
+    categoryName,
+    getMaterialUrl(name)
+  );
   clickedAlloy.style.color = "black";
   clickedAlloy.querySelector(".alloy-image")!.classList.add("rounded-border");
 

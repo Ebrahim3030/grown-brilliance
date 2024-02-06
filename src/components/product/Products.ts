@@ -1,6 +1,6 @@
 import Variants from "./Variants";
 import { setupViewer } from "../viewer/Viewer";
-import { Scene, ViewerApp } from "webgi";
+
 import Diamond from "./Diamond";
 import StoneConfig from "./StoneConfig";
 
@@ -55,6 +55,12 @@ export default function Option(
     renderMetals(metals);
     renderStones(stones);
   });
+  const firstCaratButton = document.querySelector(".caratName")as HTMLElement ;
+  if (firstCaratButton) {
+      firstCaratButton.style.fontWeight = "bold";
+      firstCaratButton.style.borderWidth = "2px";
+      currentSelectedCarat = firstCaratButton; // Update the currentSelectedCarat
+  }
 
   function renderMetals(metals: any[]) {
     const variantsContainer = document.getElementById("variant")!;

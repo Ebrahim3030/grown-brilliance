@@ -21,43 +21,38 @@ export default function Variants(name: any, image: any, alloys: any[]) {
     const alloyContainer = document.getElementById("ProductOptions")!;
     alloyContainer.innerHTML = "";
 
-    alloys.forEach(innerArray => {
-      innerArray.forEach((obj:any) => {
-         
+    alloys.forEach((innerArray) => {
+      innerArray.forEach((obj: any) => {
+        const alloyElement = Alloys(name, obj.label);
+        alloyContainer.appendChild(alloyElement);
 
-          const alloyElement=Alloys(name,obj.label)
-          alloyContainer.appendChild(alloyElement);
       });
-  });
+    });
 
-  
-
-    
-
-    
-      
- 
-    alloyContainer.appendChild(Close())
-
-
-
-
+    alloyContainer.appendChild(Close());
   }
+  function applyStylesToFirstAlloysButton() {
+    const firstAlloysButton = document.querySelector(".alloy") as HTMLElement;
+    if (firstAlloysButton) {
+        firstAlloysButton.style.color = "black";
+        firstAlloysButton.querySelector(".alloy-image")?.classList.add("rounded-border");
+        currentSelectedAlloys = firstAlloysButton;
+    }
+}
+applyStylesToFirstAlloysButton();
 
   return variantButton;
 }
-export  function Close() {
+export function Close() {
   let temp = document.createElement("template");
   const html = /*html*/ `
   <img id="CloseProduct"  src="./Union (4).png"/>`;
   temp.innerHTML = html.trim();
   const closeButton = temp.content.firstElementChild as HTMLElement;
 
- closeButton.addEventListener('click',()=>{
-  document.getElementById("ProductOptions")!.style.display = "none";
- 
-
- })
+  closeButton.addEventListener("click", () => {
+    document.getElementById("ProductOptions")!.style.display = "none";
+  });
 
   return closeButton;
 }
