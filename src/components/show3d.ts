@@ -40,7 +40,7 @@ export default async function show3d(id: number) {
         const c = data.data.variants[0].stoneconfigs[0].layer;
     
         const d = data.data.variants[0].stoneconfigs[0].hash;
-        console.log(d);
+       
         let asa= await (await fetch(`https://traumwerkdesign.de/api/getStones/${d}`)).json();
       
         
@@ -52,12 +52,12 @@ export default async function show3d(id: number) {
           getDiamondUrl(asa.data[0].type)
           
         );
-        const e = configurations1[0].stone_configs[1].name;
+        // const e = configurations1[0].stone_configs[1].name;
 
-        ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(
-          e,
-          getDiamondUrl(d)
-        );
+        // ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(
+        //   e,
+        //   getDiamondUrl(d)
+        // );
 
 
       })
