@@ -1,11 +1,21 @@
 import { getMaterialUrl } from "../viewer/Shared";
 
-export default function Alloys(categoryName: string, image: string, name: string) {
+export default function Alloys(categoryName: string, label: string) {
+  let image="";
+  if (label.includes("Yellow Gold")) {
+    image = "yellowgold.png";
+} else if (label.includes("White Gold")) {
+    image = "whitegold.png";
+} else if (label.includes("Rose Gold")) {
+    image = "rosegold.png";
+}
+const cleanedLabel = label.replace(/^\d+\s*[-\s]*/, '');
+
   let temp = document.createElement("template");
   const html = /*html*/ `<div class="alloy">
     <img src="./${image}" class="alloy-image"/>
     <div>
-      ${name}
+      ${cleanedLabel}
     </div>
   </div>`;
   const trimmedHtml = html.trim();
@@ -13,7 +23,9 @@ export default function Alloys(categoryName: string, image: string, name: string
   const AlloysButton = temp.content.firstElementChild as HTMLElement;
 
   AlloysButton.addEventListener("click", () => {
-    handleClickAlloy(AlloysButton, categoryName, name);
+    console.log(categoryName[0],cleanedLabel)
+    handleClickAlloy(AlloysButton, categoryName[0], cleanedLabel);
+    
   });
 
   return AlloysButton;

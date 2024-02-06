@@ -1,4 +1,4 @@
-export default function DiamondDetails(scale: string, colour: string, clarity: string, cut: string, polish: string, symmetry: string) {
+export default function DiamondDetails(scale: string, colour: string, clarity: string, cut: string, polish: string, symmetry: string,image:string) {
     let temp = document.createElement("template");
     const html = /*html*/ `<div id="diamond-details" >
       
@@ -43,7 +43,7 @@ export default function DiamondDetails(scale: string, colour: string, clarity: s
             
             diamondDetails.innerHTML = `<div class="showPicture" style="display: block;">
                 <img class="CloseDetails"  src="./Union (4).png"/>
-                <img src="./silver-details.png" class="detailsImage">
+                <img src="./${image}" class="detailsImage">
             </div>`;
 
            

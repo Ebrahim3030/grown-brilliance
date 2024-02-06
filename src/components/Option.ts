@@ -1,6 +1,6 @@
 import show3d from "./show3d";
 
-export default function Option(name: string, image: string,type:string) {
+export default function Option(name: string, image: string,type:string,id:number) {
     let temp = document.createElement("template");
     const html = /*html*/ `<button class="option-button" >
         <img src="/${image}" style="width: 100%; height: 70%; object-fit: cover; border-radius: 12px;">
@@ -15,7 +15,7 @@ export default function Option(name: string, image: string,type:string) {
 
     // poping up the 3d div when button clicked
     optionButton.addEventListener('click', () => {
-        const show3dComponent = show3d();
+        show3d(id);
       
         document.getElementById("canvas-div")!.style.visibility="visible"
         

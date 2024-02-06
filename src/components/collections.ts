@@ -34,7 +34,7 @@ export default function Collections(collectionName: string, image: string, optio
     
       optionsContainer.innerHTML = '';
       options.forEach((option: any) => {
-        const optionElement = Option(option.name, option.image, option.type);
+        const optionElement = Option(option.name, option.image_link, option.description,option.id);
         optionsContainer.appendChild(optionElement);
      
     } )

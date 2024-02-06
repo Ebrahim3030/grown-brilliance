@@ -14,15 +14,15 @@ export function getMaterialUrl(name: string) {
 
   export function getDiamondUrl(name: string) {
     switch (name) {
-      case "Ruby":
+      case "ruby":
         return "/materials/gem/ruby-1.dmat";
-      case "Diamond":
+      case "diamond":
         return "/materials/gem/diamond-white-1.dmat";
-      case "Yellow Sapphire":
+      case "yellow sapphire":
         return "/materials/gem/sapphire-yellow.dmat";
-      case "Emerland":
+      case "emerland":
         return "/materials/gem/emerald-1.dmat";
-      case "Sapphire":
+      case "sapphire":
         return "/materials/gem/sapphire-1.dmat";
     }
   

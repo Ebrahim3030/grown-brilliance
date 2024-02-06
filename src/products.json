@@ -10,7 +10,7 @@
       {
         "id": 155,
         "art_no": 3456,
-        "name": "Metal 01",
+        "name": "Metal01",
         "image": "Group.png",
         "alloys": [
           {
@@ -33,12 +33,12 @@
       {
         "position": "left",
         "config": "c8a171ab6d6c1a1eda7c1a34fcbd78f2a1908a12",
-        "name": "Gem 02",
+        "name": "Gem01",
         "image": "Union (2).png",
         "stonesOptions": [
           {
             "image": "ruby.png",
-            "name": "Ruby",
+            "name": "ruby",
             "details": [
               {
                 "scale": "0.44ct",

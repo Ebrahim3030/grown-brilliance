@@ -2,7 +2,22 @@ import { MaterialPresetPlugin } from "../viewer/MaterialPresetPlugin";
 import { getDiamondUrl } from "../viewer/Shared";
 import DiamondDetails from "./DiamondDetails";
 
-export default function StonesOptiones(image: string, categoryName: string, name: string, details: any[]) {
+export default function StonesOptiones( categoryName: string, name: string, details: any[]) {
+  let image="";
+  if (name=="diamond") {
+    image = "silver.png";
+} else if (name=="ruby") {
+    image = "ruby.png";
+} else if (name=="yellow sapphire") {
+    image = "yellow.png";
+} else if (name=="emerland") {
+  image = "green.png";
+} else if (name=="sapphire") {
+  image = "blue.png";
+}
+else{
+  image = "silver.png";
+}
   let temp = document.createElement("template");
   const html = /*html*/ `<div class="stones-options" >
     
@@ -49,15 +64,21 @@ function renderStoneDetails(details: any[]) {
   detailsContainer.innerHTML = "";
   detailsContainer.style.display = "flex";
 
-  details.forEach((detail) => {
+  details.forEach((innerDetail) => {
+    innerDetail.forEach((element:any) => {
+         
     const detailElement = DiamondDetails(
-      detail.scale,
-      detail.colour,
-      detail.clarity,
-      detail.cut,
-      detail.polish,
-      detail.symmetry
+      element.weight,
+      element.color,
+      element.clarity,
+      element.cut,
+      element.polish,
+      element.symmetry,
+      element.image_link
     );
     detailsContainer.appendChild(detailElement);
   });
+   
+    });
+
 }

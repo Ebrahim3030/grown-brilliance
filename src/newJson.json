@@ -1,0 +1,248 @@
+{
+    "status": "success",
+    "data": {
+        "id": 8,
+        "collection_id": 1,
+        "art_no": "CR022",
+        "name": "CR022 Solitaire Ring ",
+        "description": "Solitaire Ring with 6 Prongs Simple",
+        "image_link": null,
+        "measurements": "1.9mm Width",
+        "sort_order": 0,
+        "active": 1,
+        "preview_active": 1,
+        "created_at": null,
+        "updated_at": null,
+        "variants": [
+            {
+                "id": 2,
+                "art_no": "CR022-0.05",
+                "name": "0.05ct",
+                "model_link": "https://traumwerkdesign.de/models/CR0220_a4225a182a.glb",
+                "alloys": [
+                    {
+                        "label": "585 Yellow Gold",
+                        "name": "585gy",
+                        "layer": "Metal01"
+                    },{
+                        "label": "585 White Gold",
+                        "name": "585gy",
+                        "layer": "Metal01"
+                    }
+                ],
+                "stoneconfigs": [
+                    {
+                        "position": "Oben",
+                        "layer": "Gem01",
+                        "hash": "7f1bf6643dcb71eb399f0cbb614ffbbd14d80d3e"
+                    },
+                    {
+                        "position": "left",
+                        "layer": "Gem01",
+                        "hash": "7f1bf6643dcb71eb399f0cbb614ffbbd14d80d3e"
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "art_no": "CR022-0.10",
+                "name": "0.10ct",
+                "model_link": "https://traumwerkdesign.de/models/CR0220_ca31d6b7f4.glb",
+                "alloys": [
+                    {
+                        "label": "585 Yellow Gold",
+                        "name": "585gy",
+                        "layer": "Metal01"
+                    }
+                ],
+                "stoneconfigs": [
+                    {
+                        "position": "Oben",
+                        "layer": "Gem01",
+                        "hash": "7f1bf6643dcb71eb399f0cbb614ffbbd14d80d3e"
+                    }
+                ]
+            },
+            {
+                "id": 4,
+                "art_no": "CR022-0.15",
+                "name": "0.15ct",
+                "model_link": "https://traumwerkdesign.de/models/CR0220_3ebec61459.glb",
+                "alloys": [
+                    {
+                        "label": "585 Yellow Gold",
+                        "name": "585gy",
+                        "layer": "Metal01"
+                    }
+                ],
+                "stoneconfigs": [
+                    {
+                        "position": "Oben",
+                        "layer": "Gem01",
+                        "hash": "7f1bf6643dcb71eb399f0cbb614ffbbd14d80d3e"
+                    }
+                ]
+            },
+            {
+                "id": 5,
+                "art_no": "CR022-0.25",
+                "name": "0.25ct",
+                "model_link": "https://traumwerkdesign.de/models/CR0220_ffead6a3de.glb",
+                "alloys": [
+                    {
+                        "label": "585 Yellow Gold",
+                        "name": "585gy",
+                        "layer": "Metal01"
+                    }
+                ],
+                "stoneconfigs": [
+                    {
+                        "position": "Oben",
+                        "layer": "Gem01",
+                        "hash": "7f1bf6643dcb71eb399f0cbb614ffbbd14d80d3e"
+                    }
+                ]
+            },
+            {
+                "id": 6,
+                "art_no": "CR022-0.35",
+                "name": "0.35ct",
+                "model_link": "https://traumwerkdesign.de/models/CR0220_1b0c1f9892.glb",
+                "alloys": [
+                    {
+                        "label": "585 Yellow Gold",
+                        "name": "585gy",
+                        "layer": "Metal01"
+                    }
+                ],
+                "stoneconfigs": [
+                    {
+                        "position": "Oben",
+                        "layer": "Gem01",
+                        "hash": "7f1bf6643dcb71eb399f0cbb614ffbbd14d80d3e"
+                    }
+                ]
+            },
+            {
+                "id": 7,
+                "art_no": "CR022-0.50",
+                "name": "0.50ct",
+                "model_link": "https://traumwerkdesign.de/models/CR0220_2f37035c2a.glb",
+                "alloys": [
+                    {
+                        "label": "585 Yellow Gold",
+                        "name": "585gy",
+                        "layer": "Metal01"
+                    }
+                ],
+                "stoneconfigs": [
+                    {
+                        "position": "Oben",
+                        "layer": "Gem01",
+                        "hash": "6204d45431a4dc38692526cd6cdf166ecf667d0b"
+                    }
+                ]
+            },
+            {
+                "id": 8,
+                "art_no": "CR022-0.75",
+                "name": "0.75ct",
+                "model_link": "https://traumwerkdesign.de/models/CR0220_be0a0ffa1e.glb",
+                "alloys": [
+                    {
+                        "label": "585 Yellow Gold",
+                        "name": "585gy",
+                        "layer": "Metal01"
+                    }
+                ],
+                "stoneconfigs": [
+                    {
+                        "position": "Oben",
+                        "layer": "Gem01",
+                        "hash": "1275a573c49b7c95800189a1233e523c16d6d3ec"
+                    }
+                ]
+            },
+            {
+                "id": 9,
+                "art_no": "CR022-1.00",
+                "name": "1.00ct",
+                "model_link": "https://traumwerkdesign.de/models/CR0221_144c932b9f.glb",
+                "alloys": [
+                    {
+                        "label": "585 Yellow Gold",
+                        "name": "585gy",
+                        "layer": "Metal01"
+                    }
+                ],
+                "stoneconfigs": [
+                    {
+                        "position": "Oben",
+                        "layer": "Gem01",
+                        "hash": "1275a573c49b7c95800189a1233e523c16d6d3ec"
+                    }
+                ]
+            },
+            {
+                "id": 10,
+                "art_no": "CR022-1.50",
+                "name": "1.50ct",
+                "model_link": "https://traumwerkdesign.de/models/CR0221_df8cf89170.glb",
+                "alloys": [
+                    {
+                        "label": "585 Yellow Gold",
+                        "name": "585gy",
+                        "layer": "Metal01"
+                    }
+                ],
+                "stoneconfigs": [
+                    {
+                        "position": "Oben",
+                        "layer": "Gem01",
+                        "hash": "1275a573c49b7c95800189a1233e523c16d6d3ec"
+                    }
+                ]
+            },
+            {
+                "id": 11,
+                "art_no": "CR022-2.00",
+                "name": "2.00ct",
+                "model_link": "https://traumwerkdesign.de/models/CR0222_636e445c26.glb",
+                "alloys": [
+                    {
+                        "label": "585 Yellow Gold",
+                        "name": "585gy",
+                        "layer": "Metal01"
+                    }
+                ],
+                "stoneconfigs": [
+                    {
+                        "position": "Oben",
+                        "layer": "Gem01",
+                        "hash": "1275a573c49b7c95800189a1233e523c16d6d3ec"
+                    }
+                ]
+            },
+            {
+                "id": 12,
+                "art_no": "TestVariante",
+                "name": "12345",
+                "model_link": "https://traumwerkdesign.de/models/random_b3c3e8d2a7.glb",
+                "alloys": [
+                    {
+                        "label": "585 White Gold",
+                        "name": "585gw",
+                        "layer": "Testlayer 1"
+                    }
+                ],
+                "stoneconfigs": [
+                    {
+                        "position": "Rechts",
+                        "layer": "Layer 1234",
+                        "hash": "0a180d08d8ec28983801fe0b71403af8e0a47378"
+                    }
+                ]
+            }
+        ]
+    }
+}

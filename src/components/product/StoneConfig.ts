@@ -1,10 +1,10 @@
 import StonesOptions from "./StonesOptions";
 
-export default function StoneConfig(image: string, name: string, stonesOptions: any[]) {
+export default function StoneConfig(name: string, stonesOptions: any[]) {
   let temp = document.createElement("template");
   const html = /*html*/ `<div style="cursor:pointer;margin:0 12px"  >
     
-    <img src="./${image}"/>
+    <img src="./Union (3).png"/>
     
     
      
@@ -26,10 +26,32 @@ export default function StoneConfig(image: string, name: string, stonesOptions: 
     const alloyContainer = document.getElementById("ProductOptions")!;
     alloyContainer.innerHTML = "";
 
-    alloys.forEach((alloy) => {
-      const alloyElement = StonesOptions(alloy.image, name, alloy.name, alloy.details);
-      alloyContainer.appendChild(alloyElement);
+
+    const a: Record<string, Alloy[]> = {};
+    interface Alloy {
+      type: string;
+     
+    }
+   alloys.forEach((alloy:Alloy) => {
+        if (a[alloy.type]) {
+            a[alloy.type].push(alloy);
+        } else {
+            a[alloy.type] = [];
+            a[alloy.type].push(alloy);
+        }
     });
+    const b=Object.keys(a)
+    const c=Object.values(a)
+  
+    
+  b.forEach(element=>{
+  
+    const alloyElement = StonesOptions( name, element, c);
+    alloyContainer.appendChild(alloyElement);
+    
+  })
+
+   
 
     alloyContainer.appendChild(Close())
   }

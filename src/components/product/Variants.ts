@@ -1,10 +1,10 @@
 import Alloys from "./Alloys";
 
-export default function Variants(name: string, image: string, alloys: any[]) {
+export default function Variants(name: any, image: any, alloys: any[]) {
   let temp = document.createElement("template");
   const html = /*html*/ `
     <div style="cursor:pointer; margin:0 12px">
-      <img src="./${image}" />
+      <img src="./Group.png">
     </div>`;
   temp.innerHTML = html.trim();
   const variantButton = temp.content.firstElementChild as HTMLElement;
@@ -21,12 +21,22 @@ export default function Variants(name: string, image: string, alloys: any[]) {
     const alloyContainer = document.getElementById("ProductOptions")!;
     alloyContainer.innerHTML = "";
 
-    alloys.forEach((alloy) => {
-      const alloyElement = Alloys(name, alloy.image, alloy.name);
+    alloys.forEach(innerArray => {
+      innerArray.forEach((obj:any) => {
+         
 
-      alloyContainer.appendChild(alloyElement);
+          const alloyElement=Alloys(name,obj.label)
+          alloyContainer.appendChild(alloyElement);
+      });
+  });
+
+  
+
+    
+
+    
       
-    });
+ 
     alloyContainer.appendChild(Close())
 
 
