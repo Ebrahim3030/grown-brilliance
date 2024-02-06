@@ -1,6 +1,6 @@
 import Collections from "./components/collections";
 import show3d from "./components/show3d";
-import configurations from './myJson.json';
+
 
 
 
