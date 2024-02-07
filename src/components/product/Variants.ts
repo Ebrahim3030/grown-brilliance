@@ -31,15 +31,7 @@ export default function Variants(name: any, image: any, alloys: any[]) {
 
     alloyContainer.appendChild(Close());
   }
-  function applyStylesToFirstAlloysButton() {
-    const firstAlloysButton = document.querySelector(".alloy") as HTMLElement;
-    if (firstAlloysButton) {
-        firstAlloysButton.style.color = "black";
-        firstAlloysButton.querySelector(".alloy-image")?.classList.add("rounded-border");
-        currentSelectedAlloys = firstAlloysButton;
-    }
-}
-applyStylesToFirstAlloysButton();
+
 
   return variantButton;
 }

@@ -1,6 +1,14 @@
-export default function DiamondDetails(scale: string, colour: string, clarity: string, cut: string, polish: string, symmetry: string,image:string) {
-    let temp = document.createElement("template");
-    const html = /*html*/ `<div id="diamond-details" >
+export default function DiamondDetails(
+  scale: string,
+  colour: string,
+  clarity: string,
+  cut: string,
+  polish: string,
+  symmetry: string,
+  image: string
+) {
+  let temp = document.createElement("template");
+  const html = /*html*/ `<div id="diamond-details" >
       
         <h2 style="color:#52807E">
             ${scale}
@@ -30,34 +38,31 @@ export default function DiamondDetails(scale: string, colour: string, clarity: s
        
     </div>`;
 
-    html.trim();
-    temp.innerHTML = html;
-    const diamondDetails = temp.content.firstElementChild as HTMLElement;
+  html.trim();
+  temp.innerHTML = html;
+  const diamondDetails = temp.content.firstElementChild as HTMLElement;
 
-    const originalContent = diamondDetails.innerHTML;
+  const originalContent = diamondDetails.innerHTML;
 
-    
-    function setupEventListeners() {
-        const showPictureLink = diamondDetails.querySelector("#pic") as HTMLElement;
-        showPictureLink.addEventListener("click", () => { 
-            
-            diamondDetails.innerHTML = `<div class="showPicture" style="display: block;">
+  function setupEventListeners() {
+    const showPictureLink = diamondDetails.querySelector("#pic") as HTMLElement;
+    showPictureLink.addEventListener("click", () => {
+      diamondDetails.innerHTML = `<div class="showPicture" style="display: block;">
                 <img class="CloseDetails"  src="./Union (4).png"/>
                 <img src="./${image}" class="detailsImage">
             </div>`;
 
-           
-            const closeDetails = diamondDetails.querySelector(".CloseDetails") as HTMLElement;
-            closeDetails.addEventListener("click", () => {
-                
-                diamondDetails.innerHTML = originalContent;
-                setupEventListeners();
-            });
-        });
-    }
+      const closeDetails = diamondDetails.querySelector(
+        ".CloseDetails"
+      ) as HTMLElement;
+      closeDetails.addEventListener("click", () => {
+        diamondDetails.innerHTML = originalContent;
+        setupEventListeners();
+      });
+    });
+  }
 
-  
-    setupEventListeners();
+  setupEventListeners();
 
-    return diamondDetails;
+  return diamondDetails;
 }

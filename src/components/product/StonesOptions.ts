@@ -2,22 +2,25 @@ import { MaterialPresetPlugin } from "../viewer/MaterialPresetPlugin";
 import { getDiamondUrl } from "../viewer/Shared";
 import DiamondDetails from "./DiamondDetails";
 
-export default function StonesOptiones( categoryName: string, name: string, details: any[]) {
-  let image="";
-  if (name=="diamond") {
+export default function StonesOptiones(
+  categoryName: string,
+  name: string,
+  details: any[]
+) {
+  let image = "";
+  if (name == "diamond") {
     image = "silver.png";
-} else if (name=="ruby") {
+  } else if (name == "ruby") {
     image = "ruby.png";
-} else if (name=="yellow sapphire") {
+  } else if (name == "yellow sapphire") {
     image = "yellow.png";
-} else if (name=="emerland") {
-  image = "green.png";
-} else if (name=="sapphire") {
-  image = "blue.png";
-}
-else{
-  image = "silver.png";
-}
+  } else if (name == "emerland") {
+    image = "green.png";
+  } else if (name == "sapphire") {
+    image = "blue.png";
+  } else {
+    image = "silver.png";
+  }
   let temp = document.createElement("template");
   const html = /*html*/ `<div class="stones-options" >
     
@@ -40,24 +43,32 @@ else{
 
 let currentSelectedStonesOptiones: HTMLElement | null = null;
 
-function handleStonesOptionesClick(clickedStonesOptiones: HTMLElement, categoryName: string, name: string) {
+function handleStonesOptionesClick(
+  clickedStonesOptiones: HTMLElement,
+  categoryName: string,
+  name: string
+) {
   if (currentSelectedStonesOptiones) {
     currentSelectedStonesOptiones.style.color = "#777777";
     currentSelectedStonesOptiones.style.boxShadow = "none";
-    currentSelectedStonesOptiones.querySelector(".stones-option-image")?.classList.remove("rounded-border");
+    currentSelectedStonesOptiones
+      .querySelector(".stones-option-image")
+      ?.classList.remove("rounded-border");
   }
 
   clickedStonesOptiones.style.color = "black";
   clickedStonesOptiones.style.boxShadow = "your-shadow-style"; // Add your desired shadow style
 
-  ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(categoryName, getDiamondUrl(name));
-  clickedStonesOptiones.querySelector(".stones-option-image")?.classList.add("rounded-border");
+  ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(
+    categoryName,
+    getDiamondUrl(name)
+  );
+  clickedStonesOptiones
+    .querySelector(".stones-option-image")
+    ?.classList.add("rounded-border");
 
   currentSelectedStonesOptiones = clickedStonesOptiones;
 }
-
-
-
 
 function renderStoneDetails(details: any[]) {
   const detailsContainer = document.getElementById("details")!;
@@ -65,20 +76,17 @@ function renderStoneDetails(details: any[]) {
   detailsContainer.style.display = "flex";
 
   details.forEach((innerDetail) => {
-    innerDetail.forEach((element:any) => {
-         
-    const detailElement = DiamondDetails(
-      element.weight,
-      element.color,
-      element.clarity,
-      element.cut,
-      element.polish,
-      element.symmetry,
-      element.image_link
-    );
-    detailsContainer.appendChild(detailElement);
-  });
-   
+    innerDetail.forEach((element: any) => {
+      const detailElement = DiamondDetails(
+        element.weight,
+        element.color,
+        element.clarity,
+        element.cut,
+        element.polish,
+        element.symmetry,
+        element.image_link
+      );
+      detailsContainer.appendChild(detailElement);
     });
-
+  });
 }

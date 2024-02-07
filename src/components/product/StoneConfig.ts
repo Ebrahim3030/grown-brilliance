@@ -26,49 +26,42 @@ export default function StoneConfig(name: string, stonesOptions: any[]) {
     const alloyContainer = document.getElementById("ProductOptions")!;
     alloyContainer.innerHTML = "";
 
-
     const a: Record<string, Alloy[]> = {};
     interface Alloy {
       type: string;
-     
     }
-   alloys.forEach((alloy:Alloy) => {
-        if (a[alloy.type]) {
-            a[alloy.type].push(alloy);
-        } else {
-            a[alloy.type] = [];
-            a[alloy.type].push(alloy);
-        }
+    alloys.forEach((alloy: Alloy) => {
+      if (a[alloy.type]) {
+        a[alloy.type].push(alloy);
+      } else {
+        a[alloy.type] = [];
+        a[alloy.type].push(alloy);
+      }
     });
-    const b=Object.keys(a)
-    const c=Object.values(a)
-  
-    
-  b.forEach(element=>{
-  
-    const alloyElement = StonesOptions( name, element, c);
-    alloyContainer.appendChild(alloyElement);
-    
-  })
+    const b = Object.keys(a);
+    const c = Object.values(a);
 
-   
+    b.forEach((element) => {
+      const alloyElement = StonesOptions(name, element, c);
+      alloyContainer.appendChild(alloyElement);
+    });
 
-    alloyContainer.appendChild(Close())
+    alloyContainer.appendChild(Close());
   }
 
   return stonesButton;
 }
-export  function Close() {
+export function Close() {
   let temp = document.createElement("template");
   const html = /*html*/ `
   <img id="CloseProduct"  src="./Union (4).png"/>`;
   temp.innerHTML = html.trim();
   const closeButton = temp.content.firstElementChild as HTMLElement;
 
- closeButton.addEventListener('click',()=>{
-  document.getElementById("ProductOptions")!.style.display = "none";
-  document.getElementById("details")!.style.display = "none";
- })
+  closeButton.addEventListener("click", () => {
+    document.getElementById("ProductOptions")!.style.display = "none";
+    document.getElementById("details")!.style.display = "none";
+  });
 
   return closeButton;
 }

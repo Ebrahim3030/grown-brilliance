@@ -59,7 +59,7 @@ export default function Option(
   if (firstCaratButton) {
       firstCaratButton.style.fontWeight = "bold";
       firstCaratButton.style.borderWidth = "2px";
-      currentSelectedCarat = firstCaratButton; // Update the currentSelectedCarat
+      currentSelectedCarat = firstCaratButton; 
   }
 
   function renderMetals(metals: any[]) {

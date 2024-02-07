@@ -1,8 +1,7 @@
-import configurations1 from "../products.json";
-import data from "../newJson.json";
+
 import Products from "./product/Products";
 import { setupViewer } from "./viewer/Viewer";
-// import ProductConfig from "./product/ProductConfig";
+
 import { Scene, ViewerApp } from "webgi";
 import { MaterialPresetPlugin } from "./viewer/MaterialPresetPlugin";
 import { getDiamondUrl, getMaterialUrl } from "./viewer/Shared";
