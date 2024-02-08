@@ -1,7 +1,7 @@
 import Variants from "./Variants";
 import { setupViewer } from "../viewer/Viewer";
 
-import Diamond from "./Diamond";
+
 import StoneConfig from "./StoneConfig";
 
 export default function Option(
@@ -12,7 +12,7 @@ export default function Option(
 ) {
   const caratRegex = /\b\d+(\.\d+)?ct\b/;
   const matchedCarat = caratName.match(caratRegex);
-  const displayCarat = matchedCarat ? matchedCarat[0] : "Unknown Carat";
+  const displayCarat = matchedCarat ? matchedCarat[0] : "null";
 
   let temp = document.createElement("template");
   const html = /*html*/ `<button class="caratName" >
@@ -26,6 +26,7 @@ export default function Option(
   const caratButton = temp.content.firstElementChild as HTMLElement;
 
   caratButton.addEventListener("click", async (): Promise<any> => {
+     
     handleClickCarat(caratButton);
 
     const canvas = document.getElementById(

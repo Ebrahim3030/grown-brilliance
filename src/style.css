@@ -436,7 +436,11 @@ details {
   
  
 }
+#carat{
+  cursor: pointer;
+}
 .caratName{
+ 
   display: flex;
   justify-content: center;
   align-items: center;
@@ -449,6 +453,9 @@ details {
   border-color: gray;
   height: 30px;
   margin: 0 5px;
+  font-weight: bold;
+  font-size: 20px;
+
   
 
 

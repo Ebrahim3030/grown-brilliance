@@ -57,6 +57,8 @@ export default async function show3d(id: number) {
         //   e,
         //   getDiamondUrl(d)
         // );
+      
+        
 
 
       })
@@ -80,17 +82,53 @@ fetch(`https://traumwerkdesign.de/api/getProductConfig/${id}`)
 
   const closeButton = show3dComponent.querySelector(
     ".close-button"
-  ) as HTMLElement;
-  closeButton.addEventListener("click", () => {
+  ) as any;
+
+  if (closeButton['eventListenerAdded']) {
+    closeButton.removeEventListener("click", closeButton['eventHandler']);
+  }
+  const closeHandler = () => {
     document.getElementById("variant")!.innerHTML = "";
     document.getElementById("stones")!.innerHTML = "";
+    document.getElementById("ProductOptions")!.style.display = "none";
     show3dComponent.style.visibility = "hidden";
-  });
+    clearScene();
+  };
+
+  closeButton.addEventListener("click", closeHandler);
+  closeButton['eventListenerAdded'] = true;
+  closeButton['eventHandler'] = closeHandler;
+  const clearScene = () => {
+    const viewer = (window as any).webgiViewer;
+    console.log("clearing scene");
+    viewer!.scene.modelRoot.children.forEach((model: any) => {
+      // @ts-ignore
+      model?.dispose?.();
+    });
+    viewer?.scene.disposeSceneModels();
+
+    //materials
+    // const manager = viewer?.getManager();
+    // if (!manager) return;
+    // for (const material of manager!.materials!.getAllMaterials()) {
+    //   if ((material as any).isDiamondMaterial) {
+    //     material.dispose();
+    //   }
+    // }
+
+    // viewer?.getPluginByType<any>("Diamond")?.disposeAllCacheMaps();
+  };
  
 
-  const showCarat = document.getElementById("carat") as HTMLElement;
-  showCarat.addEventListener("click", () => {
+  const showCarat = document.getElementById("carat") as any;
+  if (showCarat['eventListenerAdded']) {
+    showCarat.removeEventListener("click", showCarat['eventHandler']);
+  }
+  const caratHandler = () => {
+    console.log("carat is clicked");
+    console.log("carat is clicked")
     document.getElementById("ProductOptions")!.innerHTML=""
+    document.getElementById("ProductOptions")!.style.display = "flex";
     fetch(`https://traumwerkdesign.de/api/getProductConfig/${id}`)
       .then((res) => res.json())
       .then((data) => {
@@ -124,7 +162,11 @@ fetch(`https://traumwerkdesign.de/api/getProductConfig/${id}`)
     document.getElementById("ProductOptions")!.style.display = "flex";
     const alloyContainer = document.getElementById("ProductOptions")!;
     alloyContainer.innerHTML = "";
-  });
+  };
+  showCarat.addEventListener("click", caratHandler);
+  showCarat['eventListenerAdded'] = true;
+  showCarat['eventHandler'] = caratHandler;
+
   function renderDiamonds() {
     const DiamondsContainer = document.getElementById("diamond")!;
     DiamondsContainer.addEventListener("click", () => {
@@ -151,31 +193,12 @@ export function Close() {
   const closeButton = temp.content.firstElementChild as HTMLElement;
 
   closeButton.addEventListener("click", () => {
-    clearScene()
+ 
     document.getElementById("ProductOptions")!.style.display = "none";
     document.getElementById("ProductOptions")!.innerHTML=""
   });
   
-  const clearScene = () => {
-    const viewer = (window as any).webgiViewer;
-    console.log("clearing scene");
-    viewer!.scene.modelRoot.children.forEach((model: any) => {
-      // @ts-ignore
-      model?.dispose?.();
-    });
-    viewer?.scene.disposeSceneModels();
-
-    //materials
-    // const manager = viewer?.getManager();
-    // if (!manager) return;
-    // for (const material of manager!.materials!.getAllMaterials()) {
-    //   if ((material as any).isDiamondMaterial) {
-    //     material.dispose();
-    //   }
-    // }
-
-    // viewer?.getPluginByType<any>("Diamond")?.disposeAllCacheMaps();
-  };
+ 
 
   return closeButton;
 }

@@ -23,7 +23,7 @@ export default function Alloys(categoryName: string, label: string) {
   const AlloysButton = temp.content.firstElementChild as HTMLElement;
 
   AlloysButton.addEventListener("click", () => {
-    console.log(categoryName[0], cleanedLabel);
+
     handleClickAlloy(AlloysButton, categoryName[0], cleanedLabel);
   });
 
