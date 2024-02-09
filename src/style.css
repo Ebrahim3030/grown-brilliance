@@ -1,5 +1,3 @@
-@import url('https://fonts.cdnfonts.com/css/neue-haas-grotesk-display-pro');
-
 body{
   display: block;
   margin: 0;
@@ -11,306 +9,59 @@ body{
   overflow: hidden;
   height: 100dvh;
 
-  
-  
-}
-
-
-#header{
-display: flex;
-align-items: center;
-justify-content: space-between;
-
-width: 100%;
-height: 170px;
-position: fixed;
-margin-top: -10px;
-z-index: 2;
 
 
 }
-#header img{
-  
-  padding: 40px 100px 0 65px;
-  cursor: pointer;
-}
-h1{
-  color:#473a3a;
-  
-  margin: 10px 0 10px 70px;
-  font-size: 20px;
-
-  
-}
-h3{
-  color:#7a6f6f;
- 
-  margin: 175px 0 0 50px;
-  font-size: 20px;
-  font-size: 10px;
-  cursor: pointer;
-}
-
 
 #container {
   display: flex;
-  
-  
- 
-  align-items: flex-start; 
+  align-items: flex-start;
   overflow: hidden;
   height: 100%;
- 
-}
-
-#collections {
- 
-  width: 220px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-left: 16px;
-  flex-direction: row; 
-  
-  
- height: 100%;
-  overflow-y: scroll;
-}
-#collections::-webkit-scrollbar {
-  width: 2px;
- 
-}
-
-#collections::-webkit-scrollbar-thumb {
-  background-color: rgb(122, 112, 112);
-  border-radius: 5px;
-}
-
-#collections::-webkit-scrollbar-track {
-  background-color: rgb(34, 30, 30);
-}
-.collection-button {
-  background-color: rgba(255, 255, 255, 0.5);
-  display: flex;
-  flex-direction: column;
-  cursor: pointer;
-  padding: 4px;
-  align-items: center;
-  width: 150px;
-  height: 160px;
-  border: 2px solid transparent;
-  border-radius: 8px;
-  margin-top: 10px;
-  margin-bottom: 50px;
-  transition: box-shadow 0.3s;
-}
-
-.collection-button:hover {
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-.collection-button:active {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-.collection-button.clicked {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-}
-
-
-#options {
-  flex: 1;
-  height: 100%;
-  display: flex;
-  column-gap: 40px;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  align-content: flex-start;
-  
-  overflow-y: auto;
-  
-}
-#options::-webkit-scrollbar {
-  width: 10px;
-}
-
-#options::-webkit-scrollbar-thumb {
-  background-color: #776464;
-  border-radius: 5px;
-}
-
-#options::-webkit-scrollbar-track {
-  background-color: #ddd;
 }
 
 #Willkommen {
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-  margin-top: 80px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 100%;
+    max-height: 100%;
 }
-#options button{
- background-color: rgba(255, 255, 255, 0.5);
-  display: flex;
-   cursor: pointer;
-
-  flex-direction: column;
-  align-items: center;
-  width: 190px;
-  height: 250px;
-  border-radius: 8px;
-  border:none ;
-  margin: 5px 0 40px 3px;
-  transition: box-shadow 0.2s;
-}
-#options button:hover{
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-#options button:active{
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-}
-
 
 
 @media all and (max-width: 600px) {
-  #header{
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    
-    width: 100%;
-    height: 80px;
-    position: fixed;
-    margin-top: 10px;
-   
-    z-index: 3;
-    background-color: transparent;
-    
-    
-    }
-  
-  .chl{
-    position: absolute;
-    right: -30px;
-    top:-10px;
-    width: 80px;
-    height: 20px;
-   
-  }
-  .logo{
-   position: absolute;
-   left: -20px;
-   top: -20px;
-    
-    height: 50px;
-    
-   
-  }
-  #Willkommen{
-    width:80%;
-  }
-  h1{
-    position: absolute;
-    bottom: 0;
-    right: 160px;
-    display: none;
-  
-    
-  }
-  h3{
-   display: none;
-  }
- 
+
   #container {
     display: flex;
     flex-direction: column;
-    row-gap: 20px;
     align-items: center;
     overflow: hidden;
   }
 
-  #collections {
-    width: 100vw;
-    height: 110px;
-    display: flex;
-    align-items: start;
-   flex-wrap: nowrap;
-    
-    justify-content: start;
-    margin: 0 0 0 0 ;
-    flex-direction: row;
-    column-gap: 5px;
-    overflow-x: scroll; 
-    overflow-y: hidden;
-    order: 2;
-    padding-bottom: 15px;
-   
-  
-  }
-  .collection-button {
-   flex-shrink:0 ;
-    display: flex;
-   
-    cursor: pointer;
-    
-    align-items: center;
-   
-   width: 100px;
-   height: 100px;
-    
-    margin: 5px 8px;
-    transition: box-shadow 0.3s;
-  }
-
-
-
-  
-  
   #collections::-webkit-scrollbar {
-    width: 2px; 
+    width: 2px;
     height: 5px;
   }
-  
+
   #collections::-webkit-scrollbar-thumb {
     width: 2px; /* Adjust this property to control the width of the scrollbar */
     background-color: #8a2424;
     border-radius: 5px;
   }
-  
+
   #collections::-webkit-scrollbar-track {
     background-color: #b4b2b2;
   }
 
-  
-  #options {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    column-gap: 20px;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    align-content: flex-start;
-    
-    overflow-y: auto;
-    order: 1;
-    z-index: 1;
-    margin-top: 90px;
-    
-  }
-  #options button{
-    background-color: rgba(255, 255, 255, 0.5);
-     display: flex;
-      cursor: pointer;
-   
-     flex-direction: column;
-     align-items: center;
-     width: 29%;
-     height: 150px;
-     border-radius: 8px;
-     border:none ;
-     margin: 5px 0 30px 3px;
-     transition: box-shadow 0.2s;
-   }
-   
+    #Willkommen {
+        display: block;
+        height: 100%;
+        max-width: calc(100% - 4rem);
+        margin-left: 2rem;
+        margin-right: 2rem;
+    }
+
+
 }
 
 
@@ -335,9 +86,9 @@ h3{
   top: 0;
   left: 0;
   visibility: hidden;
- 
- 
-  
+
+
+
 }
 
 
@@ -347,9 +98,9 @@ h3{
   width: 100%;
   position: relative;
   display:flex;
- 
 
-  
+
+
 }
 #canvasUI{
   top: 0;
@@ -361,7 +112,7 @@ h3{
   flex-direction: column;
   justify-content: space-between;
 
- 
+
 }
 
 .close-button {
@@ -401,7 +152,7 @@ details {
   pointer-events: auto;
   padding-left: 50px;
   padding-bottom: 40px;
- 
+
 }
 
 #config{
@@ -409,22 +160,22 @@ details {
   flex-direction: column;
   row-gap: 5px;
   align-items: center;
- 
+
 }
 #ProductOptions{
- 
- 
+
+
   background-color: rgb(241, 241, 241);
-  
+
   height:70px;
   display: flex;
   align-items: center;
   justify-content: start;
- 
-  
+
+
   border-radius: 40px;
   padding: 5px 30px;
- 
+
   border-style: solid;
   border-width: 1px;
   border-color: rgb(6, 67, 117);
@@ -433,20 +184,20 @@ details {
   font-family: 'Neue Haas Grotesk Display Pro', sans-serif;
   font-size: 15px;
 
-  
- 
+
+
 }
 #carat{
   cursor: pointer;
 }
 .caratName{
- 
+
   display: flex;
   justify-content: center;
   align-items: center;
   background-color: transparent;
   cursor: pointer;
- 
+
   border-radius: 50%;
   border-style: solid;
   border-width: 1px;
@@ -456,17 +207,17 @@ details {
   font-weight: bold;
   font-size: 20px;
 
-  
+
 
 
 
 }
 .alloy{
   cursor:pointer; display:flex; align-items: center;
-    justify-content: center; flex-direction:column;row-gap:4px; 
+    justify-content: center; flex-direction:column;row-gap:4px;
     color:#777777;flex-shrink:0 ; width:90px;
     flex-shrink:0 ;
-     
+
 }
 .alloy-image.rounded-border {
   border-style: solid;
@@ -482,14 +233,14 @@ details {
 }
 .stones-option-image.rounded-border {
   filter: drop-shadow(0 0 2px black);
- 
+
 }
 
 
 
 
 #ProductConfig{
- 
+
 
   height: 50px;
   display: flex;
@@ -498,10 +249,10 @@ details {
   column-gap: 10px;
   flex-wrap: wrap;
   margin-bottom: 10px;
-  
-  
-  
-  
+
+
+
+
 
 
 
@@ -511,7 +262,7 @@ details {
   column-gap: 10px;
   margin-left: 10px;
 
-  
+
 
 }
 #variant img{
@@ -525,7 +276,7 @@ details {
 
 
 /* #diamond-details.bordered {
-  border: 1px solid #000; 
+  border: 1px solid #000;
 } */
 
 
@@ -552,15 +303,15 @@ details {
  border-width: 2px;
  border-color:#52807E;
 
- 
+
 
  background-color: #ffffffdc;
  position: relative;
- 
 
- 
+
+
 }#details{
-  
+
   display: flex;
   flex-wrap: wrap;
   overflow-x: hidden;
@@ -568,19 +319,19 @@ details {
   width: 55%;
   column-gap: 5px;
   padding: 10px 5px;
-  
+
   height: 250px;
 
   justify-content: center;
- 
+
 }
 #details::-webkit-scrollbar {
-  width: 5px; 
+  width: 5px;
 
 }
 
 #details::-webkit-scrollbar-thumb {
- 
+
   background-color: #581515;
   border-radius: 5px;
 }
@@ -601,15 +352,15 @@ details {
   margin-left: -30px;
   margin-top: 30px;
   cursor: pointer;
-  
- 
+
+
 
 }
 .showPicture{
   position:absolute;top:0;left:25px;
   background-color: #473a3a;
   display:none ;
-  
+
 }
 .CloseDetails{
   position: absolute;
@@ -617,7 +368,7 @@ details {
   top: 8px;
   height: 20px;
   cursor: pointer;
- 
+
 }
 .detailsImage{
   position: absolute;
@@ -638,39 +389,39 @@ details {
 @media all and (max-width: 600px) {
 
   #ProductOptions{
- 
- 
-   
+
+
+
    width: 75vw;
-  
+
    flex-wrap: nowrap;
-  
+
    flex-direction: row;
 
-   
+
     column-gap: 10px;
-    overflow-x: scroll; 
+    overflow-x: scroll;
     overflow-y: hidden;
-    
-  
-   
+
+
+
   }
 
-  
+
 
 
 .alloy{
   display: flex;
   font-size: 12px;
-  width: 75;
+  width: 75px;
   flex-shrink:0 ;
 }
 .stones-options{
   font-size: 12px;
   width: 90px;
 }
- 
-  
+
+
 .close-button{
   display: flex;
   justify-content: center;
@@ -695,11 +446,11 @@ details {
  border-width: 2px;
  border-color:#52807E;
 
- 
+
  margin-bottom: 30px;
  background-color: #ffffffdc;
  position: relative;
- 
+
 font-size: 9px;
 
 }
@@ -713,7 +464,7 @@ font-size: 9px;
   top: 6px;
   height: 15px;
   cursor: pointer;
- 
+
 }
 .detailsImage{
   position: absolute;
@@ -724,21 +475,258 @@ font-size: 9px;
 }
 }
 
-@media all and (max-width: 386px) {
+.font-nanum-myeongjo-regular {
+    font-family: "Nanum Myeongjo", serif;
+    font-weight: 400;
+    font-style: normal;
+}
 
-  #options button{
-  width: 27%;
-  height: 130px;
-  
- 
+.font-nanum-myeongjo-bold {
+    font-family: "Nanum Myeongjo", serif;
+    font-weight: 700;
+    font-style: normal;
 }
-#collections{
-  height: 100px;
-  padding-bottom: 10px;
+.font-Neue{
+    font-family: 'Neue Haas Grotesk Display Pro', sans-serif !important;
 }
-.collections button{
-  height: 90%;
-  
+
+.logo{
+    height: 10rem;
 }
-  
+.page-path{
+    width: max-content;
+    font-size: 1rem;
+    text-transform: capitalize;
+    padding-bottom: 0.5rem;
+    font-weight: 200;
+}
+.page-title{
+    font-size: 2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    width: max-content;
+}
+
+.designer-name{
+    position: absolute;
+    right: 3rem;
+    top: 2rem;
+    font-size: 2rem;
+    font-weight: 200;
+    font-style: italic;
+}
+
+@media all and (max-width: 600px) {
+    .designer-name{
+        top: 2rem;
+        font-size: 1.5rem;
+    }
+    .page-title{
+        display: none;
+    }
+}
+
+.sidebar-width{
+    width: 20vw;
+    min-width: 19rem;
+}
+
+.collections {
+    position: relative;
+    padding-top: 20rem;
+    padding-bottom: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex-direction: row;
+    height: 100%;
+    gap: 1rem;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+.collections-header{
+    position: fixed;
+    background: linear-gradient(to top, rgba(255,255,255,0), rgba(255,255,255, 1) 20%);
+    left: 0;
+    top: 0;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    margin-left: -2px;
+    display: flex;
+    gap: 1rem;
+    flex-direction: column;
+    align-items: center;
+    z-index: 100;
+}
+
+@media all and (max-width: 600px) {
+    .collections {
+        padding: 1rem;
+        gap: 1rem;
+        width: 100%;
+        height: auto;
+        display: flex;
+        align-items: start;
+        flex-wrap: nowrap;
+
+        justify-content: start;
+        overflow-x: scroll;
+        overflow-y: hidden;
+        order: 2;
+        border-top: 2px solid #222222;
+    }
+
+    .collections-header{
+        left: -3rem;
+        top: -1rem;
+        padding: 0.5rem;
+        width: auto;
+        align-items: center;
+        transform: scale(0.75);
+        background: transparent;
+    }
+}
+
+.collections::-webkit-scrollbar {
+    width: 2px;
+}
+
+.collections::-webkit-scrollbar-thumb {
+    background-color: rgb(122, 112, 112);
+    border-radius: 5px;
+}
+
+.collections::-webkit-scrollbar-track {
+    background-color: rgb(34, 30, 30);
+}
+
+.collection-button, .option-button{
+    background-color: transparent;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    padding: 4px;
+    align-items: center;
+    height: max-content;
+    border: 2px solid transparent;
+    border-radius: 1rem;
+    transition: box-shadow 0.4s;
+    overflow: hidden;
+    position: relative;
+    pointer-events: auto;
+}
+.collection-button{
+    margin: 0 2rem;
+    width: 20vw;
+    min-width: 15rem;
+}
+.option-button{
+    margin: 0 0 0 0;
+    padding-bottom: 1rem;
+    width: 15rem;
+}
+@media all and (max-width: 600px) {
+    .collection-button{
+        margin: 0 0;
+        width: 12rem;
+        min-width: 12rem;
+    }
+    .option-button{
+        width: 12rem;
+        min-width: 12rem;
+    }
+}
+
+.collection-button:hover, .option-button:hover{
+    box-shadow: 0px 0px 20px 0px rgba(20, 20, 20, 0.2);
+    /*box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);*/
+}
+
+.collection-button:active, .option-button:active{
+    box-shadow: 0px 0px 20px 0px rgba(20, 20, 20, 0.25);
+}
+.collection-button.clicked, .option-button.clicked{
+    box-shadow: 0px 0px 20px 0px rgba(20, 20, 20, 0.25);
+}
+
+.collection-button img, .option-button img{
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    margin-top: -2rem;
+}
+
+.collection-name{
+    position: absolute;
+    bottom: 1rem;
+    color: #222222;
+    font-size: 1rem;
+}
+.option-name{
+    position: absolute;
+    bottom: 2.5rem;
+    color: #222222;
+    font-size: 1rem;
+}
+.option-subtext{
+    position: absolute;
+    bottom: 1rem;
+    color: #222222;
+    font-size: 0.75rem;
+}
+
+#options {
+    box-sizing: border-box;
+    gap: 1rem;
+    padding-top: 8rem;
+    padding-bottom: 2rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    /*align-content: center;*/
+    pointer-events: auto;
+    width: 100%;
+    height: max-content;
+    min-height: 100%;
+}
+
+.right-container {
+    box-sizing: border-box;
+    gap: 1rem;
+    flex: 1;
+    display: flex;
+    align-content: center;
+    height: 100%;
+    overflow-y: scroll;
+}
+
+@media all and (max-width: 600px) {
+    #options {
+        padding-left: 0;
+        padding-right: 0;
+        min-height: unset;
+        width: 100%;
+        height: unset;
+        order: 1;
+        z-index: 1;
+    }
+
+}
+
+.right-container::-webkit-scrollbar {
+    width: 10px;
+}
+
+.right-container::-webkit-scrollbar-thumb {
+    background-color: #776464;
+    border-radius: 5px;
+}
+
+.right-container::-webkit-scrollbar-track {
+    background-color: #ddd;
 }

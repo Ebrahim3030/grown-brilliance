@@ -7,8 +7,8 @@ export default function Collections(
 ) {
   let temp = document.createElement("template");
   const html = /*html*/ `<button class="collection-button">
-          <img src="/${image}"  style="width: 100%; height: 70%; object-fit: contain; border-radius: 12px;">
-          <span style="color: black; font-size: 8px; margin-top: 0;">${collectionName}</span>
+          <img src="${image}">
+          <span class="collection-name">${collectionName}</span>
       </button>`;
   const trimmedHtml = html.trim();
   temp.innerHTML = trimmedHtml;

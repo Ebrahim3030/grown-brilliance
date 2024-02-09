@@ -5,45 +5,38 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <link rel="stylesheet" href="./src/style.css"/>
     <link href="https://fonts.cdnfonts.com/css/neue-haas-grotesk-display-pro" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + TS</title>
-    <script>
-      document.addEventListener("DOMContentLoaded", function() {
-        var header = document.getElementById("header");
-        header.addEventListener("click", function(event) {
-       
-        if (event.target.tagName.toLowerCase() === 'img') {
-          location.reload();
-        }
-      });
-      });
-    </script>
+    <title>Traumwerk IJewel3D</title>
   </head>
   <body>
     <div id="app">
 
-      <div id="header" >
-        <img src="./logo.png" class="logo" />
-        <img src="./ChloeWilson.png" class="chl"/>
-        
-      </div>
-      <h3>
-        Home/Configrator/Collections
-      </h3>
-      <h1>
-        Collections
-      </h1>
+      <div class="designer-name font-Neue">Chloe Wilson</div>
       <div id="container">
-        <div id="collections" class="collections">
-          
+        <div id="collections" class="collections sidebar-width">
+          <div class="collections-header sidebar-width">
+            <img src="./logo.svg" class="logo" onclick="location.reload();" />
+            <div class="page-title font-nanum-myeongjo-bold">
+              <div class="page-path font-Neue">
+                Home / Configurator / Collections
+              </div>
+              Collections
+            </div>
+          </div>
+
         </div>
-        <div id="options">
-          <img id="Willkommen" src="./Willkommen.png"/>
+        <div class="right-container">
+          <div id="options">
+            <img id="Willkommen" src="./Willkommen.svg"/>
+          </div>
         </div>
         <div>
 
         </div>
-        
+
 
       </div>
       <div class="canvas-div" id="canvas-div">
@@ -53,27 +46,27 @@
           <div id="content">
             <div id="config">
               <div id="details">
-             
+
               </div>
               <div id="contain">
                 <div id="ProductOptions">
                   <div id="alloys">
-                    
+
                   </div>
                   <div id="stones-options">
-                    
+
                   </div>
-                  
+
                 </div>
-                
-  
-  
+
+
+
               </div>
-              
-  
-  
+
+
+
               <div id='ProductConfig' class='ProductConfig'>
-              
+
                 <div id='carat'>
                   <img src="./Union.png"/>
                 </div>
@@ -82,21 +75,21 @@
                   <img src="./Union.png"/>
                 </div>
                 <div id='stones'>
-  
+
                 </div>
                 <div id="price">
-                  
+
                 </div>
                </div>
              </div>
-  
+
           </div>
-       
 
- 
 
-           
-          
+
+
+
+
          </div>
         </div>
 

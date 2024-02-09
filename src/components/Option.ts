@@ -7,17 +7,15 @@ export default function Option(
   type: string,
   id: number
 ) {
-  let temp = document.createElement("template");
-  const html = /*html*/ `<button class="option-button" >
-        <img src="${image}" style="width: 100%; height: 70%; object-fit: cover; border-radius: 12px;">
-        <span style="color: black; font-size: 8px; margin-top: 3px;">${name}</span>
-        <span style="color: black; font-size: 8px; margin-top: 3px;">${type}</span>
-    </button>`;
-  html.trim();
-  temp.innerHTML = html;
-  const optionButton = temp.content.firstElementChild as HTMLElement;
+  const optionButton = document.createElement("button");
+  optionButton.classList.add("option-button");
+  optionButton.innerHTML =/*html*/ `
+        <img src="${image}">
+        <span class="option-name">${name}</span>
+        <span class="option-subtext">${type}</span>
+  `;
 
- 
+
   optionButton.addEventListener("click", () => {
    window.selectedProducts.productId=id
    fetch(`https://traumwerkdesign.de/api/getProductConfig/${id}`)
@@ -37,20 +35,20 @@ export default function Option(
         const stones = {id: stoneId, position: position}
         window.selectedProducts.stones=[stones]
         determinePrice()
-   
+
       })
 
      }else{
-       
+
         determinePrice()
      }
-   
-    
+
+
 
 
    })
 
-   
+
     show3d(id);
     document.getElementById("canvas-div")!.style.visibility = "visible";
   });
