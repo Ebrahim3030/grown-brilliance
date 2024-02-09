@@ -102,7 +102,7 @@ export async function applyVariant(variantId:number,metals:any,stones:any[],mode
    
   ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(
     alloy.layer,
-    getMaterialUrl(s)
+    getMaterialUrl("Rose Gold")
   );
   const c = stones[0].layer;
 

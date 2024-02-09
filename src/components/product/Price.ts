@@ -19,11 +19,13 @@ export function determinePrice(){
     .then(data => {
         const price = data.data.price;
         console.log("Price:", price);
+        const priceDetermine=document.getElementById("price") as HTMLElement
+        priceDetermine.innerHTML= "price : "+price    
+          
+        
     })
     .catch(error => {
         console.error("There was a problem with your fetch operation:", error);
     });
-    
-      
-    
+  
 }

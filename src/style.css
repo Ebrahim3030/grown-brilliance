@@ -626,6 +626,14 @@ details {
   height: 140px;
 
 }
+#price{
+  position: absolute;
+  right: 5%;
+  background-color: #252525;
+  padding: 10px 20px;
+  border-radius: 10px;
+  color: white;
+}
 
 @media all and (max-width: 600px) {
 
