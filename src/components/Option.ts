@@ -15,12 +15,9 @@ export default function Option(
         <span class="option-subtext">${type}</span>
   `;
 
-
-  optionButton.addEventListener("click", () => {
+  optionButton.addEventListener("click", async () => {
    window.selectedProducts.productId=id
-   fetch(`https://traumwerkdesign.de/api/getProductConfig/${id}`)
-   .then((res) => res.json())
-   .then( (data) => {
+   const data = await (await fetch(`https://traumwerkdesign.de/api/getProductConfig/${id}`)).json()
      const variant = data.data.variants[0]
      window.selectedProducts.variantId=variant.id;
      window.selectedProducts.alloys=[variant.alloys[0].name]
@@ -28,25 +25,17 @@ export default function Option(
 
         const hash=variant.stoneconfigs[0].hash;
         const position=variant.stoneconfigs[0].position;
-        fetch(`https://traumwerkdesign.de/api/getStones/${hash}`)
-        .then((res) => res.json())
-        .then(async (data) => {
-        const stoneId = data.data[0].id;
+        const data2 = await (await fetch(`https://traumwerkdesign.de/api/getStones/${hash}`)).json()
+        const stoneId = data2.data[0].id;
         const stones = {id: stoneId, position: position}
         window.selectedProducts.stones=[stones]
         determinePrice()
 
-      })
-
      }else{
 
         determinePrice()
+
      }
-
-
-
-
-   })
 
 
     show3d(id);

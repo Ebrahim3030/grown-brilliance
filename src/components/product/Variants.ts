@@ -1,4 +1,5 @@
 import Alloys from "./Alloys";
+import {Close} from '../close'
 
 export default function Variants(name: any, image: any, alloys: any[]) {
   let temp = document.createElement("template");
@@ -34,17 +35,4 @@ export default function Variants(name: any, image: any, alloys: any[]) {
 
 
   return variantButton;
-}
-export function Close() {
-  let temp = document.createElement("template");
-  const html = /*html*/ `
-  <img id="CloseProduct"  src="./Union (4).png"/>`;
-  temp.innerHTML = html.trim();
-  const closeButton = temp.content.firstElementChild as HTMLElement;
-
-  closeButton.addEventListener("click", () => {
-    document.getElementById("ProductOptions")!.style.display = "none";
-  });
-
-  return closeButton;
 }

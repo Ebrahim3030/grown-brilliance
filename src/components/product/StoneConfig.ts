@@ -1,15 +1,14 @@
 import StonesOptions from "./StonesOptions";
+import {Close} from '../close'
 
 export default function StoneConfig(name: string, stonesOptions: any[],position:string) {
   let temp = document.createElement("template");
   const html = /*html*/ `<div style="cursor:pointer;margin:0 12px"  >
     
     <img src="./Union (2).png"/>
-    
-    
-     
         
     </div>`;
+
   const trimmedHtml = html.trim();
   temp.innerHTML = trimmedHtml;
   const stonesButton = temp.content.firstElementChild as HTMLElement;
@@ -50,18 +49,4 @@ export default function StoneConfig(name: string, stonesOptions: any[],position:
   }
 
   return stonesButton;
-}
-export function Close() {
-  let temp = document.createElement("template");
-  const html = /*html*/ `
-  <img id="CloseProduct"  src="./Union (4).png"/>`;
-  temp.innerHTML = html.trim();
-  const closeButton = temp.content.firstElementChild as HTMLElement;
-
-  closeButton.addEventListener("click", () => {
-    document.getElementById("ProductOptions")!.style.display = "none";
-    document.getElementById("details")!.style.display = "none";
-  });
-
-  return closeButton;
 }

@@ -7,7 +7,7 @@ export default function StonesOptiones(
   name: string,
   details: any[],
   position:string,
- 
+
 ) {
   let image = "";
   if (name == "diamond") {
@@ -36,7 +36,7 @@ export default function StonesOptiones(
   const StonesOptiones = temp.content.firstElementChild as HTMLElement;
 
   StonesOptiones.addEventListener("click", () => {
-    
+
     handleStonesOptionesClick(StonesOptiones, categoryName, name);
     renderStoneDetails(details,position);
   });
@@ -60,7 +60,7 @@ function handleStonesOptionesClick(
   }
 
   clickedStonesOptiones.style.color = "black";
-  clickedStonesOptiones.style.boxShadow = "your-shadow-style"; 
+  clickedStonesOptiones.style.boxShadow = "your-shadow-style";
 
   ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(
     categoryName,
@@ -90,7 +90,7 @@ function renderStoneDetails(details: any[],position:string) {
         element.image_link,
         element.id,
         position
-     
+
       );
       detailsContainer.appendChild(detailElement);
     });

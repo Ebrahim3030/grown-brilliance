@@ -7,6 +7,15 @@ import { getDiamondUrl, getMaterialUrl } from "../viewer/Shared";
 import { MaterialPresetPlugin } from "../viewer/MaterialPresetPlugin";
 import { determinePrice } from "./Price";
 
+let currentSelectedCarat: HTMLElement | null = null;
+function handleClickCarat(clickedCarat: HTMLElement) {
+    if (currentSelectedCarat) {
+        currentSelectedCarat.classList.remove("selected-carat")
+    }
+    currentSelectedCarat = clickedCarat;
+    currentSelectedCarat.classList.add("selected-carat")
+}
+
 export default function Option(
     variantId:number,
   caratName: string,
@@ -18,16 +27,9 @@ export default function Option(
   const matchedCarat = caratName.match(caratRegex);
   const displayCarat = matchedCarat ? matchedCarat[0] : "null";
 
-  let temp = document.createElement("template");
-  const html = /*html*/ `<button class="caratName" >
-       
-        
-        <span style="color: black; font-size: 8px; margin-top: 3px;">${displayCarat}</span>
-        
-    </button>`;
-  html.trim();
-  temp.innerHTML = html;
-  const caratButton = temp.content.firstElementChild as HTMLElement;
+  const caratButton = document.createElement("button");
+  caratButton.className = "caratName"
+    caratButton.innerText = displayCarat;
 
   caratButton.addEventListener("click", async (): Promise<any> => {
     await applyVariant(variantId,metals,stones,model,caratButton)
@@ -35,51 +37,19 @@ export default function Option(
   });
   const firstCaratButton = document.querySelector(".caratName")as HTMLElement ;
   if (firstCaratButton) {
-      firstCaratButton.style.fontWeight = "bold";
-      firstCaratButton.style.borderWidth = "2px";
-      currentSelectedCarat = firstCaratButton; 
+      handleClickCarat(firstCaratButton);
   }
-
-
- 
 
   return caratButton;
 }
 
-export function Close() {
-  let temp = document.createElement("template");
-  const html = /*html*/ `
-    <img id="CloseProduct"  src="./Union (4).png"/>`;
-  temp.innerHTML = html.trim();
-  const closeButton = temp.content.firstElementChild as HTMLElement;
-
-  closeButton.addEventListener("click", () => {
-    document.getElementById("ProductOptions")!.style.display = "none";
-  });
-
-  return closeButton;
-}
-let currentSelectedCarat: HTMLElement | null = null;
-function handleClickCarat(clickedCarat: HTMLElement) {
-  if (currentSelectedCarat) {
-    currentSelectedCarat.style.fontWeight = "normal";
-    currentSelectedCarat.style.borderWidth = "1px";
-  }
-
-  clickedCarat.style.fontWeight = "bold";
-  clickedCarat.style.borderWidth = "2px";
-
-  currentSelectedCarat = clickedCarat;
-}
-
 export async function applyVariant(variantId:number,metals:any,stones:any[],model:string,caratButton?:any){
     window.selectedProducts.variantId=variantId
-    
-   
+
+
     if(caratButton){
         handleClickCarat(caratButton);
     }
-   
 
     const canvas = document.getElementById(
       "#webGI-canvas"
@@ -88,8 +58,6 @@ export async function applyVariant(variantId:number,metals:any,stones:any[],mode
     clearScene();
     if (!(window as any).webgiViewer) {
       setupViewer(canvas);
-
-     
     }
     await (window as any).webgiViewer.load(model);
     (window as any).webgiViewer.scene.activeCamera.fromJSON(camera);
@@ -97,9 +65,9 @@ export async function applyVariant(variantId:number,metals:any,stones:any[],mode
     renderStones(stones);
     const alloy =(Object.values(metals)[0]as any)[0] as any;
     const b = alloy.label;
-   
+
     const s=b.replace(/^\d+\s*/, '');
-   
+
   ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(
     alloy.layer,
     getMaterialUrl("Rose Gold")
@@ -107,23 +75,23 @@ export async function applyVariant(variantId:number,metals:any,stones:any[],mode
   const c = stones[0].layer;
 
   const d = stones[0].hash;
- 
-  let asa= await (await fetch(`https://traumwerkdesign.de/api/getStones/${d}`)).json();
-  
 
-  
-  
+  let asa= await (await fetch(`https://traumwerkdesign.de/api/getStones/${d}`)).json();
+
+
+
+
 
 
  ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(
     c,
     getDiamondUrl(asa.data[0].type)
-    
+
   );
 }
 const clearScene = () => {
     const viewer = (window as any).webgiViewer;
-   
+
     viewer!.scene.modelRoot.children.forEach((model: any) => {
       // @ts-ignore
       model?.dispose?.();
@@ -141,7 +109,7 @@ const clearScene = () => {
 
     // viewer?.getPluginByType<any>("Diamond")?.disposeAllCacheMaps();
   };
-  
+
   function renderMetals(metals: any[]) {
     const variantsContainer = document.getElementById("variant")!;
     variantsContainer.innerHTML = "";
