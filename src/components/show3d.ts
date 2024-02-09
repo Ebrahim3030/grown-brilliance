@@ -1,5 +1,5 @@
 
-import Products from "./product/Products";
+import Products, { applyVariant } from "./product/Products";
 import { setupViewer } from "./viewer/Viewer";
 
 import { Scene, ViewerApp } from "webgi";
@@ -9,8 +9,22 @@ import Diamond from "./product/Diamond";
 declare global {
   interface Window {
     webgiViewer: ViewerApp;
+    selectedProducts:{
+      "productId": number,
+      "variantId": number,
+      "alloys": string[],
+      "stones":  {"id": number, "position": string}[]
+    }
   }
 }
+window.selectedProducts={
+  "productId": -1,
+  "variantId": -1,
+  "alloys": [],
+  "stones":  []
+}
+
+
 export default async function show3d(id: number) {
   renderDiamonds();
 
@@ -22,60 +36,29 @@ export default async function show3d(id: number) {
   if (!(window as any).webgiViewer) {
     await setupViewer(canvas);
 
-    ((window as any).webgiViewer.scene as Scene).addEventListener(
-      "addSceneObject",
-      () => {
-        fetch(`https://traumwerkdesign.de/api/getProductConfig/${id}`)
-      .then((res) => res.json())
-      .then(async (data) => {
-        const variants = data.data.variants[0].model_link;
-        const a = data.data.variants[0].alloys[0].layer;
-        const b = data.data.variants[0].alloys[0].label;
-        const s=b.replace(/^\d+\s*/, '');
-        ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(
-          a,
-          getMaterialUrl(s)
-        );
-        const c = data.data.variants[0].stoneconfigs[0].layer;
-    
-        const d = data.data.variants[0].stoneconfigs[0].hash;
-       
-        let asa= await (await fetch(`https://traumwerkdesign.de/api/getStones/${d}`)).json();
-      
-        
-        
-      
-      
-       ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(
-          c,
-          getDiamondUrl(asa.data[0].type)
-          
-        );
-        // const e = configurations1[0].stone_configs[1].name;
-
-        // ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(
-        //   e,
-        //   getDiamondUrl(d)
-        // );
-      
-        
-
-
-      })
-       
-      }
-    );
   }
-fetch(`https://traumwerkdesign.de/api/getProductConfig/${id}`)
-      .then((res) => res.json())
-      .then((data) => {
-        const variants = data.data.variants[0].model_link;
-    window.webgiViewer!.load(
-         variants,
-          { autoCenter: true }
-        );
-      
-      })
+  fetch(`https://traumwerkdesign.de/api/getProductConfig/${id}`)
+.then((res) => res.json())
+.then(async (data) => {
+  const variant = data.data.variants[0]
+  
+ 
+  const alloys: Record<string, Alloy[]> = {};
+  variant.alloys.forEach((alloy: any) => {
+    if (alloys[alloy.layer]) {
+      alloys[alloy.layer].push(alloy);
+    } else {
+      alloys[alloy.layer] = [];
+      alloys[alloy.layer].push(alloy);
+    }
+  });
+applyVariant(variant.id,alloys,variant.stoneconfigs,variant.model_link)
+  
+
+
+})
+ 
+    
   
   window.webgiViewer.scene.activeCamera.target.set(0, 0, 0);
   window.webgiViewer.scene.activeCamera.targetUpdated();
@@ -88,6 +71,7 @@ fetch(`https://traumwerkdesign.de/api/getProductConfig/${id}`)
     closeButton.removeEventListener("click", closeButton['eventHandler']);
   }
   const closeHandler = () => {
+    document.getElementById("details")!.style.display = "none";
     document.getElementById("variant")!.innerHTML = "";
     document.getElementById("stones")!.innerHTML = "";
     document.getElementById("ProductOptions")!.style.display = "none";
@@ -100,7 +84,7 @@ fetch(`https://traumwerkdesign.de/api/getProductConfig/${id}`)
   closeButton['eventHandler'] = closeHandler;
   const clearScene = () => {
     const viewer = (window as any).webgiViewer;
-    console.log("clearing scene");
+   
     viewer!.scene.modelRoot.children.forEach((model: any) => {
       // @ts-ignore
       model?.dispose?.();
@@ -125,8 +109,7 @@ fetch(`https://traumwerkdesign.de/api/getProductConfig/${id}`)
     showCarat.removeEventListener("click", showCarat['eventHandler']);
   }
   const caratHandler = () => {
-    console.log("carat is clicked");
-    console.log("carat is clicked")
+    document.getElementById("details")!.style.display = "none";
     document.getElementById("ProductOptions")!.innerHTML=""
     document.getElementById("ProductOptions")!.style.display = "flex";
     fetch(`https://traumwerkdesign.de/api/getProductConfig/${id}`)
@@ -134,12 +117,7 @@ fetch(`https://traumwerkdesign.de/api/getProductConfig/${id}`)
       .then((data) => {
         const variants = data.data.variants;
         variants.forEach((element: any) => {
-          const a: Record<string, Alloy[]> = {};
-          interface Alloy {
-            label: string;
-            name: string;
-            layer: string;
-          }
+          const a:Record<string, Alloy[]> = {};
           element.alloys.forEach((alloy: Alloy) => {
             if (a[alloy.layer]) {
               a[alloy.layer].push(alloy);
@@ -149,6 +127,7 @@ fetch(`https://traumwerkdesign.de/api/getProductConfig/${id}`)
             }
           });
           const products = Products(
+            element.id,
             element.name,
             a,
             element.stoneconfigs,
@@ -170,9 +149,10 @@ fetch(`https://traumwerkdesign.de/api/getProductConfig/${id}`)
   function renderDiamonds() {
     const DiamondsContainer = document.getElementById("diamond")!;
     DiamondsContainer.addEventListener("click", () => {
+      document.getElementById("details")!.style.display = "none";
       const sij = document.getElementById("ProductOptions")!;
-      // document.getElementById("CloseProduct")!.style.display = "block";
-      // document.getElementById("details")!.style.display = "none";
+    
+   
 
       sij.style.display = "flex";
       sij.innerHTML = "";
@@ -193,12 +173,19 @@ export function Close() {
   const closeButton = temp.content.firstElementChild as HTMLElement;
 
   closeButton.addEventListener("click", () => {
- 
+    
     document.getElementById("ProductOptions")!.style.display = "none";
     document.getElementById("ProductOptions")!.innerHTML=""
+   
   });
   
  
 
   return closeButton;
+}
+
+interface Alloy {
+  label: string;
+  name: string;
+  layer: string;
 }

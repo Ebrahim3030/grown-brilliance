@@ -1,3 +1,4 @@
+import { determinePrice } from "./product/Price";
 import show3d from "./show3d";
 
 export default function Option(
@@ -16,15 +17,31 @@ export default function Option(
   temp.innerHTML = html;
   const optionButton = temp.content.firstElementChild as HTMLElement;
 
-  // popping up the 3d div when button clicked
+ 
   optionButton.addEventListener("click", () => {
-    const caratButtons = document.querySelectorAll(".caratName");
-    // Trigger click event on the first carat button
-    if (caratButtons.length > 0) {
-      (caratButtons[0] as HTMLElement).click();
-    }
+   window.selectedProducts.productId=id
+   fetch(`https://traumwerkdesign.de/api/getProductConfig/${id}`)
+   .then((res) => res.json())
+   .then( (data) => {
+     const variant = data.data.variants[0]
+     window.selectedProducts.variantId=variant.id;
+     window.selectedProducts.alloys=[variant.alloys[0].name]
+     const hash=variant.stoneconfigs[0].hash;
+     const position=variant.stoneconfigs[0].position;
+     fetch(`https://traumwerkdesign.de/api/getStones/${hash}`)
+     .then((res) => res.json())
+     .then(async (data) => {
+     const stoneId = data.data[0].id;
+     const stones = {id: stoneId, position: position}
+     window.selectedProducts.stones=[stones]
+     determinePrice()
 
-    // Show 3D
+   })
+
+
+   })
+
+   
     show3d(id);
     document.getElementById("canvas-div")!.style.visibility = "visible";
   });

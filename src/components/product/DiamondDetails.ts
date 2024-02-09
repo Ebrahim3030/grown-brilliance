@@ -1,3 +1,5 @@
+import { determinePrice } from "./Price";
+
 export default function DiamondDetails(
   scale: string,
   colour: string,
@@ -5,7 +7,9 @@ export default function DiamondDetails(
   cut: string,
   polish: string,
   symmetry: string,
-  image: string
+  image: string,
+  id:number,
+  position:string
 ) {
   let temp = document.createElement("template");
   const html = /*html*/ `<div id="diamond-details" >
@@ -41,6 +45,13 @@ export default function DiamondDetails(
   html.trim();
   temp.innerHTML = html;
   const diamondDetails = temp.content.firstElementChild as HTMLElement;
+  diamondDetails.addEventListener("click",()=>{
+    const stones = {id: id, position: position}
+    window.selectedProducts.stones=[stones]
+  
+    determinePrice()
+
+  })
 
   const originalContent = diamondDetails.innerHTML;
 

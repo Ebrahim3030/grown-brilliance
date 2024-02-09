@@ -5,7 +5,9 @@ import DiamondDetails from "./DiamondDetails";
 export default function StonesOptiones(
   categoryName: string,
   name: string,
-  details: any[]
+  details: any[],
+  position:string,
+ 
 ) {
   let image = "";
   if (name == "diamond") {
@@ -34,8 +36,9 @@ export default function StonesOptiones(
   const StonesOptiones = temp.content.firstElementChild as HTMLElement;
 
   StonesOptiones.addEventListener("click", () => {
+    
     handleStonesOptionesClick(StonesOptiones, categoryName, name);
-    renderStoneDetails(details);
+    renderStoneDetails(details,position);
   });
 
   return StonesOptiones;
@@ -57,7 +60,7 @@ function handleStonesOptionesClick(
   }
 
   clickedStonesOptiones.style.color = "black";
-  clickedStonesOptiones.style.boxShadow = "your-shadow-style"; // Add your desired shadow style
+  clickedStonesOptiones.style.boxShadow = "your-shadow-style"; 
 
   ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(
     categoryName,
@@ -70,7 +73,7 @@ function handleStonesOptionesClick(
   currentSelectedStonesOptiones = clickedStonesOptiones;
 }
 
-function renderStoneDetails(details: any[]) {
+function renderStoneDetails(details: any[],position:string) {
   const detailsContainer = document.getElementById("details")!;
   detailsContainer.innerHTML = "";
   detailsContainer.style.display = "flex";
@@ -84,7 +87,10 @@ function renderStoneDetails(details: any[]) {
         element.cut,
         element.polish,
         element.symmetry,
-        element.image_link
+        element.image_link,
+        element.id,
+        position
+     
       );
       detailsContainer.appendChild(detailElement);
     });

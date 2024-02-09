@@ -3,8 +3,12 @@ import { setupViewer } from "../viewer/Viewer";
 
 
 import StoneConfig from "./StoneConfig";
+import { getDiamondUrl, getMaterialUrl } from "../viewer/Shared";
+import { MaterialPresetPlugin } from "../viewer/MaterialPresetPlugin";
+import { determinePrice } from "./Price";
 
 export default function Option(
+    variantId:number,
   caratName: string,
   metals: any,
   stones: any[],
@@ -26,35 +30,8 @@ export default function Option(
   const caratButton = temp.content.firstElementChild as HTMLElement;
 
   caratButton.addEventListener("click", async (): Promise<any> => {
-     
-    handleClickCarat(caratButton);
-
-    const canvas = document.getElementById(
-      "#webGI-canvas"
-    ) as HTMLCanvasElement;
-    const camera = (window as any).webgiViewer.scene.activeCamera.toJSON();
-    clearScene();
-    if (!(window as any).webgiViewer) {
-      setupViewer(canvas);
-
-      //   ((window as any).webgiViewer.scene as Scene).addEventListener('addSceneObject',()=>{
-
-      // const a =configurations1[0].variants[0].name
-      // const b= configurations1[0].variants[0].alloys[0].name;
-      // ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(a, getMaterialUrl(b));
-      // const c =configurations1[0].stone_configs[0].name
-      // const d= configurations1[0].stone_configs[0].stonesOptions[0].name;
-      // ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(c, getDiamondUrl(d));
-      // const e =configurations1[0].stone_configs[1].name;
-
-      // ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(e, getDiamondUrl(d));
-
-      //   })
-    }
-    await (window as any).webgiViewer.load(model);
-    (window as any).webgiViewer.scene.activeCamera.fromJSON(camera);
-    renderMetals(metals);
-    renderStones(stones);
+    await applyVariant(variantId,metals,stones,model,caratButton)
+    determinePrice()
   });
   const firstCaratButton = document.querySelector(".caratName")as HTMLElement ;
   if (firstCaratButton) {
@@ -63,51 +40,8 @@ export default function Option(
       currentSelectedCarat = firstCaratButton; 
   }
 
-  function renderMetals(metals: any[]) {
-    const variantsContainer = document.getElementById("variant")!;
-    variantsContainer.innerHTML = "";
 
-    const a = Object.keys(metals);
-    const b = Object.values(metals);
-
-    const variantElement = Variants(a, a, b);
-    variantsContainer.appendChild(variantElement);
-  }
-  function renderStones(stones: any[]) {
-    const stonesContainer = document.getElementById("stones")!;
-    stonesContainer.innerHTML = "";
-    stones.forEach((stone: any) => {
-      let hash = stone.hash;
-      fetch(`https://traumwerkdesign.de/api/getStones/${hash}`)
-        .then((res) => res.json())
-        .then((data: any) => {
-          const stonesData = data.data;
-          const stonesElement = StoneConfig(stone.layer, stonesData);
-          stonesContainer.appendChild(stonesElement);
-        });
-    });
-  }
-
-  const clearScene = () => {
-    const viewer = (window as any).webgiViewer;
-    console.log("clearing scene");
-    viewer!.scene.modelRoot.children.forEach((model: any) => {
-      // @ts-ignore
-      model?.dispose?.();
-    });
-    viewer?.scene.disposeSceneModels();
-
-    //materials
-    // const manager = viewer?.getManager();
-    // if (!manager) return;
-    // for (const material of manager!.materials!.getAllMaterials()) {
-    //   if ((material as any).isDiamondMaterial) {
-    //     material.dispose();
-    //   }
-    // }
-
-    // viewer?.getPluginByType<any>("Diamond")?.disposeAllCacheMaps();
-  };
+ 
 
   return caratButton;
 }
@@ -137,3 +71,98 @@ function handleClickCarat(clickedCarat: HTMLElement) {
 
   currentSelectedCarat = clickedCarat;
 }
+
+export async function applyVariant(variantId:number,metals:any,stones:any[],model:string,caratButton?:any){
+    window.selectedProducts.variantId=variantId
+    
+   
+    if(caratButton){
+        handleClickCarat(caratButton);
+    }
+   
+
+    const canvas = document.getElementById(
+      "#webGI-canvas"
+    ) as HTMLCanvasElement;
+    const camera = (window as any).webgiViewer.scene.activeCamera.toJSON();
+    clearScene();
+    if (!(window as any).webgiViewer) {
+      setupViewer(canvas);
+
+     
+    }
+    await (window as any).webgiViewer.load(model);
+    (window as any).webgiViewer.scene.activeCamera.fromJSON(camera);
+    renderMetals(metals);
+    renderStones(stones);
+    const alloy =(Object.values(metals)[0]as any)[0] as any;
+    const b = alloy.label;
+   
+    const s=b.replace(/^\d+\s*/, '');
+   
+  ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(
+    alloy.layer,
+    getMaterialUrl(s)
+  );
+  const c = stones[0].layer;
+
+  const d = stones[0].hash;
+ 
+  let asa= await (await fetch(`https://traumwerkdesign.de/api/getStones/${d}`)).json();
+  
+
+  
+  
+
+
+ ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(
+    c,
+    getDiamondUrl(asa.data[0].type)
+    
+  );
+}
+const clearScene = () => {
+    const viewer = (window as any).webgiViewer;
+   
+    viewer!.scene.modelRoot.children.forEach((model: any) => {
+      // @ts-ignore
+      model?.dispose?.();
+    });
+    viewer?.scene.disposeSceneModels();
+
+    //materials
+    // const manager = viewer?.getManager();
+    // if (!manager) return;
+    // for (const material of manager!.materials!.getAllMaterials()) {
+    //   if ((material as any).isDiamondMaterial) {
+    //     material.dispose();
+    //   }
+    // }
+
+    // viewer?.getPluginByType<any>("Diamond")?.disposeAllCacheMaps();
+  };
+  
+  function renderMetals(metals: any[]) {
+    const variantsContainer = document.getElementById("variant")!;
+    variantsContainer.innerHTML = "";
+
+    const a = Object.keys(metals);
+    const b = Object.values(metals);
+
+    const variantElement = Variants(a, a, b);
+    variantsContainer.appendChild(variantElement);
+  }
+  function renderStones(stones: any[]) {
+    const stonesContainer = document.getElementById("stones")!;
+    stonesContainer.innerHTML = "";
+    stones.forEach((stone: any) => {
+      let hash = stone.hash;
+      fetch(`https://traumwerkdesign.de/api/getStones/${hash}`)
+        .then((res) => res.json())
+        .then((data: any) => {
+          const stonesData = data.data;
+          const stonesElement = StoneConfig(stone.layer, stonesData,stone.position);
+          stonesContainer.appendChild(stonesElement);
+        });
+    });
+  }

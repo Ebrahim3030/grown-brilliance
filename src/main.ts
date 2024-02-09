@@ -1,14 +1,9 @@
 import Collections from "./components/collections";
-import show3d from "./components/show3d";
 
 
 
 
 
-// configurations.forEach(element => {
-//   const collectionElements = Collections(element.collectionName, element.image, element.options);
-//   document.getElementById("collections")?.appendChild(collectionElements!);
-// });
 
 
 
@@ -24,8 +19,6 @@ import show3d from "./components/show3d";
 
    
   }))
-
-  
 
   
   

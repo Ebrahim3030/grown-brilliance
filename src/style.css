@@ -540,6 +540,7 @@ details {
 }
 
 #diamond-details{
+  cursor: pointer;
   width: 170px;
   height: 210px;
   border-radius: 20px;
@@ -693,6 +694,9 @@ details {
  
 font-size: 9px;
 
+}
+#details{
+  width:80%;
 }
 
 .CloseDetails{

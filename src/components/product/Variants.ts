@@ -23,7 +23,7 @@ export default function Variants(name: any, image: any, alloys: any[]) {
 
     alloys.forEach((innerArray) => {
       innerArray.forEach((obj: any) => {
-        const alloyElement = Alloys(name, obj.label);
+        const alloyElement = Alloys(name, obj.label,obj.name);
         alloyContainer.appendChild(alloyElement);
 
       });
