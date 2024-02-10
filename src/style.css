@@ -288,6 +288,7 @@ details {
     overflow-y: auto;
     width: 55%;
     column-gap: 5px;
+    row-gap: 5px;
     padding: 10px 5px;
 
     height: 250px;
@@ -355,13 +356,34 @@ details {
 
 #price {
     position: absolute;
-    right: 2rem;
+    right: 5rem;
     border-radius: 10px;
     color: #52807E;
     font-size: 2rem;
 }
+.cart{
+  position: absolute;
+  right: 1rem;
+  height: 50px;
+}
+.cart img{
+
+  height: 50px;
+  cursor: pointer;
+}
+
+
 
 @media all and (max-width: 600px) {
+  .cart{
+    right: 1rem;
+     top:2rem
+  }
+  #price{
+    top: 90px;
+    right: 1rem;
+    
+  }
 
     .alloy {
         display: flex;
@@ -729,3 +751,95 @@ details {
     cursor: pointer;
     font-size: 1.25rem;
 }
+
+.checkout-layer{
+
+  position: absolute;
+  height: 100vh;
+  width: 100vw;
+  left: 0;
+  top:0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  display: none;
+  background-color: #d4d4d4;
+}
+.checkout{
+ position: relative;
+  width: 50%;
+  height: 70%;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  border-radius: 20px;
+  border-style: solid;
+  border-width: 1px;
+  border-color: #52807E;
+  padding: 0 40px;
+
+
+}
+.checkout-close{
+  position: absolute;
+  right: 10px;
+  top: 12px;
+  cursor: pointer;
+}
+.checkout-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: -40px;
+ 
+
+
+
+}
+.checkout-date{
+  margin-top: -60px;
+  color: #52807E;
+  font-family: 'Neue Haas Grotesk Display Pro', sans-serif;
+  text-decoration: underline;
+}
+.checkout-container{
+  margin-top: -40px;
+}
+.product-details{
+  display: flex;
+  column-gap: 50px;
+ 
+
+}
+.checkout-container h3{
+   color: #52807E;
+  font-family: 'Neue Haas Grotesk Display Pro', sans-serif;
+}
+.product-details-keys div{
+  color: rgb(125, 125, 125);
+}
+
+.product-details-values div{
+  color:#52807E;
+  font-family: 'Neue Haas Grotesk Display Pro', sans-serif;
+}
+
+.checkout-footer{
+  display: flex;
+  justify-content: space-between;
+}
+.submit{
+  color:#52807E;
+  font-family: 'Neue Haas Grotesk Display Pro', sans-serif;
+  padding: 5px 25px;
+  cursor: pointer;
+  background-color: transparent;
+  border-style: solid;
+  border-width: 1px;
+ border-color: #52807E;
+ border-radius: 20px;
+
+}
+

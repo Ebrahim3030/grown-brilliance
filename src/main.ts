@@ -6,19 +6,19 @@ import Collections from "./components/collections";
 
 
 
-
-
- fetch("https://traumwerkdesign.de/api/getProducts")
-  .then(res=>res.json())
-  .then(data=>data.data.forEach((element: { products: { [s: string]: unknown; } | ArrayLike<unknown>; name: string; image_link: string; }) => {
-    const productsArray = Object.values(element.products);
+async function fetchData() {
+  try {
+    const response = await fetch("https://traumwerkdesign.de/api/getProducts");
+    const data = await response.json();
     
-    const collectionElements = Collections(element.name, element.image_link, productsArray);
-    document.getElementById("collections")?.appendChild(collectionElements!);
-    
+    data.data.forEach((element:any) => {
+      const productsArray = Object.values(element.products);
+      const collectionElements = Collections(element.name, element.image_link, productsArray);
+      document.getElementById("collections")?.appendChild(collectionElements);
+    });
+  } catch (error) {
+    console.error("Error fetching data:", error);
+  }
+}
+fetchData()
 
-   
-  }))
-
-  
-  

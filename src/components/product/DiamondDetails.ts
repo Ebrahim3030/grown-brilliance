@@ -9,7 +9,8 @@ export default function DiamondDetails(
   symmetry: string,
   image: string,
   id:number,
-  position:string
+  position:string,
+
 ) {
   let temp = document.createElement("template");
   const html = /*html*/ `<div id="diamond-details" >
@@ -46,6 +47,11 @@ export default function DiamondDetails(
   temp.innerHTML = html;
   const diamondDetails = temp.content.firstElementChild as HTMLElement;
   diamondDetails.addEventListener("click",()=>{
+    document.getElementById("checkout-colour")!.innerHTML=colour
+    document.getElementById("checkout-clarity")!.innerHTML=clarity
+    document.getElementById("checkout-cut")!.innerHTML=cut
+    document.getElementById("checkout-polish")!.innerHTML=polish
+    document.getElementById("checkout-symmetry")!.innerHTML=symmetry
     const stones = {id: id, position: position}
     window.selectedProducts.stones=[stones]
   

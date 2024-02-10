@@ -21,7 +21,8 @@ export default function Option(
   caratName: string,
   metals: any,
   stones: any[],
-  model: string
+  model: string,
+  id:any
 ) {
   const caratRegex = /\b\d+(\.\d+)?ct\b/;
   const matchedCarat = caratName.match(caratRegex);
@@ -32,7 +33,8 @@ export default function Option(
     caratButton.innerText = displayCarat;
 
   caratButton.addEventListener("click", async (): Promise<any> => {
-    await applyVariant(variantId,metals,stones,model,caratButton)
+    document.getElementById("checkout-variant")!.innerHTML=displayCarat
+    await applyVariant(variantId,metals,stones,model,id,caratButton)
     determinePrice()
   });
   const firstCaratButton = document.querySelector(".caratName")as HTMLElement ;
@@ -43,7 +45,7 @@ export default function Option(
   return caratButton;
 }
 
-export async function applyVariant(variantId:number,metals:any,stones:any[],model:string,caratButton?:any){
+export async function applyVariant(variantId:number,metals:any,stones:any[],model:string,id:any,caratButton?:any){
     window.selectedProducts.variantId=variantId
 
 
@@ -61,8 +63,8 @@ export async function applyVariant(variantId:number,metals:any,stones:any[],mode
     }
     await (window as any).webgiViewer.load(model);
     (window as any).webgiViewer.scene.activeCamera.fromJSON(camera);
-    renderMetals(metals);
-    renderStones(stones);
+    renderMetals(metals,id);
+    renderStones(stones,id);
     const alloy =(Object.values(metals)[0]as any)[0] as any;
     const b = alloy.label;
 
@@ -70,7 +72,7 @@ export async function applyVariant(variantId:number,metals:any,stones:any[],mode
 
   ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(
     alloy.layer,
-    getMaterialUrl("Rose Gold")
+    getMaterialUrl(s)
   );
   const c = stones[0].layer;
 
@@ -110,17 +112,17 @@ const clearScene = () => {
     // viewer?.getPluginByType<any>("Diamond")?.disposeAllCacheMaps();
   };
 
-  function renderMetals(metals: any[]) {
+  function renderMetals(metals: any[],id:any) {
     const variantsContainer = document.getElementById("variant")!;
     variantsContainer.innerHTML = "";
 
     const a = Object.keys(metals);
     const b = Object.values(metals);
 
-    const variantElement = Variants(a, a, b);
+    const variantElement = Variants(a, a, b,id);
     variantsContainer.appendChild(variantElement);
   }
-  function renderStones(stones: any[]) {
+  function renderStones(stones: any[],id:any) {
     const stonesContainer = document.getElementById("stones")!;
     stonesContainer.innerHTML = "";
     stones.forEach((stone: any) => {

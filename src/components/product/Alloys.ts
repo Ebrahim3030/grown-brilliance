@@ -1,7 +1,7 @@
 import { getMaterialUrl } from "../viewer/Shared";
 import { determinePrice } from "./Price";
 
-export default function Alloys(categoryName: string, label: string,name:string) {
+export default function Alloys(categoryName: string, label: string,name:string,id:any) {
   let image = "";
   if (label.includes("Yellow Gold")) {
     image = "yellowgold.png";
@@ -24,6 +24,7 @@ export default function Alloys(categoryName: string, label: string,name:string) 
   const AlloysButton = temp.content.firstElementChild as HTMLElement;
 
   AlloysButton.addEventListener("click", () => {
+    document.getElementById("checkout-metal")!.innerHTML=label
     window.selectedProducts.alloys=[name]
    
     determinePrice()

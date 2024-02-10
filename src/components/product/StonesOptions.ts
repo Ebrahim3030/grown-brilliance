@@ -6,8 +6,7 @@ export default function StonesOptiones(
   categoryName: string,
   name: string,
   details: any[],
-  position:string,
-
+  position:string
 ) {
   let image = "";
   if (name == "diamond") {
@@ -36,6 +35,7 @@ export default function StonesOptiones(
   const StonesOptiones = temp.content.firstElementChild as HTMLElement;
 
   StonesOptiones.addEventListener("click", () => {
+    document.getElementById("checkout-stone")!.innerHTML=name
 
     handleStonesOptionesClick(StonesOptiones, categoryName, name);
     renderStoneDetails(details,position);
@@ -79,7 +79,7 @@ function renderStoneDetails(details: any[],position:string) {
   detailsContainer.style.display = "flex";
 
   details.forEach((innerDetail) => {
-    innerDetail.forEach((element: any) => {
+    innerDetail.forEach((element: any,id:any) => {
       const detailElement = DiamondDetails(
         element.weight,
         element.color,

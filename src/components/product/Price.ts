@@ -1,3 +1,5 @@
+
+
 export function determinePrice(){
     const url = "https://traumwerkdesign.de/api/determinePrice";
     const payload = window.selectedProducts
@@ -21,11 +23,16 @@ export function determinePrice(){
         console.log("Price:", price);
         const priceDetermine=document.getElementById("price") as HTMLElement
         priceDetermine.innerHTML= "&euro;" + price
+        const totalDaiv=document.getElementById("total") as HTMLElement
+        totalDaiv.innerHTML=`Total price: ${price} &euro;`
+      
+        
 
 
     })
     .catch(error => {
         console.error("There was a problem with your fetch operation:", error);
     });
+
 
 }

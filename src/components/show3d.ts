@@ -14,6 +14,7 @@ declare global {
             "alloys": string[],
             "stones": { "id": number, "position": string }[]
         }
+        
     }
 }
 window.selectedProducts = {
@@ -103,7 +104,7 @@ export default async function show3d(id: number) {
                     alloys[alloy.layer].push(alloy);
                 }
             });
-            applyVariant(variant.id, alloys, variant.stoneconfigs, variant.model_link)
+            applyVariant(variant.id, alloys, variant.stoneconfigs, variant.model_link,id)
 
 
         })
@@ -138,7 +139,8 @@ export default async function show3d(id: number) {
                         element.name,
                         a,
                         element.stoneconfigs,
-                        element.model_link
+                        element.model_link,
+                        id
                     );
                     document.getElementById("ProductOptions")?.appendChild(products!);
                 });
@@ -162,3 +164,4 @@ interface Alloy {
     name: string;
     layer: string;
 }
+

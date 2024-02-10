@@ -1,4 +1,6 @@
+import { checkout, showCheckout } from "./Checkout";
 import { determinePrice } from "./product/Price";
+import { placeOrder } from "./product/Submit";
 import show3d from "./show3d";
 
 export default function Option(
@@ -16,6 +18,8 @@ export default function Option(
   `;
 
   optionButton.addEventListener("click", async () => {
+    checkout(id)
+    showCheckout()
    window.selectedProducts.productId=id
    const data = await (await fetch(`https://traumwerkdesign.de/api/getProductConfig/${id}`)).json()
      const variant = data.data.variants[0]
@@ -39,6 +43,13 @@ export default function Option(
 
 
     show3d(id);
+
+    const submit=document.getElementById("submit") as HTMLElement
+    submit.addEventListener("click",()=>{
+        placeOrder()
+        document.getElementById("checkout-layer")!.style.display="none"
+    })
+
     document.getElementById("canvas-div")!.style.visibility = "visible";
   });
 
