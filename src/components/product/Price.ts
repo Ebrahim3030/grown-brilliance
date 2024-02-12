@@ -1,38 +1,20 @@
+import {Alloy} from '../../api'
 
-
-export function determinePrice(){
-    const url = "https://traumwerkdesign.de/api/determinePrice";
-    const payload = window.selectedProducts
-
-
-    fetch(url, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(payload)
+export async function determinePrice(product?: number, variant?: number, alloys?: Alloy[], stones?: {id: number, position: string}[]) {
+    window.selectedProducts.productId = product ?? window.selectedProducts.productId
+    window.selectedProducts.variantId = variant ?? window.selectedProducts.variantId
+    window.selectedProducts.alloys = alloys?.map(a=>a.name) ?? window.selectedProducts.alloys
+    window.selectedProducts.stones = stones ?? window.selectedProducts.stones
+    const data = await window.tapi.determinePrice({
+        productId: window.selectedProducts.productId,
+        variantId: window.selectedProducts.variantId,
+        alloys: window.selectedProducts.alloys,
+        stones: window.selectedProducts.stones
     })
-    .then(response => {
-        if (!response.ok) {
-            throw new Error("Network response was not ok");
-        }
-        return response.json();
-    })
-    .then(data => {
-        const price = data.data.price;
-        console.log("Price:", price);
-        const priceDetermine=document.getElementById("price") as HTMLElement
-        priceDetermine.innerHTML= "&euro;" + price
-        const totalDaiv=document.getElementById("total") as HTMLElement
-        totalDaiv.innerHTML=`Total price: ${price} &euro;`
-      
-        
-
-
-    })
-    .catch(error => {
-        console.error("There was a problem with your fetch operation:", error);
-    });
-
-
+    const price = data.price;
+    // console.log("Price:", price);
+    const priceDetermine=document.getElementById("price") as HTMLElement
+    priceDetermine.innerHTML= "&euro;" + price
+    const totalDaiv= document.getElementById("total") as HTMLElement
+    totalDaiv.innerHTML=`Total price: &euro;${price}`
 }

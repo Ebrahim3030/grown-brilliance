@@ -1,40 +1,34 @@
 import { getMaterialUrl } from "../viewer/Shared";
 import { determinePrice } from "./Price";
+import {Alloy} from '../../api'
 
-export default function Alloys(categoryName: string, label: string,name:string,id:any) {
-  let image = "";
-  if (label.includes("Yellow Gold")) {
-    image = "yellowgold.png";
-  } else if (label.includes("White Gold")) {
-    image = "whitegold.png";
-  } else if (label.includes("Rose Gold")) {
-    image = "rosegold.png";
-  }
-  const cleanedLabel = label.replace(/^\d+\s*[-\s]*/, "");
+const labelImageMap = {
+    "Yellow Gold": "yellowgold.png",
+    "White Gold": "whitegold.png",
+    "Rose Gold": "rosegold.png",
+}
 
-  let temp = document.createElement("template");
-  const html = /*html*/ `<div class="alloy">
-    <img src="./${image}" class="alloy-image"/>
+export default function Alloys(alloy: Alloy, variantId: number, configId: number) {
+  const image = Object.entries(labelImageMap).find(([key]) => alloy.label.includes(key))?.[1] || "whitegold.png";
+  const cleanedLabel = alloy.label.replace(/^\d+\s*[-\s]*/, "");
+
+  const AlloysButton = document.createElement("div");
+  AlloysButton.className = "alloy";
+  AlloysButton.innerHTML = /*html*/ `
+    <img src="./images/${image}" class="alloy-image"/>
     <div>
       ${cleanedLabel}
-    </div>
-  </div>`;
-  const trimmedHtml = html.trim();
-  temp.innerHTML = trimmedHtml;
-  const AlloysButton = temp.content.firstElementChild as HTMLElement;
+    </div>`;
 
   AlloysButton.addEventListener("click", () => {
-    document.getElementById("checkout-metal")!.innerHTML=label
-    window.selectedProducts.alloys=[name]
-   
-    determinePrice()
-
-    handleClickAlloy(AlloysButton, categoryName[0], cleanedLabel);
+    document.getElementById("checkout-metal")!.innerHTML=alloy.label
+    determinePrice(undefined, undefined, [alloy])
+    handleClickAlloy(AlloysButton, alloy.layer, cleanedLabel);
   });
 
-  
+
   return AlloysButton;
-  
+
 }
 
 

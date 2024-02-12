@@ -1,38 +1,36 @@
 import Alloys from "./Alloys";
 import {Close} from '../close'
+import {ProductConfig, Variant} from '../../api'
 
-export default function Variants(name: any, image: any, alloys: any[]) {
-  let temp = document.createElement("template");
-  const html = /*html*/ `
+export default function Variants(product: ProductConfig, variant: Variant) {
+    let temp = document.createElement("template");
+    const html = /*html*/ `
     <div style="cursor:pointer; margin:0 12px">
-      <img src="./Group.png">
+      <img src="./images/Group.png">
     </div>`;
-  temp.innerHTML = html.trim();
-  const variantButton = temp.content.firstElementChild as HTMLElement;
+    temp.innerHTML = html.trim();
+    const variantButton = temp.content.firstElementChild as HTMLElement;
 
-  variantButton.addEventListener("click", () => {
-    document.getElementById("ProductOptions")!.style.display = "flex";
-    // document.getElementById("CloseProduct")!.style.display = "block";
-    document.getElementById("details")!.style.display = "none";
+    variantButton.addEventListener("click", () => {
+        document.getElementById("ProductOptions")!.style.display = "flex";
+        // document.getElementById("CloseProduct")!.style.display = "block";
+        document.getElementById("details")!.style.display = "none";
 
-    renderAlloys(name, alloys);
-  });
-
-  function renderAlloys(name: string, alloys: any[]) {
-    const alloyContainer = document.getElementById("ProductOptions")!;
-    alloyContainer.innerHTML = "";
-
-    alloys.forEach((innerArray) => {
-      innerArray.forEach((obj: any) => {
-        const alloyElement = Alloys(name, obj.label,obj.name);
-        alloyContainer.appendChild(alloyElement);
-
-      });
+        renderAlloys();
     });
 
-    alloyContainer.appendChild(Close());
-  }
+    function renderAlloys() {
+        const alloyContainer = document.getElementById("ProductOptions")!;
+        alloyContainer.innerHTML = "";
+
+        variant.alloys.forEach((alloy) => {
+            const alloyElement = Alloys(alloy,variant.id,product.id);
+            alloyContainer.appendChild(alloyElement);
+        });
+
+        alloyContainer.appendChild(Close());
+    }
 
 
-  return variantButton;
+    return variantButton;
 }

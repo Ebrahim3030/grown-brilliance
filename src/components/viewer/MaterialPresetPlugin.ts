@@ -1,4 +1,4 @@
-import { AViewerPlugin, ViewerApp } from "webgi";
+import {AViewerPlugin, IMaterial, ViewerApp} from "webgi";
 
 export class MaterialPresetPlugin extends AViewerPlugin<""> {
   public static readonly PluginType = "MaterialPresetPlugin";
@@ -59,15 +59,22 @@ export class MaterialPresetPlugin extends AViewerPlugin<""> {
   }
 
   async apply(name: string, materialURL: string) {
+    if(!this._viewer) return;
+    this._viewer.renderEnabled = false
+
     const manager = this._viewer?.getManager();
 
     // this._viewer?.load(materialURL).clone()
     // let sourceMaterial = (await this._viewer?.load(materialURL)).clone();
     //@ts-ignore
-    let sourceMaterial = (await manager?.importer?.importSinglePath(this.basePath + materialURL)).clone();
+    let sourceMaterial = (await manager?.importer?.importSinglePath<IMaterial>(this.basePath + materialURL).catch(e=>{
+      console.error(e)
+      return undefined
+    }))?.clone();
     // sourceMaterial = Object.create(sourceMaterial as any);
 
     if (!sourceMaterial) {
+      this._viewer.renderEnabled = true
       return "Unable to load material";
     }
     sourceMaterial.userData.__isVariation = true;
@@ -111,5 +118,8 @@ export class MaterialPresetPlugin extends AViewerPlugin<""> {
     } else {
       this.materials.push({ name: name, path: materialURL });
     }
+
+    this._viewer.renderEnabled = true
+
   }
 }

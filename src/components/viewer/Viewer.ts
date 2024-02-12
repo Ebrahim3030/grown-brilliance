@@ -22,7 +22,7 @@ import {
   CanvasSnipperPlugin,
   IViewerPlugin,
   FileTransferPlugin,
-  LightsUiPlugin,
+  LightsUiPlugin, LoadingScreenPlugin,
 } from "webgi";
 import { MaterialPresetPlugin } from "./MaterialPresetPlugin";
 
@@ -30,7 +30,14 @@ async function setupViewer(canvas: HTMLCanvasElement) {
   // Initialize the viewer
   const viewer = new ViewerApp({
     canvas: canvas,
+    assetManager: true
   });
+
+  const loadingScreen = await viewer.addPlugin(LoadingScreenPlugin);
+  loadingScreen.minimizeOnSceneObjectLoad = false
+  loadingScreen.showOnFilesLoading = false
+  loadingScreen.logoImage = ""
+  loadingScreen.showFileNames = false
 
   // or use this to add all main ones at once.
   await addBasePlugins(viewer); // check the source: https://codepen.io/repalash/pen/JjLxGmy for the list of plugins added.
@@ -51,7 +58,7 @@ async function setupViewer(canvas: HTMLCanvasElement) {
 
   // Import and add a GLB file.
 
-  (window as any).webgiViewer= viewer
+  (window as any).webgiViewer = viewer
 
   // Load an environment map if not set in the glb file
   // await viewer.setEnvironmentMap("./assets/environment.hdr");

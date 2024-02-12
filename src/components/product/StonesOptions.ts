@@ -2,30 +2,24 @@ import { MaterialPresetPlugin } from "../viewer/MaterialPresetPlugin";
 import { getDiamondUrl } from "../viewer/Shared";
 import DiamondDetails from "./DiamondDetails";
 
+const nameImageMap = {
+  "diamond": "silver.png",
+  "ruby": "ruby.png",
+  "yellow sapphire": "yellow.png",
+  "emerland": "green.png",
+  "sapphire": "blue.png",
+}
+
 export default function StonesOptiones(
   categoryName: string,
-  name: string,
+  name: keyof typeof nameImageMap,
   details: any[],
   position:string
 ) {
-  let image = "";
-  if (name == "diamond") {
-    image = "silver.png";
-  } else if (name == "ruby") {
-    image = "ruby.png";
-  } else if (name == "yellow sapphire") {
-    image = "yellow.png";
-  } else if (name == "emerland") {
-    image = "green.png";
-  } else if (name == "sapphire") {
-    image = "blue.png";
-  } else {
-    image = "silver.png";
-  }
+  let image = nameImageMap[name] || "silver.png";
   let temp = document.createElement("template");
   const html = /*html*/ `<div class="stones-options" >
-    
-    <img src="./${image}" class="stones-option-image"/>
+    <img src="./images/${image}" class="stones-option-image"/>
     <div>
       ${name}
     </div>

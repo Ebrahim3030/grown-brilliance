@@ -1,57 +1,49 @@
-import { checkout, showCheckout } from "./Checkout";
-import { determinePrice } from "./product/Price";
-import { placeOrder } from "./product/Submit";
+import {Checkout, showCheckout} from "./Checkout";
+import {determinePrice} from "./product/Price";
+import {placeOrder} from "./product/Submit";
 import show3d from "./show3d";
+import {API_DATA} from '../API_DATA'
+import {Product} from '../api'
 
-export default function Option(
-  name: string,
-  image: string,
-  type: string,
-  id: number
-) {
-  const optionButton = document.createElement("button");
-  optionButton.classList.add("option-button");
-  optionButton.innerHTML =/*html*/ `
-        <img src="${image}">
-        <span class="option-name">${name}</span>
-        <span class="option-subtext">${type}</span>
+export default function Option(option: Product) {
+    const optionButton = document.createElement("button");
+    optionButton.classList.add("option-button");
+    optionButton.innerHTML =/*html*/ `
+        <img src="${option.image_link}">
+        <span class="option-name">${option.name}</span>
+        <span class="option-subtext">${option.description}</span>
   `;
 
-  optionButton.addEventListener("click", async () => {
-    checkout(id)
-    showCheckout()
-   window.selectedProducts.productId=id
-   const data = await (await fetch(`https://traumwerkdesign.de/api/getProductConfig/${id}`)).json()
-     const variant = data.data.variants[0]
-     window.selectedProducts.variantId=variant.id;
-     window.selectedProducts.alloys=[variant.alloys[0].name]
-     if (variant.stoneconfigs.length>0){
+    optionButton.addEventListener("click", async () => {
+        const config = await window.tapi.getProductConfig(option.id)
 
-        const hash=variant.stoneconfigs[0].hash;
-        const position=variant.stoneconfigs[0].position;
-        const data2 = await (await fetch(`https://traumwerkdesign.de/api/getStones/${hash}`)).json()
-        const stoneId = data2.data[0].id;
-        const stones = {id: stoneId, position: position}
-        window.selectedProducts.stones=[stones]
-        determinePrice()
+        window.selectedProducts.productId = option.id
+        const variant = config.variants[0]
+        const stones = []
+        const stones1 = []
+        if (variant.stoneconfigs.length > 0) {
+            const hash = variant.stoneconfigs[0].hash;
+            const position = variant.stoneconfigs[0].position;
+            const data2 = await window.tapi.getStones(hash)
+            const stoneId = data2[0]?.id;
+            stones1.push({id: stoneId, position: position})
+            stones.push(data2[0])
+        }
+        determinePrice(option.id, variant.id, [variant.alloys[0]], stones1)
 
-     }else{
+        Checkout(config, variant, stones[0]) // todo call this when stone change also...
+        showCheckout()
 
-        determinePrice()
+        show3d(config);
 
-     }
+        const submit = document.getElementById("submit") as HTMLElement
+        submit.addEventListener("click", () => {
+            placeOrder()
+            document.getElementById("checkout-layer")!.style.display = "none"
+        })
 
+        document.getElementById("canvas-div")!.style.visibility = "visible";
+    });
 
-    show3d(id);
-
-    const submit=document.getElementById("submit") as HTMLElement
-    submit.addEventListener("click",()=>{
-        placeOrder()
-        document.getElementById("checkout-layer")!.style.display="none"
-    })
-
-    document.getElementById("canvas-div")!.style.visibility = "visible";
-  });
-
-  return optionButton;
+    return optionButton;
 }

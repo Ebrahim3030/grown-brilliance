@@ -10,17 +10,14 @@ export default function DiamondDetails(
   image: string,
   id:number,
   position:string,
-
 ) {
-  let temp = document.createElement("template");
-  const html = /*html*/ `<div id="diamond-details" >
-      
+  let diamondDetails = document.createElement("div");
+  diamondDetails.id = "diamond-details";
+  diamondDetails.innerHTML = /*html*/ `
         <h2 style="color:#52807E">
             ${scale}
         </h2>
-
         <div style="display:flex; column-gap:10px">
-
             <div style="display:flex felx-direction:column; color:#878787;">
                 <div>Colour</div>
                 <div>Clarity </div>
@@ -28,7 +25,6 @@ export default function DiamondDetails(
                 <div>Polish </div>
                 <div>Symmetry</div>
             </div>
-
             <div style="display:flex felx-direction:column; color:#52807E; font-family: 'Neue Haas Grotesk Display Pro', sans-serif;">
                 <div>${colour} </div>
                 <div>${clarity} </div>
@@ -36,27 +32,17 @@ export default function DiamondDetails(
                 <div>${polish} </div>
                 <div>${symmetry} </div>
             </div>
-
         </div>
-
         <h4 id="pic" style="text-decoration:underline; color:rgb(0, 56, 30); cursor:pointer">Show picture</h4>
-       
-    </div>`;
+`;
 
-  html.trim();
-  temp.innerHTML = html;
-  const diamondDetails = temp.content.firstElementChild as HTMLElement;
   diamondDetails.addEventListener("click",()=>{
     document.getElementById("checkout-colour")!.innerHTML=colour
     document.getElementById("checkout-clarity")!.innerHTML=clarity
     document.getElementById("checkout-cut")!.innerHTML=cut
     document.getElementById("checkout-polish")!.innerHTML=polish
     document.getElementById("checkout-symmetry")!.innerHTML=symmetry
-    const stones = {id: id, position: position}
-    window.selectedProducts.stones=[stones]
-  
-    determinePrice()
-
+    determinePrice(undefined, undefined, undefined, [{id: id, position: position}])
   })
 
   const originalContent = diamondDetails.innerHTML;
@@ -65,7 +51,7 @@ export default function DiamondDetails(
     const showPictureLink = diamondDetails.querySelector("#pic") as HTMLElement;
     showPictureLink.addEventListener("click", () => {
       diamondDetails.innerHTML = `<div class="showPicture" style="display: block;">
-                <img class="CloseDetails"  src="./Union (4).png"/>
+                <img class="CloseDetails"  src="./images/Union (4).png"/>
                 <img src="./${image}" class="detailsImage">
             </div>`;
 

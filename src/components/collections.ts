@@ -1,19 +1,13 @@
 import Option from "./Option";
+import {Collection, Product} from '../api'
 
-export default function Collections(
-  collectionName: string,
-  image: string,
-  options: any[]
-) {
-  let temp = document.createElement("template");
-  const html = /*html*/ `<button class="collection-button">
-          <img src="${image}">
-          <span class="collection-name">${collectionName}</span>
-      </button>`;
-  const trimmedHtml = html.trim();
-  temp.innerHTML = trimmedHtml;
-
-  const collectionElement = temp.content.firstElementChild as HTMLElement;
+export default function Collections(collection: Collection) {
+  let collectionElement = document.createElement("button");
+  collectionElement.classList.add('collection-button')
+  collectionElement.innerHTML = /*html*/ `
+          <img src="${collection.image_link}">
+          <span class="collection-name">${collection.name}</span>
+  `;
 
   collectionElement.addEventListener("click", () => {
     const allCollectionElements =
@@ -21,24 +15,18 @@ export default function Collections(
     allCollectionElements.forEach((element) => {
       element.classList.remove("clicked");
     });
-    renderOptions(options);
+    renderOptions(collection.products);
     collectionElement.classList.add("clicked");
   });
 
   return collectionElement;
 }
 
-function renderOptions(options: any[]) {
+function renderOptions(products: Record<string, Product>) {
   const optionsContainer = document.getElementById("options")!;
-
   optionsContainer.innerHTML = "";
-  options.forEach((option: any) => {
-    const optionElement = Option(
-      option.name,
-      option.image_link,
-      option.description,
-      option.id
-    );
+  Object.values(products).forEach((option) => {
+    const optionElement = Option(option);
     optionsContainer.appendChild(optionElement);
   });
 }

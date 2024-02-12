@@ -4,9 +4,12 @@ import {setupViewer} from "./viewer/Viewer";
 import {ViewerApp} from "webgi";
 import Diamond from "./product/Diamond";
 import {Close} from './close'
+import {API_DATA} from '../API_DATA'
+import {Alloy, ProductConfig, TraumwerkAPI} from '../api'
 
 declare global {
     interface Window {
+        tapi: TraumwerkAPI;
         webgiViewer: ViewerApp;
         selectedProducts: {
             "productId": number,
@@ -14,7 +17,7 @@ declare global {
             "alloys": string[],
             "stones": { "id": number, "position": string }[]
         }
-        
+
     }
 }
 window.selectedProducts = {
@@ -71,7 +74,7 @@ function closeButtonOnClick(){
     clearScene();
 }
 
-export default async function show3d(id: number) {
+export default async function show3d(config: ProductConfig) {
     renderDiamonds();
 
     const show3dComponent = document.getElementById("canvas-div") as HTMLElement;
@@ -89,25 +92,9 @@ export default async function show3d(id: number) {
         await setupViewer(canvas);
     }
 
-    fetch(`https://traumwerkdesign.de/api/getProductConfig/${id}`)
-        .then((res) => res.json())
-        .then(async (data) => {
-            const variant = data.data.variants[0]
-
-
-            const alloys: Record<string, Alloy[]> = {};
-            variant.alloys.forEach((alloy: any) => {
-                if (alloys[alloy.layer]) {
-                    alloys[alloy.layer].push(alloy);
-                } else {
-                    alloys[alloy.layer] = [];
-                    alloys[alloy.layer].push(alloy);
-                }
-            });
-            applyVariant(variant.id, alloys, variant.stoneconfigs, variant.model_link,id)
-
-
-        })
+    const variant = config.variants[0]
+    // applyVariant(variant.id, alloys, variant.stoneconfigs, variant.model_link,id)
+    applyVariant(variant, config)
 
     window.webgiViewer.scene.activeCamera.target.set(0, 0, 0);
     window.webgiViewer.scene.activeCamera.targetUpdated();
@@ -120,36 +107,11 @@ export default async function show3d(id: number) {
         document.getElementById("details")!.style.display = "none";
         document.getElementById("ProductOptions")!.innerHTML = ""
         document.getElementById("ProductOptions")!.style.display = "flex";
-        fetch(`https://traumwerkdesign.de/api/getProductConfig/${id}`)
-            .then((res) => res.json())
-            .then((data) => {
-                const variants = data.data.variants;
-                variants.forEach((element: any) => {
-                    const a: Record<string, Alloy[]> = {};
-                    element.alloys.forEach((alloy: Alloy) => {
-                        if (a[alloy.layer]) {
-                            a[alloy.layer].push(alloy);
-                        } else {
-                            a[alloy.layer] = [];
-                            a[alloy.layer].push(alloy);
-                        }
-                    });
-                    const products = Products(
-                        element.id,
-                        element.name,
-                        a,
-                        element.stoneconfigs,
-                        element.model_link,
-                        id
-                    );
-                    document.getElementById("ProductOptions")?.appendChild(products!);
-                });
-                document.getElementById("ProductOptions")?.appendChild(Close());
-            });
-
-        document.getElementById("ProductOptions")!.style.display = "flex";
-        const alloyContainer = document.getElementById("ProductOptions")!;
-        alloyContainer.innerHTML = "";
+        config.variants.forEach((element) => {
+            const products = Products(element, config);
+            document.getElementById("ProductOptions")?.appendChild(products!);
+        });
+        document.getElementById("ProductOptions")?.appendChild(Close());
     };
     showCarat.addEventListener("click", caratHandler);
     showCarat['eventListenerAdded'] = true;
@@ -158,10 +120,3 @@ export default async function show3d(id: number) {
 
     return show3dComponent;
 }
-
-interface Alloy {
-    label: string;
-    name: string;
-    layer: string;
-}
-

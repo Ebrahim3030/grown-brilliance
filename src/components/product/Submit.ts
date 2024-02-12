@@ -1,6 +1,7 @@
+import {API_DATA} from '../../API_DATA'
 
 export function placeOrder(){
-    const url = "https://traumwerkdesign.de/api/placeOrder";
+    const url = API_DATA.BASE_URL + API_DATA.PLACE_ORDER;
     const payload = window.selectedProducts
 
 
@@ -19,8 +20,6 @@ export function placeOrder(){
     })
     .then(data => {
        console.log(data)
-        
-
 
     })
     .catch(error => {

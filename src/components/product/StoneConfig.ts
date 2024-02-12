@@ -4,9 +4,7 @@ import {Close} from '../close'
 export default function StoneConfig(name: string, stonesOptions: any[],position:string) {
   let temp = document.createElement("template");
   const html = /*html*/ `<div style="cursor:pointer;margin:0 12px"  >
-    
-    <img src="./Union (2).png"/>
-        
+    <img src="./images/Union (2).png"/>
     </div>`;
 
   const trimmedHtml = html.trim();
@@ -41,7 +39,7 @@ export default function StoneConfig(name: string, stonesOptions: any[],position:
     const c = Object.values(a);
 
     b.forEach((element) => {
-      const alloyElement = StonesOptions(name, element, c, position);
+      const alloyElement = StonesOptions(name, element as any, c, position);
       alloyContainer.appendChild(alloyElement);
     });
 
