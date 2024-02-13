@@ -1,6 +1,6 @@
 import {Checkout, showCheckout} from "./Checkout";
 import {determinePrice} from "./product/Price";
-import {placeOrder} from "./product/Submit";
+import {inputSubmit, placeOrder} from "./product/Submit";
 import show3d from "./show3d";
 import {API_DATA} from '../API_DATA'
 import {Product} from '../api'
@@ -38,8 +38,10 @@ export default function Option(option: Product) {
 
         const submit = document.getElementById("submit") as HTMLElement
         submit.addEventListener("click", () => {
-            placeOrder()
-            document.getElementById("checkout-layer")!.style.display = "none"
+         
+            inputSubmit()
+           
+        
         })
 
         document.getElementById("canvas-div")!.style.visibility = "visible";

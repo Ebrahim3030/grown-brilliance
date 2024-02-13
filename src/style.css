@@ -813,14 +813,52 @@ details {
 }
 .checkout-container{
   margin-top: -40px;
+  display: flex;
+}
+.contct-information h3{
+  color: #52807E;
+  font-family: 'Neue Haas Grotesk Display Pro', sans-serif;
+
+}
+.name-input, .commission-number{
+  border: none;
+  border-bottom: 1px solid rgb(186, 186, 186);
+  margin-bottom: 10px;
+ 
+}
+.comment-input{
+  padding:5px 0px 30px 5px ;
+  border: 1px solid rgb(186, 186, 186);
+  margin-bottom: 10px;
+  border-radius: 3px;
+
+}
+::placeholder {
+  color: rgb(189, 189, 189);
+  opacity: 1; 
+  font-size: 12px;
+}
+.comment-input:focus{
+  border: 1px solid rgb(233, 148, 148);
 }
 .product-details{
   display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+
+
+
+ 
+
+}
+.product-details-container{
+  display: flex;
+ 
   column-gap: 50px;
 
 
 }
-.checkout-container h3{
+.product-details h3{
    color: #52807E;
   font-family: 'Neue Haas Grotesk Display Pro', sans-serif;
 }
@@ -848,5 +886,33 @@ details {
  border-color: #52807E;
  border-radius: 20px;
 
+}
+
+#submission-indicator {
+  z-index: 2000;
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #4caf50;
+  color: #fff;
+  padding: 20px;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
+
+.submission-success {
+  animation: fadeOut 3s ease-in-out;
+}
+
+@keyframes fadeOut {
+  0% {
+      opacity: 1;
+  }
+  100% {
+      opacity: 0;
+  }
 }
 

@@ -28,3 +28,40 @@ export function placeOrder(){
 
 
 }
+export function inputSubmit() {
+    const nameInput = document.querySelector('.name-input') as HTMLInputElement;
+    const commissionNumberInput = document.querySelector('.commission-number') as HTMLInputElement;
+    const commentInput = document.querySelector('.comment-input') as HTMLInputElement;
+
+    const name = nameInput.value.trim();
+    const commissionNumber = commissionNumberInput.value.trim();
+    const comment = commentInput.value.trim();
+
+   
+    if (name === '' || commissionNumber === '' || comment === '') {
+  
+        alert("Please fill in all the input fields.");
+        return;
+    }
+
+    console.log(name);
+    console.log(commissionNumber);
+    console.log(comment);
+
+  
+    nameInput.value = '';
+    commissionNumberInput.value = '';
+    commentInput.value = '';
+
+
+    placeOrder()
+    document.getElementById("checkout-layer")!.style.display = "none";
+    const submissionIndicator = document.getElementById("submission-indicator") as HTMLElement;
+    submissionIndicator.style.display = "block";
+
+    setTimeout(() => {
+        submissionIndicator.style.display = "none";
+    }, 3000); 
+
+    
+}
