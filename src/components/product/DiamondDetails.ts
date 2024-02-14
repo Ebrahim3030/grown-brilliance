@@ -1,7 +1,7 @@
 import { determinePrice } from "./Price";
 
 export default function DiamondDetails(
-  scale: string,
+  weight: number,
   colour: string,
   clarity: string,
   cut: string,
@@ -15,7 +15,7 @@ export default function DiamondDetails(
   diamondDetails.id = "diamond-details";
   diamondDetails.innerHTML = /*html*/ `
         <h2 style="color:#52807E">
-            ${scale}
+            ${weight}
         </h2>
         <div style="display:flex; column-gap:10px">
             <div style="display:flex felx-direction:column; color:#878787;">
@@ -51,7 +51,7 @@ export default function DiamondDetails(
     const showPictureLink = diamondDetails.querySelector("#pic") as HTMLElement;
     showPictureLink.addEventListener("click", () => {
       diamondDetails.innerHTML = `<div class="showPicture" style="display: block;">
-                <img class="CloseDetails"  src="./images/Union (4).png"/>
+                <img class="CloseDetails"  src="./images/close_button.svg"/>
                 <img src="./${image}" class="detailsImage">
             </div>`;
 

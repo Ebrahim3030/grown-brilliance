@@ -29,27 +29,26 @@ export function placeOrder(){
 
 }
 export function inputSubmit() {
-    const nameInput = document.querySelector('.name-input') as HTMLInputElement;
+    // const nameInput = document.querySelector('.name-input') as HTMLInputElement;
     const commissionNumberInput = document.querySelector('.commission-number') as HTMLInputElement;
     const commentInput = document.querySelector('.comment-input') as HTMLInputElement;
 
-    const name = nameInput.value.trim();
+    // const name = nameInput.value.trim();
     const commissionNumber = commissionNumberInput.value.trim();
     const comment = commentInput.value.trim();
 
-   
-    if (name === '' || commissionNumber === '' || comment === '') {
-  
+    if (/*name === '' || */commissionNumber === '' || comment === '') {
+
         alert("Please fill in all the input fields.");
         return;
     }
 
-    console.log(name);
+    // console.log(name);
     console.log(commissionNumber);
     console.log(comment);
 
-  
-    nameInput.value = '';
+
+    // nameInput.value = '';
     commissionNumberInput.value = '';
     commentInput.value = '';
 
@@ -61,7 +60,6 @@ export function inputSubmit() {
 
     setTimeout(() => {
         submissionIndicator.style.display = "none";
-    }, 3000); 
+    }, 3000);
 
-    
 }

@@ -6,7 +6,7 @@ export default function Variants(product: ProductConfig, variant: Variant) {
     let temp = document.createElement("template");
     const html = /*html*/ `
     <div style="cursor:pointer; margin:0 12px">
-      <img src="./images/Group.png">
+      <img src="./images/alloys.svg">
     </div>`;
     temp.innerHTML = html.trim();
     const variantButton = temp.content.firstElementChild as HTMLElement;

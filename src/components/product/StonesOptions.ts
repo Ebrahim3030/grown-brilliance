@@ -1,6 +1,7 @@
 import { MaterialPresetPlugin } from "../viewer/MaterialPresetPlugin";
 import { getDiamondUrl } from "../viewer/Shared";
 import DiamondDetails from "./DiamondDetails";
+import {Stone} from '../../api'
 
 const nameImageMap = {
   "diamond": "silver.png",
@@ -10,70 +11,67 @@ const nameImageMap = {
   "sapphire": "blue.png",
 }
 
-export default function StonesOptiones(
+export default function StonesOptions(
   categoryName: string,
   name: keyof typeof nameImageMap,
-  details: any[],
+  details: Stone[],
   position:string
 ) {
   let image = nameImageMap[name] || "silver.png";
-  let temp = document.createElement("template");
-  const html = /*html*/ `<div class="stones-options" >
+  let StonesOptions = document.createElement("div");
+  StonesOptions.classList.add("stones-options");
+  StonesOptions.innerHTML = /*html*/ `
     <img src="./images/${image}" class="stones-option-image"/>
     <div>
       ${name}
     </div>
-  </div>`;
-  const trimmedHtml = html.trim();
-  temp.innerHTML = trimmedHtml;
-  const StonesOptiones = temp.content.firstElementChild as HTMLElement;
+`;
 
-  StonesOptiones.addEventListener("click", () => {
+  StonesOptions.addEventListener("click", () => {
     document.getElementById("checkout-stone")!.innerHTML=name
 
-    handleStonesOptionesClick(StonesOptiones, categoryName, name);
+    handleStonesOptionsClick(StonesOptions, categoryName, name);
     renderStoneDetails(details,position);
   });
 
-  return StonesOptiones;
+  return StonesOptions;
 }
 
-let currentSelectedStonesOptiones: HTMLElement | null = null;
+let currentSelectedStonesOptions: HTMLElement | null = null;
 
-function handleStonesOptionesClick(
-  clickedStonesOptiones: HTMLElement,
+function handleStonesOptionsClick(
+  clickedStonesOptions: HTMLElement,
   categoryName: string,
   name: string
 ) {
-  if (currentSelectedStonesOptiones) {
-    currentSelectedStonesOptiones.style.color = "#777777";
-    currentSelectedStonesOptiones.style.boxShadow = "none";
-    currentSelectedStonesOptiones
+  if (currentSelectedStonesOptions) {
+    currentSelectedStonesOptions.style.color = "#777777";
+    currentSelectedStonesOptions.style.boxShadow = "none";
+    currentSelectedStonesOptions
       .querySelector(".stones-option-image")
       ?.classList.remove("rounded-border");
   }
 
-  clickedStonesOptiones.style.color = "black";
-  clickedStonesOptiones.style.boxShadow = "your-shadow-style";
+  clickedStonesOptions.style.color = "black";
+  // clickedStonesOptions.style.boxShadow = "";
 
   ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(
     categoryName,
     getDiamondUrl(name)
   );
-  clickedStonesOptiones
+  clickedStonesOptions
     .querySelector(".stones-option-image")
     ?.classList.add("rounded-border");
 
-  currentSelectedStonesOptiones = clickedStonesOptiones;
+  currentSelectedStonesOptions = clickedStonesOptions;
 }
 
-function renderStoneDetails(details: any[],position:string) {
+function renderStoneDetails(details: Stone[],position:string) {
   const detailsContainer = document.getElementById("details")!;
   detailsContainer.innerHTML = "";
   detailsContainer.style.display = "flex";
 
-  details.forEach((innerDetail) => {
-    innerDetail.forEach((element: any,id:any) => {
+  details.forEach((element) => {
       const detailElement = DiamondDetails(
         element.weight,
         element.color,
@@ -84,9 +82,7 @@ function renderStoneDetails(details: any[],position:string) {
         element.image_link,
         element.id,
         position
-
       );
       detailsContainer.appendChild(detailElement);
-    });
   });
 }

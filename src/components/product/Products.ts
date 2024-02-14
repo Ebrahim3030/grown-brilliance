@@ -52,38 +52,39 @@ export async function applyVariant(variant: Variant, config: ProductConfig, cara
     const canvas = document.getElementById(
         "#webGI-canvas"
     ) as HTMLCanvasElement;
-    // const camera = (window as any).webgiViewer.scene.activeCamera.toJSON();
+    // const camera = window.webgiViewer.scene.activeCamera.toJSON();
     clearScene();
-    if (!(window as any).webgiViewer) {
-        setupViewer(canvas);
+    if (!window.webgiViewer) {
+        await setupViewer(canvas);
     }
-    await (window as any).webgiViewer.load(API_DATA.PROXY_URL + variant.model_link);
-    // (window as any).webgiViewer.scene.activeCamera.fromJSON(camera);
-    API_DATA.FIT_TO_VIEW && await (window as any).webgiViewer.fitToView()
+
+    window.webgiViewer.renderEnabled = false
+
+    await window.webgiViewer.load(API_DATA.PROXY_URL + variant.model_link);
+    // window.webgiViewer.scene.activeCamera.fromJSON(camera);
+
+    await ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(
+        variant.alloys[0].layer,
+        getMaterialUrl(variant.alloys[0].label.replace(/^\d+\s*/, ''))
+    );
+
+    let stones = await window.tapi.getStones(variant.stoneconfigs[0].hash);
+    await ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(
+        variant.stoneconfigs[0].layer,
+        getDiamondUrl(stones[0]?.type)
+    );
+
+    window.webgiViewer.renderEnabled = true
+
+    API_DATA.FIT_TO_VIEW && await window.webgiViewer.fitToView()
+
     renderMetals(config, variant);
     renderStones(config, variant);
 
-    const alloy = variant.alloys[0];
-    const b = alloy.label;
-
-    const s = b.replace(/^\d+\s*/, '');
-
-    ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(
-        alloy.layer,
-        getMaterialUrl(s)
-    );
-    const c = variant.stoneconfigs[0].layer;
-    const d = variant.stoneconfigs[0].hash;
-    let asa = await window.tapi.getStones(d);
-
-    ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(
-        c,
-        getDiamondUrl(asa[0]?.type)
-    );
 }
 
 const clearScene = () => {
-    const viewer = (window as any).webgiViewer;
+    const viewer = window.webgiViewer;
 
     viewer!.scene.modelRoot.children.forEach((model: any) => {
         // @ts-ignore
@@ -114,14 +115,9 @@ function renderMetals(product: ProductConfig, variant: Variant) {
 function renderStones(product: ProductConfig, variant: Variant) {
     const stonesContainer = document.getElementById("stones")!;
     stonesContainer.innerHTML = "";
-    variant.stoneconfigs.forEach((stone: any) => {
-        let hash = stone.hash;
-        fetch(API_DATA.BASE_URL + API_DATA.GET_STONES.replace(':hash', hash))
-            .then((res) => res.json())
-            .then((data: any) => {
-                const stonesData = data.data;
-                const stonesElement = StoneConfig(stone.layer, stonesData, stone.position);
-                stonesContainer.appendChild(stonesElement);
-            });
+    variant.stoneconfigs.forEach(async (stone) => {
+        const stones = await window.tapi.getStones(stone.hash)
+        const stonesElement = StoneConfig(stone.layer, stones, stone.position);
+        stonesContainer.appendChild(stonesElement);
     });
 }
