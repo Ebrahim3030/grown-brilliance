@@ -1,0 +1,141 @@
+:root {
+    --small-font-size: 0.8rem;
+    --medium-font-size: 1rem;
+    --large-font-size: 1.5rem;
+    --button-background: white;
+
+  }
+  
+  .type-option{
+    width: 29%;
+    height: 2rem;
+    display: flex;
+    justify-content: center;  
+    align-items: center;
+    font-size: 13px;
+    flex-shrink:0;
+    margin:5px 5px;
+    cursor:pointer;
+    border: none;
+    padding: 1rem 0;
+    background-color:var(--button-background);
+    border-radius: 5px;
+   
+   
+  }
+  .type-name{
+    color: #000000; font-size: var(--medium-font-size); margin-top: 3px;
+  }
+
+
+.setting-option{
+    border-radius: 5px;
+    width:7rem;
+    padding: 0.5rem 0;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    flex-direction:column;
+    cursor:pointer;
+    background-color: var(--button-background);
+    border: none;
+   
+  }
+  .setting-name{
+    color: black; font-size: var(--small-font-size); margin-top: 3px;
+  }
+  .setting-img{
+    width: 50%; height: 90%; object-fit: cover; border-radius: 12px;
+  }
+  
+
+
+  .shape-option{
+    border-radius: 5px;
+    width:5rem;
+    
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    flex-direction:column;
+    cursor:pointer;
+    background-color: var(--button-background);
+    border: none;
+    padding: 0.5rem;
+    
+  }
+  .shape-img{
+    width: 60%; height: 90%; object-fit: cover; border-radius: 12px;
+  }
+  .shape-name{
+    color: black; font-size: var(--small-font-size); margin-top: 3px;
+  }
+
+
+
+  .style-option{
+    border-radius: 5px;
+    width:9rem;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    flex-direction:column;
+    cursor:pointer;
+    border: none;
+    background-color: var(--button-background);
+    padding: 0.5rem 0;
+  }
+  .style-img{
+    width: 80%; height: 90%; object-fit: cover; border-radius: 12px;
+  }
+  .style-name{
+    color: black; font-size: var(--small-font-size); margin-top: 3px;
+    
+   }
+
+
+
+  .carat-option{
+  
+    width:80px;
+    padding: 1rem 0;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    flex-direction:column;
+    justify-content: center;
+    cursor:pointer;
+    border-radius: 5px;
+    border: none;
+    background-color: var(--button-background);
+  
+  }
+  .carat-name{
+    color: black; font-size: var(--medium-font-size); margin-top: 3px;
+  }
+
+
+
+  .metal-option{
+      
+      width:5rem;
+      flex-shrink:0;
+      display:flex;
+      align-items:center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor:pointer;
+      border-radius: 5px;
+      border: none;
+      background-color: var(--button-background);
+      padding: 0.6rem ;
+      
+    }
+ .metal-img{
+      width: 20px; height: 20px;  object-fit: cover; border-radius: 100%;
+    }
+
+
+  .metal-name{
+  color: black; font-size: var(--small-font-size); margin-top: 3px;
+  } 

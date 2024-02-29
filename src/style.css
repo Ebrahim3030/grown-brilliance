@@ -1,0 +1,271 @@
+:root {
+  --small-font-size: 0.5rem;
+  --medium-font-size: 1rem;
+  --large-font-size: 1.5rem;
+  --background: #ececec;
+}
+
+
+
+body{
+  display: block;
+  margin: 0;
+ 
+}
+#app{
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+ 
+}
+
+.body{
+  display: flex;
+ 
+
+  width: 100vw;
+  background-color: white;
+  flex-direction: column;
+}
+
+.main-section{
+  display: flex;
+}
+
+#webgi-canvas{
+  background-color: var(--background);
+  height: 100vh;
+  border-radius: 0.5rem;
+  
+  width: 43%;
+
+
+}
+.ring-details{
+  width: 57%;
+  background-color: var(--background);
+
+
+
+  display: flex;
+  flex-direction: column;
+
+  border-radius: 10px;
+  align-items: center;
+  height: 100vh;
+ 
+  
+
+ 
+  
+
+}
+.ring-customization{
+ 
+  display: flex;
+  flex-direction: column;
+  
+
+  align-items: center;
+  row-gap: 1rem;
+
+  width: 96%;
+  padding-bottom:2rem ;
+  
+ 
+
+
+}
+.type-div{
+ 
+  margin-top: 20px;
+  height: 60px;
+  display: flex;
+
+  width: 75%;
+  justify-content:flex-start;
+ 
+  flex-shrink: 0;
+  column-gap: 10px;
+  align-items: center;
+  overflow-x: scroll; 
+  overflow-y: hidden;
+  flex-wrap: nowrap;
+
+}
+
+.type-div::-webkit-scrollbar {
+  height: 5px;
+}
+
+.type-div::-webkit-scrollbar-thumb {
+  background-color: #776464;
+  border-radius: 5px;
+}
+
+.type-div::-webkit-scrollbar-track {
+  background-color: #ddd;
+}
+.type-div div{
+  transition: 0.075s;
+}
+
+
+
+.style{
+  display: flex;
+  flex-direction: column;
+  height: 9rem;
+  width: 90%;
+  background-color: var(--background)
+  
+}
+.shape{
+  display: flex;
+  flex-direction: column;
+  height: 8rem;
+  width: 90%;
+  background-color:var(--background);
+}
+.setting{
+  display: flex;
+  flex-direction: column;
+  height: 9rem;
+  width: 90%;
+  background-color: var(--background)
+}
+.ring-metal, .carat{
+  display: flex;
+  flex-direction: column;
+  height: 6rem;
+  width: 90%;
+  background-color: var(--background)
+}
+
+
+.style h3, .shape h3, .carat h3, .setting h3, .ring-metal h3{
+ 
+  color: #661414;
+
+}
+.style-div, .shape-div, .carat-div, .setting-div, .metal-div{
+margin-top: -1rem;
+width: 100%;
+background-color: var(--background);
+height: 70%;
+display: flex;
+flex-shrink: 0;
+column-gap: 20px;
+align-items: center;
+overflow-x: scroll; 
+overflow-y: hidden;
+flex-wrap: nowrap;
+padding-bottom: 10px;
+
+
+
+
+}
+.style-div::-webkit-scrollbar,.shape-div::-webkit-scrollbar,
+.carat-div::-webkit-scrollbar,.setting-div::-webkit-scrollbar,
+.metal-div::-webkit-scrollbar {
+  height: 5px;
+}
+
+.style-div::-webkit-scrollbar-thumb,.shape-div::-webkit-scrollbar-thumb,
+.carat-div::-webkit-scrollbar-thumb,.setting-div::-webkit-scrollbar-thumb,
+.metal-div::-webkit-scrollbar-thumb{
+  background-color: #776464;
+  border-radius: 5px;
+}
+
+.style-div::-webkit-scrollbar-track,.shape-div::-webkit-scrollbar-track,
+.carat-div::-webkit-scrollbar-track,.setting-div::-webkit-scrollbar-track
+,.metal-div::-webkit-scrollbar-track {
+  background-color: #ddd;
+}
+
+
+
+
+.cart-details{
+  margin-top: 1rem;
+  height: 2rem;
+  background-color: var(--background);
+  width: 90%;
+ 
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  column-gap: 3rem;
+  padding: 0 1rem;
+  border-radius: 20px;
+  margin-left: 5px;
+
+
+}
+
+.matcing-band{
+  display: flex;
+  
+  align-items: center;
+  column-gap: 30px;
+}
+.band-number{
+  display: flex;
+  column-gap: 10px;
+
+}
+.band-number div{
+  border-style: solid;
+  border-width: 1px;
+  border-color: #a5a5a5;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.price{
+  display: flex;
+}
+.cart-details h3{
+  font-weight: bold;
+  padding: 8px 20px;
+  background-color: #1f1e1e;
+  cursor: pointer;
+  color: white;
+  border-radius: 5px;
+}
+.ac {
+
+border-style: solid;
+border-width: 2px;
+box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+background-color: white;
+
+}
+
+
+
+
+
+
+@media all and (max-width: 600px) {
+
+  .main-section{
+    flex-direction: column;
+
+    align-items: center;
+  }
+  #webgi-canvas{
+    width: 98%;
+    margin-top: 20px;
+  }
+  .ring-details{
+    margin-left: 10px;
+    width: 98%;
+  }
+  .ring-customization{
+    width: 90%;
+  }
+
+}

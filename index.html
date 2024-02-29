@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="./src/style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + TS</title>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+    var divs = document.querySelectorAll('.band-number > div');
+
+    divs.forEach(function(div) {
+        div.addEventListener('click', function() {
+            // Remove active class from all divs
+            divs.forEach(function(d) {
+                d.classList.remove('ac');
+            });
+
+            // Add active class to clicked div
+            this.classList.add('ac');
+        });
+    });
+});
+    </script>
+  </head>
+  <body>
+    <div  id="app">
+  
+        <div class="body">
+     
+
+          <div class="main-section">
+            
+              <canvas id="webgi-canvas" class="webgi-canvas">dv</canvas>
+           
+            <div class="ring-details">
+              <div class="ring-customization">
+                <div class="type-div" id="type-div">
+                  
+                </div>
+                <div class="style" id="style">
+                  <h3>Ring Style & Design</h3>
+                
+                  <div class="style-div" id="style-div"></div>
+                  
+
+                </div>
+                <div class="shape" id="shape">
+                  <h3>Shape</h3>
+                  
+                
+                  <div class="shape-div" id="shape-div"></div>
+                 
+                  
+                </div>
+
+                <div class="carat" id="carat">
+                  <h3>carat</h3>
+                 
+                  <div class="carat-div" id="carat-div"></div>
+                 
+                  
+                </div>
+
+
+                <div class="setting" id="setting">
+                  <h3>setting</h3>
+
+                  
+                  <div class="setting-div" id="setting-div"></div>
+                
+               
+                </div>
+                <div class="ring-metal" id="metal">
+                  <h3>metal</h3>
+                  <div class="metal-div" id="metal-div"></div>
+                </div>
+
+
+              </div>
+              <div class="cart-details">
+                <div class="matcing-band">
+                  <div>MATCHING BAND</div>
+                  <div class="band-number">
+                    <div>0</div>
+                    <div>1</div>
+                    <div>2</div>
+                  </div>
+                </div>
+                <div class="price">
+                  <div>Total: </div>
+                <div id="total"> </div>
+              
+                </div>
+                  <h3>NEXT</h3>
+                
+                
+              </div>
+            </div>
+          </div>
+        </div>
+  
+  
+  </div>
+ 
+ 
+  <script type="module" src="/src/main.ts"></script>
+ 
+  </body>
+</html>

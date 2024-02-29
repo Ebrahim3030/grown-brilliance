@@ -1,0 +1,431 @@
+{
+  "types": [
+    {
+      "id": 1,
+      "name": "Most Popular",
+      "styles": [
+        {
+          "id": 1,
+          "name": "Traditional Solitaire",
+          "incompatible": {
+            "settings": ["Classic 6 Prong","Double Halo"]
+          },
+          "image": "./design.png",
+          "price": 525,
+          "model_link":"Shank/30141-Shank-Cathedral-2mm-4Prong-Basket - Claw Prong SHANK.glb"
+        },
+        {
+            "id": 2,
+            "name": "tht",
+            "incompatible": {
+              
+              "settings": ["Double Halo"]
+            },
+            "image": "./design.png",
+            "price":643,
+            "model_link":"Shank/30144-Shank-Flat-2mm-HiddenHalo - Round Prong Shank.glb"
+        },
+        {
+            "id": 3,
+            "name": "rtjk",
+            "incompatible": {
+           
+              "settings": ["Double Halo"]
+            },
+            "image": "./design.png",
+            "price": 8566,
+            "model_link":"Shank/30147-Shank-Knife-2mm-HiddenHalo - Claw Prong Shank.glb"
+        },
+        {
+            "id": 4,
+            "name": "lyul",
+            "incompatible": {
+              "settings": ["Double Halo"]
+            },
+            "image": "./design.png",
+            "price": 374,
+            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Classic",
+      "styles": [
+        {
+            "id": 5,
+            "name": "Traditional Solitaire",
+            "incompatible": {
+              "settings": ["Classic 6 Prong","Double Halo"]
+            },
+            "image": "./design.png",
+            "price": 235,
+            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
+        },
+        {
+            "id": 6,
+            "name": "a",
+            "incompatible": {
+              "settings": ["Double Halo"]
+            },
+            "image": "./design.png",
+            "price": 856,
+            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
+        },
+        {
+            "id": 7,
+            "name": "b",
+            "incompatible": {
+              "settings": ["Double Halo"]
+            },
+            "image": "./design.png",
+            "price": 3463,
+            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
+        },
+        {
+            "id": 8,
+            "name": "c",
+            "incompatible": {
+              "settings": ["Double Halo"]
+            },
+            "image": "./design.png",
+            "price": 6798,
+            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Luxe",
+      "styles": [
+        {
+            "id": 9,
+            "name": "Pave",
+            "incompatible": {
+              "settings": ["Classic 6 Prong","Double Halo"]
+            },
+            "image": "./design.png",
+            "price": 8790,
+            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
+        },
+        {
+            "id": 10,
+            "name": "Split shank",
+            "incompatible": {
+              "settings": ["Double Halo"]
+            },
+            "image": "./design.png",
+            "price": 236,
+            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
+        },
+        {
+            "id": 11,
+            "name": "Double Twist",
+            "incompatible": {
+              "settings": ["Double Halo"]
+            },
+            "image": "./design.png",
+            "price": 568,
+            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
+        },
+        {
+            "id": 12,
+            "name": "Twist",
+            "incompatible": {
+              "settings": ["Double Halo"]
+            },
+            "image": "./design.png",
+            "price": 236,
+            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
+        }
+      ]
+    }
+  
+  ],
+  "shapes": [
+    {
+      "id": 1,
+      "name": "Round",
+      "incompatible": {
+        "settings": ["Double Halo"]
+      },
+      "image": "shape.png",
+      "model_link":"Head/30141-Shank-Cathedral-2mm-4Prong-Basket - Claw Prong HEAD.glb"
+    },
+    {
+        "id": 2,
+        "name": "Oval",
+        "incompatible": {
+          "settings": ["Classic 6 Prong","Double Halo"]
+        },
+        "image": "shape.png",
+        "model_link":"Head/30141-Shank-Cathedral-2mm-4Prong-Basket - Round Prong HEAD.glb"
+    },
+    {
+        "id": 3,
+        "name": "Cushion",
+        "incompatible": {
+          "settings": ["Classic 6 Prong","Double Halo"]
+        },
+        "image": "shape.png",
+        "model_link":"Head/30141-Shank-Cathedral-2mm-HiddenHalo- Claw Prong HEAD.glb"
+    },
+    {
+        "id": 4,
+        "name": "Emerald",
+        "incompatible": {
+          "settings": ["Classic 6 Prong","Double Halo"]
+        },
+        "image": "shape.png",
+        "model_link":"Head/30141-Shank-Cathedral-2mm-HiddenHalo-Round Prong HEAD.glb"
+    },
+    {
+        "id": 5,
+        "name": "Pear",
+        "incompatible": {
+          "settings": ["Classic 6 Prong","Double Halo"]
+        },
+        "image": "shape.png",
+        "model_link":"Head/30141-Shank-Cathedral-2mm-Peekaboo - Claw Prong HEAD.glb"
+    },{
+      "id": 6,
+      "name": "Round",
+      "incompatible": {
+        "settings": ["Double Halo"]
+      },
+      "image": "shape.png",
+      "model_link":"Head/30144-Shank-Flat-2mm-4Prong-Basket - Claw Prong Head.glb"
+    },
+    {
+        "id": 7,
+        "name": "Oval",
+        "incompatible": {
+          "settings": ["Classic 6 Prong","Double Halo"]
+        },
+        "image": "shape.png",
+        "model_link":"Head/30144-Shank-Flat-2mm-4Prong-Basket - Round Prong Head.glb"
+    },
+    {
+        "id": 8,
+        "name": "Cushion",
+        "incompatible": {
+          "settings": ["Classic 6 Prong","Double Halo"]
+        },
+        "image": "shape.png",
+        "model_link":"Head/30144-Shank-Flat-2mm-HiddenHalo - Claw Prong Head.glb"
+    },
+    {
+        "id": 9,
+        "name": "Emerald",
+        "incompatible": {
+          "settings": ["Classic 6 Prong","Double Halo"]
+        },
+        "image": "shape.png",
+        "model_link":"Head/30144-Shank-Flat-2mm-HiddenHalo - Round Prong Head.glb"
+    },
+    {
+        "id": 10,
+        "name": "Pear",
+        "incompatible": {
+          "settings": ["Classic 6 Prong","Double Halo"]
+        },
+        "image": "shape.png",
+        "model_link":"Head/30144-Shank-Flat-2mm-Peekaboo - Claw Prong Head.glb"
+    },
+    {
+      "id": 11,
+      "name": "Round",
+      "incompatible": {
+        "settings": ["Double Halo"]
+      },
+      "image": "shape.png",
+      "model_link":"Head/30144-Shank-Flat-2mm-Peekaboo - Round Prong Head.glb"
+    },
+    {
+        "id": 12,
+        "name": "Oval",
+        "incompatible": {
+          "settings": ["Classic 6 Prong","Double Halo"]
+        },
+        "image": "shape.png",
+        "model_link":"Head/30147-Shank-Knife-2mm-4Prong-Basket - Claw Prong Head.glb"
+    },
+    {
+        "id": 13,
+        "name": "Cushion",
+        "incompatible": {
+          "settings": ["Classic 6 Prong","Double Halo"]
+        },
+        "image": "shape.png",
+        "model_link":"Head/30147-Shank-Knife-2mm-4Prong-Basket - Round Prong Head.glb"
+    },
+    {
+        "id": 14,
+        "name": "Emerald",
+        "incompatible": {
+          "settings": ["Classic 6 Prong","Double Halo"]
+        },
+        "image": "shape.png",
+        "model_link":"Head/30147-Shank-Knife-2mm-HiddenHalo - Claw Prong Head.glb"
+    },
+    {
+        "id": 15,
+        "name": "Pear",
+        "incompatible": {
+          "settings": ["Classic 6 Prong","Double Halo"]
+        },
+        "image": "shape.png",
+        "model_link":"Head/30147-Shank-Knife-2mm-HiddenHalo - Round Prong Head.glb"
+    },
+    {
+      "id": 16,
+      "name": "Round",
+      "incompatible": {
+        "settings": ["Double Halo"]
+      },
+      "image": "shape.png",
+      "model_link":"Head/30147-Shank-Knife-2mm-Peekaboo - Claw Prong Head.glb"
+    },
+    {
+        "id": 17,
+        "name": "Oval",
+        "incompatible": {
+          "settings": ["Classic 6 Prong","Double Halo"]
+        },
+        "image": "shape.png",
+        "model_link":"Head/30147-Shank-Knife-2mm-Peekaboo - Round Prong Shank Head.glb"
+    },
+    {
+        "id": 18,
+        "name": "Cushion",
+        "incompatible": {
+          "settings": ["Classic 6 Prong","Double Halo"]
+        },
+        "image": "shape.png",
+        "model_link":"Head/30150-Shank-Rd-2mm-4Prong-Basket - Claw Prong Head.glb"
+    },
+    {
+        "id": 19,
+        "name": "Emerald",
+        "incompatible": {
+          "settings": ["Classic 6 Prong","Double Halo"]
+        },
+        "image": "shape.png",
+        "model_link":"Head/30150-Shank-Rd-2mm-4Prong-Basket - Round Prong Head.glb"
+    },
+    {
+        "id": 20,
+        "name": "Pear",
+        "incompatible": {
+          "settings": ["Classic 6 Prong","Double Halo"]
+        },
+        "image": "shape.png",
+        "model_link":"Head/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Head.glb"
+    }
+  ],
+  "settings": [
+    {
+      "id": 1,
+      "name": "Classic Prong",
+      "incompatible": {
+        "styles": [],
+        "shapes": []
+      },
+      "images": {"Round": "r.png", "Oval": "shape.png"},
+      "price": 1446,
+      "image":"shape.png"
+    },
+    {
+        "id": 2,
+        "name": "Classic 6 Prong",
+        "incompatible": {
+          "styles": ["Traditional Solitaire"],
+          "shapes": ["Oval","Cushion","Emerald","Pear"]
+        },
+        "images": {"Round": "r.png", "Oval": "shape.png"},
+        "price": 643,
+        "image":"shape.png"
+       
+    },
+    {
+        "id": 3,
+        "name": "Single Halo",
+        "incompatible": {
+          "styles": [],
+          "shapes": []
+        },
+        "images": {"Round": "r.png", "Oval": "shape.png"},
+        "price": 7458,
+        "image":"shape.png"
+       
+    },
+    {
+        "id": 4,
+        "name": "Hidden Halo",
+        "incompatible": {
+          "styles": [],
+          "shapes": []
+        },
+        "images": {"Round": "r.png", "Oval": "shape.png"},
+        "price": 3436,
+        "image":"shape.png"
+       
+    },
+    {
+        "id": 5,
+        "name": "Double Halo",
+        "incompatible": {
+          "styles": [],
+          "shapes": []
+        },
+        "images": {"Round": "r.png", "Oval": "shape.png"},
+        "price": 458,
+        "image":"shape.png"
+       
+    }
+  ],
+  "carats": [
+    {
+        "id": 1,
+        "name": "1.00",
+        "price": 484
+    },{
+        "id": 2,
+        "name": "1.50",
+        "price": 845
+    },{
+        "id": 3,
+        "name": "2.00",
+        "price": 2327
+    },{
+        "id": 4,
+        "name": "2.50",
+        "price": 8568
+    },{
+        "id": 5,
+        "name": "3.00",
+        "price": 1
+    }
+  ],
+  "metals": [
+    {
+        "id": 1,
+        "name": "14K",
+        "color":"White Gold",
+        "image":"gol.jpeg",
+        "price": 7457
+    },{
+        "id": 2,
+        "name": "14K",
+        "image":"sss.jpg",
+        "price": 3500,
+        "color":"Yellow Gold"
+    },{
+        "id": 3,
+        "name": "18K",
+        "image":"sss.jpg",
+        "price": 8468,
+        "color":"Rose Gold"
+    }
+  ]
+}

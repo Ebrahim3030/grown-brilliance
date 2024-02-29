@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "version": 4.5,
+    "type": "Material",
+    "generator": "Material.toJSON"
+  },
+  "uuid": "b4fd4531-29f9-4c17-a8e2-ed32e5fa2957",
+  "type": "MeshStandardMaterial2",
+  "name": "Metal",
+  "color": 10461087,
+  "roughness": 0,
+  "metalness": 1,
+  "sheen": 0,
+  "sheenColor": 0,
+  "sheenRoughness": 1,
+  "emissive": 0,
+  "specularIntensity": 1,
+  "specularColor": 16777215,
+  "clearcoat": 0,
+  "clearcoatRoughness": 0,
+  "iridescence": 0,
+  "iridescenceIOR": 1.3,
+  "iridescenceThicknessRange": [
+    100,
+    400
+  ],
+  "envMapIntensity": 1,
+  "reflectivity": 0.5,
+  "transmission": 0,
+  "thickness": 0,
+  "attenuationColor": 16777215,
+  "side": 2,
+  "depthFunc": 3,
+  "depthTest": true,
+  "depthWrite": true,
+  "colorWrite": true,
+  "stencilWrite": false,
+  "stencilWriteMask": 255,
+  "stencilFunc": 519,
+  "stencilRef": 0,
+  "stencilFuncMask": 255,
+  "stencilFail": 7680,
+  "stencilZFail": 7680,
+  "stencilZPass": 7680,
+  "userData": {
+    "uuid": "b4fd4531-29f9-4c17-a8e2-ed32e5fa2957"
+  },
+  "textures": [],
+  "images": []
+}
