@@ -2,7 +2,7 @@ import "./category.css"
 import { Style, Type, Shape, Setting, Carat, Metal } from '../api'; 
 import { Button } from "./Button";
 import incompaltibilityData from "../incompatibility.json"
-import { ScrollButton } from "./ScrollButton";
+import { ScrollButton } from "./scrollButton";
 
 
 export class Category {
