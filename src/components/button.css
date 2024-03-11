@@ -3,7 +3,7 @@
     --medium-font-size: 1rem;
     --large-font-size: 1.5rem;
     --button-background: white;
-    --font-family: 'Roboto', sans-serif;
+    --font-family: 'PP Fragment Sans', sans-serif;
     --font-color: #521400
   }
   
@@ -18,7 +18,6 @@
     margin:5px 5px;
     cursor:pointer;
     border: none;
-    padding: 1rem 0;
     background-color:transparent;
    
    
@@ -149,7 +148,7 @@
     pointer-events:auto;
   }
   .deactivate-button{
-    opacity:0.2;
+    opacity:0.5;
     pointer-events: none;
   }
 

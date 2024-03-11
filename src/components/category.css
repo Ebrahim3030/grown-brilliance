@@ -6,13 +6,10 @@
   
     width: 75%;
     justify-content:flex-start;
-   
     flex-shrink: 0;
     column-gap: 10px;
     align-items: center;
-    overflow-x: scroll; 
-    overflow-y: hidden;
-    flex-wrap: nowrap;
+
   
   }
   
@@ -58,6 +55,7 @@
     column-gap: 20px;
     align-items: center;
     padding-bottom: 10px;
+    overflow-x: scroll;
   }
 
   .metal-div{
