@@ -14,7 +14,7 @@ interface Option{
   }
   
  export interface Shape extends Option {
-    incompatible: {
+    incompatible?: {
       setting: string[];
     };
     image: string;

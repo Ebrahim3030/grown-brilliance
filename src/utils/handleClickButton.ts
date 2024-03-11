@@ -3,7 +3,6 @@ import { getMaterialUrl } from "../components/viewer/Shared";
 import { applyMaterial, loadMpdel } from "../components/viewer/Viewer";
 import { Category } from "../components/Category";
 import datas from  "../updated-data.json"
-import { handleIncompatiblity } from "./handleIncompatibility";
 
 
 
@@ -32,7 +31,6 @@ export async function shapeButtonClicked(button:any,data:any){
     window.categoryInstances =  window.categoryInstances.filter((c) => c.category !== "setting")
     window.categoryInstances.push(new Category(datas.settings,"setting",true))
 
-    handleIncompatiblity(data)
     window.selected.shape.model._modelObject.removeFromParent();
     window.selected.shape.model=await loadMpdel(data.model_link);
     applyMaterial("Head",getMaterialUrl(window.selected.metal.color))
