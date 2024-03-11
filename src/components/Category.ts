@@ -1,31 +1,34 @@
-import { Button } from "../components/Button";
-import { ScrollButton } from "../components/scrollButton";
+import "./category.css"
+import { Style, Type, Shape, Setting, Carat, Metal } from '../api'; 
+import { Button } from "./Button";
+import { ScrollButton } from "./ScrollButton";
+import incompaltibilityData from "../incompatibility.json"
+
 
 export class Category {
-  data;
+  data
   category;
-  callback;
   buttons: Button[];
 
   constructor(
-    data: any,
+    data: Type[] | Style[] | Shape[] | Setting[] | Carat[] | Metal[],
     category: string,
-    callback?: Function,
     allowScroll?: boolean
   ) {
     this.data = data;
     this.category = category;
-    this.callback = callback;
     this.buttons = [];
-
+    
     this.renderButtons();
     const categoryDiv = document.getElementById(this.category + "-div");
     if(categoryDiv && allowScroll){
         new ScrollButton(categoryDiv, -1);
         new ScrollButton(categoryDiv, 1);
    }
+  
     this.update();
   }
+ 
   update() {
     this.buttons.forEach((button) => {
       button.update();
@@ -34,19 +37,21 @@ export class Category {
 renderButtons() {
       const categoryDiv = document.getElementById(this.category + "-div");
     if (!categoryDiv) return;
-
+    let btnInco : any;
+    
     this.data.forEach((element: any) => {
-      const typeButton = new Button(
+      if(incompaltibilityData[this.category as keyof typeof incompaltibilityData]){
+        btnInco = incompaltibilityData[this.category as keyof typeof incompaltibilityData].find((b) => b.id === element.id)?.incompatible
+      }
+      const button = new Button(
         element,
         this.category,
-        this.update.bind(this)
+        btnInco
       );
-      typeButton.addButtonToDOM();
-      this.buttons.push(typeButton);
+      button.addButtonToDOM();
+      this.buttons.push(button);
     });
 
-    if (this.callback) {
-      this.callback();
-    }
   }
+
 }

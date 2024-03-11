@@ -3,6 +3,8 @@
   --medium-font-size: 1rem;
   --large-font-size: 1.5rem;
   --background: #ececec;
+  --font-family: 'Roboto', sans-serif;
+  --font-color:#521400;
 }
 
 
@@ -10,6 +12,7 @@
 body{
   display: block;
   margin: 0;
+  
  
 }
 #app{
@@ -21,8 +24,6 @@ body{
 
 .body{
   display: flex;
- 
-
   width: 100vw;
   background-color: white;
   flex-direction: column;
@@ -36,86 +37,38 @@ body{
   background-color: var(--background);
   height: 100vh;
   border-radius: 0.5rem;
-  
   width: 43%;
+  position: fixed;
 
 
 }
 .ring-details{
   width: 57%;
   background-color: var(--background);
-
-
-
   display: flex;
   flex-direction: column;
-
   border-radius: 10px;
   align-items: center;
-  height: 100vh;
- 
-  
-
- 
-  
-
+  margin-left: 42%;
 }
+
 .ring-customization{
- 
   display: flex;
   flex-direction: column;
-  
-
   align-items: center;
   row-gap: 1rem;
-
   width: 96%;
-  padding-bottom:2rem ;
-  
- 
-
-
-}
-.type-div{
- 
-  margin-top: 20px;
-  height: 60px;
-  display: flex;
-
-  width: 75%;
-  justify-content:flex-start;
- 
-  flex-shrink: 0;
-  column-gap: 10px;
-  align-items: center;
-  overflow-x: scroll; 
-  overflow-y: hidden;
-  flex-wrap: nowrap;
+  padding-bottom:0.5rem ;
 
 }
 
-.type-div::-webkit-scrollbar {
-  height: 5px;
-}
-
-.type-div::-webkit-scrollbar-thumb {
-  background-color: #776464;
-  border-radius: 5px;
-}
-
-.type-div::-webkit-scrollbar-track {
-  background-color: #ddd;
-}
-.type-div div{
-  transition: 0.075s;
-}
 
 
 
 .style{
   display: flex;
   flex-direction: column;
-  height: 9rem;
+  height: 10rem;
   width: 90%;
   background-color: var(--background)
   
@@ -145,44 +98,9 @@ body{
 
 .style h3, .shape h3, .carat h3, .setting h3, .ring-metal h3{
  
-  color: #661414;
-
-}
-.style-div, .shape-div, .carat-div, .setting-div, .metal-div{
-margin-top: -1rem;
-width: 100%;
-background-color: var(--background);
-height: 70%;
-display: flex;
-flex-shrink: 0;
-column-gap: 20px;
-align-items: center;
-overflow-x: scroll; 
-overflow-y: hidden;
-flex-wrap: nowrap;
-padding-bottom: 10px;
-
-
-
-
-}
-.style-div::-webkit-scrollbar,.shape-div::-webkit-scrollbar,
-.carat-div::-webkit-scrollbar,.setting-div::-webkit-scrollbar,
-.metal-div::-webkit-scrollbar {
-  height: 5px;
-}
-
-.style-div::-webkit-scrollbar-thumb,.shape-div::-webkit-scrollbar-thumb,
-.carat-div::-webkit-scrollbar-thumb,.setting-div::-webkit-scrollbar-thumb,
-.metal-div::-webkit-scrollbar-thumb{
-  background-color: #776464;
-  border-radius: 5px;
-}
-
-.style-div::-webkit-scrollbar-track,.shape-div::-webkit-scrollbar-track,
-.carat-div::-webkit-scrollbar-track,.setting-div::-webkit-scrollbar-track
-,.metal-div::-webkit-scrollbar-track {
-  background-color: #ddd;
+  color: var(--font-color);
+  font-family:var(--font-family);
+  opacity: 0.6;
 }
 
 
@@ -190,7 +108,7 @@ padding-bottom: 10px;
 
 .cart-details{
   margin-top: 1rem;
-  height: 2rem;
+  height: 4rem;
   background-color: var(--background);
   width: 90%;
  
@@ -253,19 +171,37 @@ background-color: white;
 
   .main-section{
     flex-direction: column;
-
     align-items: center;
   }
   #webgi-canvas{
     width: 98%;
-    margin-top: 20px;
+    height: 400px;
+    position: fixed;
   }
   .ring-details{
-    margin-left: 10px;
-    width: 98%;
+    width: 99%;
+    margin-top: 405px;
+  }
+  .ring-customization{
+    width: 100%;
   }
   .ring-customization{
     width: 90%;
   }
+  .style,.setting,.shape,.carat,.ring-metal{
+    width: 100%;
+  }
+  .cart-details{
+    column-gap: 15px;
+  }
+  .cart-details h3{
+    font-size: var(--small-font-size);
+  }
+  .band-number{
+    column-gap: 5px;
+  }
+ .matcing-band{
+  column-gap: 10px;
+ }
 
 }

@@ -3,7 +3,8 @@
     --medium-font-size: 1rem;
     --large-font-size: 1.5rem;
     --button-background: white;
-
+    --font-family: 'Roboto', sans-serif;
+    --font-color: #521400
   }
   
   .type-option{
@@ -18,13 +19,15 @@
     cursor:pointer;
     border: none;
     padding: 1rem 0;
-    background-color:var(--button-background);
-    border-radius: 5px;
+    background-color:transparent;
    
    
   }
+  .type-option span :hover{
+    opacity: 1;
+  }
   .type-name{
-    color: #000000; font-size: var(--medium-font-size); margin-top: 3px;
+    color: #521400; font-family: var(--font-family); font-size: var(--medium-font-size); margin-top: 3px;
   }
 
 
@@ -42,7 +45,7 @@
    
   }
   .setting-name{
-    color: black; font-size: var(--small-font-size); margin-top: 3px;
+    color: #521400; font-family: var(--font-family); font-size: var(--small-font-size); margin-top: 3px;
   }
   .setting-img{
     width: 50%; height: 90%; object-fit: cover; border-radius: 12px;
@@ -68,7 +71,7 @@
     width: 60%; height: 90%; object-fit: cover; border-radius: 12px;
   }
   .shape-name{
-    color: black; font-size: var(--small-font-size); margin-top: 3px;
+    color: var(--font-color); font-family: var(--font-family); font-size: var(--small-font-size); margin-top: 3px;
   }
 
 
@@ -89,16 +92,16 @@
     width: 80%; height: 90%; object-fit: cover; border-radius: 12px;
   }
   .style-name{
-    color: black; font-size: var(--small-font-size); margin-top: 3px;
+    color: var(--font-color); font-weight:500; font-family: var(--font-family); font-size: var(--small-font-size); margin-top: 3px;
     
    }
 
 
 
   .carat-option{
-  
-    width:80px;
-    padding: 1rem 0;
+    
+    width:5rem;
+    padding: 0.5rem 0;
     flex-shrink:0;
     display:flex;
     align-items:center;
@@ -111,7 +114,7 @@
   
   }
   .carat-name{
-    color: black; font-size: var(--medium-font-size); margin-top: 3px;
+    color: var(--font-color); font-family: var(--font-family); font-size: var(--medium-font-size); margin-top: 3px;
   }
 
 
@@ -137,5 +140,23 @@
 
 
   .metal-name{
-  color: black; font-size: var(--small-font-size); margin-top: 3px;
+  color: var(--font-color); font-family: var(); font-size: var(--small-font-size); margin-top: 3px;
   } 
+
+
+  .activate-button{
+    opacity:1;
+    pointer-events:auto;
+  }
+  .deactivate-button{
+    opacity:0.2;
+    pointer-events: none;
+  }
+
+
+  @media all and (max-width: 600px) {
+
+    .type-name{
+        font-size: var(--small-font-size);
+    }
+  }

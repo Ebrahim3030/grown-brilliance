@@ -4,7 +4,9 @@ import {applyMaterial, loadMpdel, setupViewer } from "./components/viewer/Viewer
 import data from './updated-data.json';
 import { handleTotalPrice } from "./utils/handleTotalPrice";
 import { getMaterialUrl } from "./components/viewer/Shared";
-import { Category} from "./utils/renderComponents";
+import { Category} from "./components/Category";
+import { handleIncompatiblity } from "./utils/handleIncompatibility";
+import { Carat, Metal, Setting, Shape, Style, Type } from "./api";
 
 
 
@@ -14,56 +16,55 @@ declare global {
     interface Window {
      webgiViewer:ViewerApp
      imageShape:string,
-     allSettingDivs: HTMLElement[],
-     allShapeDivs: HTMLElement[],
-     allStyleDivs: HTMLElement[],
+     categoryInstances: Category[],
      selected:{
-        type:{id:number}
-        style:{price:number,model?:any,id:number},
-        shape:{model?:any,id:number},
-        carat:{price:number,id:number},
-        setting:{price:number,id:number},
-        metal:{price:number,color:string,id:number}
+        type:Type
+        style:Style & {model : any}
+        shape:Shape & {model : any},
+        carat:Carat,
+        setting:Setting,
+        metal:Metal
 
     } 
     
     }
 }
 window.imageShape="Round"
-window.allSettingDivs=[]
-window.allShapeDivs=[]
-window.allStyleDivs=[]
 
+const firstType=data.types[0]
 const firstStyle=data.types[0].styles[0];
 const firstCarat=data.carats[0];
 const firstSetting=data.settings[0];
 const firstMetal=data.metals[0];
 const firstShape=data.shapes[0];
 window.selected={
-    type:{id:0},
-    style:{price:firstStyle.price,id:firstStyle.id},
-    shape:{id:firstShape.id},
-    carat:{price:firstCarat.price,id:firstCarat.id},
-    setting:{price:firstSetting.price,id:firstSetting.id},
-    metal:{price:firstMetal.price,color:firstMetal.color,id:firstMetal.id}
+    type:firstType,
+    style:firstStyle as any,
+    shape:firstShape as Shape & {model:any},
+    carat:firstCarat,
+    setting:firstSetting as any,
+    metal:firstMetal
 }
+window.categoryInstances = []
 
 
 
 
 
+window.categoryInstances.push(
+    new Category(data.types,"type"),
+    new Category(data.types[0].styles,"style",true),
+    new Category(data.shapes, "shape",true),
+    new Category(data.carats,"carat"),
+    new Category(data.settings,"setting",true),
+    new Category(data.metals,"metal"),
+)
 
-new Category(data.types,"type");
+refreshCategories()
 
-new Category(data.types[0].styles,"style",undefined,true);
-
-new Category(data.shapes, "shape",undefined,true);
-
-new Category(data.carats,"carat")
-
-new Category(data.settings,"setting",undefined,true);
-
-new Category(data.metals,"metal");
+// handleIncompatiblity(data.shapes[0])
+// handleIncompatiblity(data.types[0].styles[0])
+// handleIncompatiblity(data.settings[0])
 
 
   handleTotalPrice()
@@ -76,36 +77,20 @@ new Category(data.metals,"metal");
  applyMaterial("Head",getMaterialUrl(window.selected.metal.color))
  applyMaterial("Gem 01","/metal/diamond-white-1.dmat")
  applyMaterial("Gem 02","/metal/diamond-white-1.dmat") 
- 
+
+
+
+ export function refreshCategories (){
+    window.categoryInstances.forEach((c)=>{
+        c.update()
+    })
+ }
 
 
 
 
 
 
-
-
-
-
-
-
-// const firstShapeIncompatible=data.shapes[0].incompatible.settings
-// handleIncompatiblity(firstShapeIncompatible,window.allSettingDivs,".setting-name")
-
-
-
-// const firstStyleIncompatible=data.types[0].styles[0].incompatible.settings
-// handleIncompatiblity(firstStyleIncompatible,window.allSettingDivs,".setting-name")
-
-
-
-// const firstSettingIncompatibleWithStyles=data.settings[0].incompatible.styles
-// handleIncompatiblity(firstSettingIncompatibleWithStyles,window.allStyleDivs,".style-name")
-
-
-
-// const firstSettingIncompatibleWithShapes=data.settings[0].incompatible.shapes
-// handleIncompatiblity(firstSettingIncompatibleWithShapes,window.allShapeDivs,".shape-name")
 
 
 

@@ -1,54 +1,43 @@
-interface Style {
-    id: number;
-    name: string;
-    incompatible: {
-        settings: string[];
-    };
+interface Option{
+    id:number,
+    name:string,
+}
+
+ export interface Style extends Option {
     image: string;
     price: number;
     model_link: string;
-}
-
-interface Type {
-    type: string;
+  }
+  
+  export interface Type {
     styles: Style[];
-}
-
-
-interface Shape {
-    id: number;
-    name: string;
+  }
+  
+ export interface Shape extends Option {
     incompatible: {
-        settings: string[];
+      setting: string[];
     };
     image: string;
     model_link: string;
-}
-
-interface Setting {
-    id: number;
-    name: string;
-    incompatible: {
-        styles: string[];
-        shapes: string[];
-    };
-    images: {
-        [key: string]: string; 
-    };
+  }
+  
+  export interface Setting extends Option{
+    images: { [key: string]: string };
     price: number;
-}
-
-
-interface Carat {
-    id: number;
-    name: string;
+    image: string;
+  }
+  
+  export interface Carat extends Option{
     price: number;
-}
-
-interface Metal {
-    id: number;
-    name: string;
-    color?: string; 
+  }
+  
+  export interface Metal extends Option{
+    color: string;
     image: string;
     price: number;
-}
+  }
+
+
+
+
+  

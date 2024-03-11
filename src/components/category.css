@@ -1,0 +1,103 @@
+.type-div{
+ 
+    margin-top: 20px;
+    height: 60px;
+    display: flex;
+  
+    width: 75%;
+    justify-content:flex-start;
+   
+    flex-shrink: 0;
+    column-gap: 10px;
+    align-items: center;
+    overflow-x: scroll; 
+    overflow-y: hidden;
+    flex-wrap: nowrap;
+  
+  }
+  
+  .type-div::-webkit-scrollbar {
+    height: 5px;
+  }
+  
+  .type-div::-webkit-scrollbar-thumb {
+    background-color: #776464;
+    border-radius: 5px;
+  }
+  
+  .type-div::-webkit-scrollbar-track {
+    background-color: #ddd;
+  }
+  .type-div div{
+    transition: 0.075s;
+  }
+  
+  .style-div, .shape-div, .setting-div{
+  margin-top: -1rem;
+  width: 100%;
+  background-color: var(--background);
+  height: 70%;
+  display: flex;
+  flex-shrink: 0;
+  column-gap: 20px;
+  align-items: center;
+  overflow-x: scroll; 
+  overflow-y: hidden;
+  flex-wrap: nowrap;
+  padding-bottom: 10px;
+  
+  }
+
+  .carat-div{
+    margin-top: -1rem;
+    width: 100%;
+    background-color: var(--background);
+    height: 50%;
+    display: flex;
+    flex-shrink: 0;
+    column-gap: 20px;
+    align-items: center;
+    padding-bottom: 10px;
+  }
+
+  .metal-div{
+    margin-top: -1rem;
+    width: 100%;
+    background-color: var(--background);
+    height: 50%;
+    display: flex;
+    column-gap: 20px;
+    align-items: center;
+    padding-bottom: 10px;
+  }
+
+  .style-div::-webkit-scrollbar,.shape-div::-webkit-scrollbar,
+  .carat-div::-webkit-scrollbar,.setting-div::-webkit-scrollbar {
+    height: 5px;
+  }
+  
+  .style-div::-webkit-scrollbar-thumb,.shape-div::-webkit-scrollbar-thumb,
+  .carat-div::-webkit-scrollbar-thumb,.setting-div::-webkit-scrollbar-thumb{
+    background-color: #776464;
+    border-radius: 5px;
+  }
+  
+  .style-div::-webkit-scrollbar-track,.shape-div::-webkit-scrollbar-track,
+  .carat-div::-webkit-scrollbar-track,.setting-div::-webkit-scrollbar-track
+   {
+    background-color: #ddd;
+  }
+
+  @media all and (max-width: 600px) {
+    .type-div{
+        width: 85%;
+    }
+   .carat-div{
+    overflow-x: scroll; 
+    overflow-y: hidden;
+    flex-wrap: nowrap;
+      }
+}
+
+
+  

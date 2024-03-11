@@ -1,29 +1,38 @@
 import { handleTotalPrice } from "./handleTotalPrice";
 import { getMaterialUrl } from "../components/viewer/Shared";
 import { applyMaterial, loadMpdel } from "../components/viewer/Viewer";
-import { Category } from "./renderComponents";
+import { Category } from "../components/Category";
+import datas from  "../updated-data.json"
+import { handleIncompatiblity } from "./handleIncompatibility";
 
 
 
-export async function typeButtonClicked(button:any,data:any){
+export async function typeButtonClicked(data:any){
     document.getElementById("style-div")!.innerHTML=''
-    console.log(data.styles)
-    new Category(data.styles,"style")
-    
- 
+    window.categoryInstances =  window.categoryInstances.filter((c) => c.category !== "style")
+    window.categoryInstances.push(new Category(data.styles,"style"))
+
 }
 
 
-export async function styleButtonClicked(button:any,data:any){
+export async function styleButtonClicked(data:any){
     window.selected.style.price=data.price;
     handleTotalPrice()
-    window.selected.style.model._modelObject.removeFromParent();
+    window.selected.style.model?._modelObject.removeFromParent();
     window.selected.style.model=await loadMpdel(data.model_link);
     applyMaterial("Shank",getMaterialUrl(window.selected.metal.color))
 
 }
 
 export async function shapeButtonClicked(button:any,data:any){
+    let spanInnerHTML = button.querySelector('span').innerHTML;
+    window.selected.shape.name=spanInnerHTML;
+    document.getElementById("setting-div")!.innerHTML=""
+
+    window.categoryInstances =  window.categoryInstances.filter((c) => c.category !== "setting")
+    window.categoryInstances.push(new Category(datas.settings,"setting",true))
+
+    handleIncompatiblity(data)
     window.selected.shape.model._modelObject.removeFromParent();
     window.selected.shape.model=await loadMpdel(data.model_link);
     applyMaterial("Head",getMaterialUrl(window.selected.metal.color))
@@ -33,7 +42,7 @@ export async function shapeButtonClicked(button:any,data:any){
 
 
 
-export async function caratButtonClicked(button:any,data:any){
+export async function caratButtonClicked(data:any){
     window.selected.carat.price=data.price
     handleTotalPrice()
    
@@ -41,7 +50,7 @@ export async function caratButtonClicked(button:any,data:any){
 
 
 
-export async function settingButtonClicked(button:any,data:any){
+export async function settingButtonClicked(data:any){
     window.selected.setting.price=data.price
     handleTotalPrice()
    
@@ -49,7 +58,7 @@ export async function settingButtonClicked(button:any,data:any){
 
 
 
-export async function metalButtonClicked(button:any,data:any){
+export async function metalButtonClicked(data:any){
     window.selected.metal.price=data.price
     handleTotalPrice()
     window.selected.metal.color=data.color

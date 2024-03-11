@@ -1,0 +1,218 @@
+{
+
+
+        "style":[
+            {
+                "id":1,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":3,
+                "incompatible":{
+                    "setting": ["Double Halo" , "Classic 6 Prong"]
+                }
+            },
+            {
+                "id":4,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":5,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":6,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":7,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":1,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":8,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":9,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":10,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":11,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":12,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            }
+            
+            
+        ],
+        "shape":[
+            {
+                "id":1,
+                "incompatible":{
+                    "setting": ["Double Halo"]
+                }
+            },
+            {
+                "id":2,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":3,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":4,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":20,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":5,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":6,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":7,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":8,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":9,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":10,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":11,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":12,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":13,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":14,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":15,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":16,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":17,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":18,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            },
+            {
+                "id":19,
+                "incompatible":{
+                    "setting": ["Classic 6 Prong","Double Halo"]
+                }
+            }
+        ],
+        "setting":[
+            {
+                "id":1,
+                "incompatible": {
+                    "style": [""]
+                  }
+            },
+            {
+                "id":2,
+                "incompatible": {
+                    "shape": ["Oval","Cushion","Emerald","Pear"],
+                    "style": ["Traditional Solitaire"]
+                  }
+            }
+        ]
+    
+}
