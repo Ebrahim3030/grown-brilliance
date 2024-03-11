@@ -5,7 +5,6 @@ import data from './updated-data.json';
 import { handleTotalPrice } from "./utils/handleTotalPrice";
 import { getMaterialUrl } from "./components/viewer/Shared";
 import { Category} from "./components/Category";
-import { handleIncompatiblity } from "./utils/handleIncompatibility";
 import { Carat, Metal, Setting, Shape, Style, Type } from "./api";
 
 
@@ -62,9 +61,6 @@ window.categoryInstances.push(
 
 refreshCategories()
 
-// handleIncompatiblity(data.shapes[0])
-// handleIncompatiblity(data.types[0].styles[0])
-// handleIncompatiblity(data.settings[0])
 
 
   handleTotalPrice()
