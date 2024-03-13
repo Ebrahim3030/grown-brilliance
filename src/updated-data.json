@@ -331,18 +331,18 @@
         "id": 1,
         "name": "White Gold",
         "color":"White Gold",
-        "image":"gol.jpeg",
+        "image":"Untitled (3).png",
         "price": 7457
     },{
         "id": 2,
         "name": "Yellow Gold",
-        "image":"sss.jpg",
+        "image":"Untitled (2).png",
         "price": 3500,
         "color":"Yellow Gold"
     },{
         "id": 3,
         "name": "Rose Gold",
-        "image":"sss.jpg",
+        "image":"Untitled (1).png",
         "price": 8468,
         "color":"Rose Gold"
     }

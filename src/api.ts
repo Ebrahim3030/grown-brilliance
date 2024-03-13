@@ -62,9 +62,6 @@ interface Option{
 const sampleShape: Shape = {
     "id": 1,
     "name": "Round",
-    "incompatible": {
-        "setting": ["Double Halo"]
-    },
     "image": "shape.png",
     "model_link": "Head/30141-Shank-Cathedral-2mm-4Prong-Basket - Claw Prong HEAD.glb"
 };
