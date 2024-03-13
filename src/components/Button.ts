@@ -24,20 +24,20 @@ export class Button {
   update() {
     //@ts-ignore
     if (this.isSelected()) {
-      if (this.buttonDOM.classList.contains("type-option")) {
-        this.buttonDOM.style.borderBottom = "2px solid #521400";
-        this.buttonDOM.style.opacity = "1";
+        if (this.buttonDOM.classList.contains("type-option")) {
+          this.buttonDOM.classList.add("selected-type-option");
+          this.buttonDOM.querySelector(".type-name")!.classList.add("selected-type-name");
+        } else {
+          this.buttonDOM.classList.add("selected");
+        }
       } else {
-        this.buttonDOM.style.border = "1px solid #521400";
+        if (this.buttonDOM.classList.contains("type-option")) {
+          this.buttonDOM.classList.remove("selected-type-option");
+          this.buttonDOM.querySelector(".type-name")!.classList.remove("selected-type-name");
+        } else {
+          this.buttonDOM.classList.remove("selected");
+        }
       }
-    } else {
-      if (this.buttonDOM.classList.contains("type-option")) {
-        this.buttonDOM.style.border = "none";
-        this.buttonDOM.style.opacity = "0.7";
-      } else {
-        this.buttonDOM.style.border = "none";
-      }
-    }
     // this.buttonDOM.addEventListener("mouseenter", function() {
     //     if (this.classList.contains("type-option")) {
     //         this.style.opacity = "1";

@@ -3,8 +3,7 @@
   background: white;
   border: none;
   cursor: pointer;
-  right: 55%;
-  margin-top: 4.5rem;
+  left: -40px;
   cursor: pointer;
   padding: 5px 10px;
   font-size: medium;
@@ -13,6 +12,8 @@
   border-radius: 50%;
   width: 10px;
   background-color: transparent;
+  top: 50%;
+  translate: 0 -50%;
   
  
 
@@ -22,8 +23,8 @@
   background: white;
   border: none;
   cursor: pointer;
-  right: 0;
-  margin-top: 4.5rem;
+  right: -40px;
+  top: 50%;
   cursor: pointer;
   cursor: pointer;
   padding: 5px 10px;
@@ -32,6 +33,7 @@
   font-weight: bold;
   border-radius: 50%;
   background-color: transparent;
+  translate: 0 -50%;
 
   
  

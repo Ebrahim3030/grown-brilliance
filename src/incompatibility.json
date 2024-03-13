@@ -5,7 +5,8 @@
             {
                 "id":1,
                 "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
+                    "setting": ["Classic 6 Prong","Double Halo"],
+                    "shape": ["Emerald"]
                 }
             },
             {

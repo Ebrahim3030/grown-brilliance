@@ -1,10 +1,11 @@
 :root {
-  --small-font-size: 0.5rem;
+  --small-font-size: 12px;
   --medium-font-size: 1rem;
   --large-font-size: 1.5rem;
-  --background: #f3f2f1;
- 
+  --background: #f3f1ed;
+  --font-family: 'PPFragment-SansRegular',sans-serif;
   --font-color:#521400;
+  --font-color-secondery: #dea593;
 }
 
 
@@ -39,26 +40,27 @@ body{
   border-radius: 0.5rem;
   width: 43%;
   position: fixed;
+  z-index: 100;
 
 
 }
 .ring-details{
-  width: 57%;
+  width: 49%;
   background-color: var(--background);
   display: flex;
   flex-direction: column;
   border-radius: 10px;
   align-items: center;
   margin-left: 42%;
+  padding: 0 4rem 1rem 3rem;
 }
 
 .ring-customization{
   display: flex;
   flex-direction: column;
-  align-items: center;
-  row-gap: 1rem;
-  width: 96%;
-  padding-bottom:0.5rem ;
+  width: 100%;
+  padding:0.5rem 4rem ;
+  
 
 }
 
@@ -68,50 +70,44 @@ body{
 .style{
   display: flex;
   flex-direction: column;
-  height: 10rem;
-  width: 90%;
-  background-color: var(--background)
+  background-color: var(--background);
+  padding: 12px 0;
+  position: relative;
   
 }
-.shape{
+.shape,.setting{
   display: flex;
   flex-direction: column;
-  height: 8rem;
-  width: 90%;
-  background-color:var(--background);
+  background-color: var(--background);
+  padding: 12px 0;
+  position: relative;
 }
-.setting{
-  display: flex;
-  flex-direction: column;
-  height: 9rem;
-  width: 90%;
-  background-color: var(--background)
-}
+
 .ring-metal, .carat{
   display: flex;
   flex-direction: column;
-  height: 6rem;
-  width: 90%;
-  background-color: var(--background)
+  background-color: var(--background);
+  padding: 12px 0;
 }
 
 
 .style h3, .shape h3, .carat h3, .setting h3, .ring-metal h3{
- 
   color: var(--font-color);
   font-family:var(--font-family);
-  opacity: 0.6;
+  opacity: 0.5;
+  margin: 0;
+  font-size:var(--small-font-size);
+  font-weight: 100;
+  padding-bottom: 5px;
 }
 
 
 
 
 .cart-details{
-
   height: 4rem;
   background-color: var(--background);
   width: 90%;
- 
   display: flex;
   align-items: center;
   justify-content: space-evenly;
@@ -119,19 +115,21 @@ body{
   padding: 0 1rem;
   border-radius: 20px;
   margin-left: 5px;
-
-
+  color: var(--font-color);
 }
 
 .matcing-band{
   display: flex;
-  
   align-items: center;
   column-gap: 30px;
+  opacity: 0.9;
 }
+
 .band-number{
   display: flex;
   column-gap: 10px;
+  opacity: 0.9;
+  
 
 }
 .band-number div{
@@ -144,6 +142,7 @@ body{
 }
 .price{
   display: flex;
+  opacity: 0.9;
 }
 .cart-details h3{
   font-weight: bold;
@@ -161,13 +160,22 @@ box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
 background-color: white;
 
 }
+@media all and (min-width: 1180px){
+  .setting{
+    position: unset;
+  }
+}
+@media all and (min-width: 701px) and (max-width:1000px){
+  .ring-details{
+    width: 45%;
+  }
+  .cart-details{
+    column-gap: 0.5rem;
+  }
 
+}
 
-
-
-
-
-@media all and (max-width: 600px) {
+@media all and (max-width: 700px) {
 
   .main-section{
     flex-direction: column;
@@ -177,6 +185,7 @@ background-color: white;
     width: 100%;
     height: 400px;
     position: fixed;
+    margin-left: -15px;
   }
   .ring-details{
     width: 99%;

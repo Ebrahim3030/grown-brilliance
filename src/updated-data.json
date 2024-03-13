@@ -2,7 +2,7 @@
   "types": [
     {
       "id": 1,
-      "name": "ENGRAVING",
+      "name": "POPULAR",
       "styles": [
         {
           "id": 1,
@@ -24,6 +24,20 @@
             "image": "./design.png",
             "price": 8566,
             "model_link":"Shank/30147-Shank-Knife-2mm-HiddenHalo - Claw Prong Shank.glb"
+        },
+        {
+            "id": 4,
+            "name": "lyul",
+            "image": "./design.png",
+            "price": 374,
+            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
+        },
+        {
+            "id": 4,
+            "name": "lyul",
+            "image": "./design.png",
+            "price": 374,
+            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
         },
         {
             "id": 4,
@@ -65,6 +79,20 @@
             "image": "./design.png",
             "price": 6798,
             "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
+        },
+        {
+            "id": 4,
+            "name": "lyul",
+            "image": "./design.png",
+            "price": 374,
+            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
+        },
+        {
+            "id": 4,
+            "name": "lyul",
+            "image": "./design.png",
+            "price": 374,
+            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
         }
       ]
     },
@@ -98,6 +126,20 @@
             "name": "Twist",
             "image": "./design.png",
             "price": 236,
+            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
+        },
+        {
+            "id": 4,
+            "name": "lyul",
+            "image": "./design.png",
+            "price": 374,
+            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
+        },
+        {
+            "id": 4,
+            "name": "lyul",
+            "image": "./design.png",
+            "price": 374,
             "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
         }
       ]
@@ -287,19 +329,19 @@
   "metals": [
     {
         "id": 1,
-        "name": "14K",
+        "name": "White Gold",
         "color":"White Gold",
         "image":"gol.jpeg",
         "price": 7457
     },{
         "id": 2,
-        "name": "14K",
+        "name": "Yellow Gold",
         "image":"sss.jpg",
         "price": 3500,
         "color":"Yellow Gold"
     },{
         "id": 3,
-        "name": "18K",
+        "name": "Rose Gold",
         "image":"sss.jpg",
         "price": 8468,
         "color":"Rose Gold"
