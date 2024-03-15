@@ -3,12 +3,19 @@ import { getMaterialUrl } from "../components/viewer/Shared";
 import { applyMaterial, loadMpdel } from "../components/viewer/Viewer";
 import { Category } from "../components/Category";
 import datas from  "../updated-data.json"
+import { timeout } from "webgi";
 
 
 
 export async function typeButtonClicked(data:any){
-    document.getElementById("style-div")!.innerHTML=''
+    // document.getElementById("style-div")!.innerHTML=''
+    const c=window.categoryInstances.find((c) => c.category == "style");
+    c?.buttons.forEach(button=>{
+        button.exit()
+    })
     window.categoryInstances =  window.categoryInstances.filter((c) => c.category !== "style")
+    // await timeout(500)
+    
     window.categoryInstances.push(new Category(data.styles,"style"))
 
 }
@@ -26,8 +33,11 @@ export async function styleButtonClicked(data:any){
 export async function shapeButtonClicked(button:any,data:any){
     let spanInnerHTML = button.querySelector('span').innerHTML;
     window.selected.shape.name=spanInnerHTML;
-    document.getElementById("setting-div")!.innerHTML=""
-
+    // document.getElementById("setting-div")!.innerHTML=""
+    const c=window.categoryInstances.find((c) => c.category == "setting");
+    c?.buttons.forEach(button=>{
+        button.exit()
+    })
     window.categoryInstances =  window.categoryInstances.filter((c) => c.category !== "setting")
     window.categoryInstances.push(new Category(datas.settings,"setting",true))
 

@@ -50,7 +50,16 @@ export class Button {
       this.buttonDOM.classList.remove("deactivate-button");
     }
   }
-
+  exit(){
+    this.buttonDOM.style.animation="fadeOut 0.5s "
+    // this.buttonDOM.style.position="absolute"
+    this.buttonDOM.addEventListener("animationend",()=>{
+        
+        this.buttonDOM.remove()
+        console.log("asfa")
+        // document.getElementById("style-div")!.innerHTML=''
+    })
+  }
   isIncompatible() {
     let result = false;
 
