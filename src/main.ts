@@ -50,8 +50,9 @@ window.categoryInstances = [];
         new Category(data.settings, "setting", true),
         new Category(data.metals, "metal")
     );
+    document.getElementById("ring-customization")!.style.visibility="visible"
 
-    refreshCategories();
+    // refreshCategories();
 
     handleTotalPrice();
     setupViewer();

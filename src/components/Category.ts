@@ -3,6 +3,8 @@ import { Style, Type, Shape, Setting, Carat, Metal } from '../api';
 import { Button } from "./Button";
 import incompaltibilityData from "../incompatibility.json"
 import { ScrollButton } from "./scrollButton";
+import { timeout } from "webgi";
+import { refreshCategories } from "../main";
 
 
 export class Category {
@@ -20,6 +22,7 @@ export class Category {
     this.buttons = [];
     
     this.renderButtons();
+    
     const categoryDiv = document.getElementById(this.category + "-div");
     if(categoryDiv && allowScroll){
         new ScrollButton(categoryDiv, -1);
@@ -34,12 +37,12 @@ export class Category {
       button.update();
     });
 }
-renderButtons() {
+async renderButtons() {
       const categoryDiv = document.getElementById(this.category + "-div");
     if (!categoryDiv) return;
     let btnInco : any;
     
-    this.data.forEach((element: any) => {
+    for(let element of this.data) {
       if(incompaltibilityData[this.category as keyof typeof incompaltibilityData]){
         btnInco = incompaltibilityData[this.category as keyof typeof incompaltibilityData].find((b) => b.id === element.id)?.incompatible
       }
@@ -47,11 +50,12 @@ renderButtons() {
         element,
         this.category,
         btnInco
-      );
-      button.addButtonToDOM();
-      this.buttons.push(button);
-    });
-
-  }
-
+        );
+        button.addButtonToDOM();
+        this.buttons.push(button);
+        await timeout(70)
+      };
+ 
+    }
+    
 }

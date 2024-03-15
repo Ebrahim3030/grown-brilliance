@@ -14,30 +14,25 @@
   background-color: transparent;
   top: 50%;
   translate: 0 -50%;
+  transition: 0.3s;
   
- 
 
 }
 .scroll-right-button{
   position: absolute;
-  background: white;
   border: none;
   cursor: pointer;
   right: -40px;
   top: 50%;
   cursor: pointer;
-  cursor: pointer;
-  padding: 5px 10px;
-  font-size: medium;
-  color: brown;
-  font-weight: bold;
-  border-radius: 50%;
   background-color: transparent;
   translate: 0 -50%;
-
-  
- 
+  transition: 0.3s;
 }
+.scroll-right-button:hover,.scroll-left-button:hover{
+    scale: 1.2;
+}
+
 .scroll-right-button img, .scroll-left-button img{
     width: 20px;
 }

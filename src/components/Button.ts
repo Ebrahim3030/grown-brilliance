@@ -15,11 +15,12 @@ export class Button {
   buttonDOM;
   inco;
   constructor(data: any, category: string, incompatiblity: any) {
+      this.inco = incompatiblity;
     this.data = data;
     this.category = category;
     this.buttonDOM = this.createButton();
     this.addButtonToDOM();
-    this.inco = incompatiblity;
+    this.update()
   }
   update() {
     //@ts-ignore
@@ -28,28 +29,18 @@ export class Button {
           this.buttonDOM.classList.add("selected-type-option");
           this.buttonDOM.querySelector(".type-name")!.classList.add("selected-type-name");
         } else {
-          this.buttonDOM.classList.add("selected");
+            this.buttonDOM.classList.add("selected")
         }
       } else {
         if (this.buttonDOM.classList.contains("type-option")) {
           this.buttonDOM.classList.remove("selected-type-option");
           this.buttonDOM.querySelector(".type-name")!.classList.remove("selected-type-name");
         } else {
-          this.buttonDOM.classList.remove("selected");
+            this.buttonDOM.classList.remove("selected")
         }
       }
-    // this.buttonDOM.addEventListener("mouseenter", function() {
-    //     if (this.classList.contains("type-option")) {
-    //         this.style.opacity = "1";
-    //     }
-    // });
-    
-    // this.buttonDOM.addEventListener("mouseleave", function() {
-    //     if (this.classList.contains("type-option")) {
-    //         this.style.opacity = "0.7";
-    //     }
-    // });
-    this.buttonDOM.style.transition = "opacity 0.3s";
+
+  
 
     if (this.isIncompatible()) {
       this.buttonDOM.classList.remove("activate-button");
@@ -100,6 +91,7 @@ export class Button {
     let img = document.createElement("img");
     let span = document.createElement("span");
 
+    button.classList.add("option");
     let buttonClass = `${this.category}-option`;
     let imgClass = `${this.category}-img`;
     let spanClass = `${this.category}-name`;

@@ -60,7 +60,8 @@
   }
 
   .style-div::-webkit-scrollbar,.shape-div::-webkit-scrollbar,
-  .carat-div::-webkit-scrollbar,.setting-div::-webkit-scrollbar {
+  .carat-div::-webkit-scrollbar,.setting-div::-webkit-scrollbar,
+  .metal-div::-webkit-scrollbar {
     height: 0;
   }
 /*   
@@ -84,6 +85,11 @@
     overflow-x: scroll; 
     overflow-y: hidden;
     flex-wrap: nowrap;
+      }
+      .metal-div{
+        overflow-x: scroll; 
+        overflow-y: hidden;
+        flex-wrap: nowrap;
       }
 }
 

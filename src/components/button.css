@@ -12,6 +12,31 @@
   --font-family: "PPFragment-SansRegular", sans-serif;
 }
 
+@keyframes fadeInUp {
+    /* from {
+      opacity: 0;
+    } */
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeInHalf {
+    /* from {
+      opacity: 0;
+    } */
+    to {
+      opacity: 0.5;
+    }
+  }
+.option{
+    opacity: 0;
+    transition: 0.3s;
+    border: 1px solid transparent;
+    animation: fadeInUp 1s ease-out forwards;
+}
+
+
 .type-option {
   width: auto;
   height: 2rem;
@@ -21,10 +46,15 @@
   font-size: 15px;
   flex-shrink: 0;
   cursor: pointer;
-  border: none;
   background-color: transparent;
   position: relative;
+  border: none;
 }
+
+.type-option:hover{
+    border: none !important;
+}
+
 .type-option::after {
     content: "";
     position: absolute;
@@ -33,13 +63,17 @@
     width: 100%;
     height: 2px;
     background-color: #dea593;
-    transform: scaleX(0); /* Start with zero width */
-    transition: transform 0.25s;
+    transform: scaleX(0); 
+    transition: 0.3s;
+    border: none;
   }
   
   .type-option.selected-type-option::after {
-    transform: scaleX(1); /* When selected, expand the line to full width */
+    transform: scaleX(1); 
+    border: none;
   }
+
+
 
 .type-name {
   color: #521400;
@@ -50,7 +84,7 @@
   transition: 0.3s;
 }
 .selected-type-option {
-  border:0;
+  border:none;
 }
 
 .selected-type-name {
@@ -58,6 +92,7 @@
   }
 .type-name:hover {
     opacity: 1;
+    scale: 1.1;
   }
 
 
@@ -69,7 +104,6 @@
   align-items: center;
   flex-direction: column;
   cursor: pointer;
-  border: none;
   background-color: var(--button-background);
   padding: 8px 10px;
 }
@@ -84,8 +118,9 @@
   font-family: var(--font-family);
   font-size: var(--small-font-size);
   opacity: 0.9;
-}
+  transition: 0.5s;
 
+}
 
 
 
@@ -97,7 +132,6 @@
     flex-direction: column;
     cursor: pointer;
     background-color: var(--button-background);
-    border: none;
     padding: 8px 10px;
 
   }
@@ -112,6 +146,9 @@
     margin-top: 3px;
     opacity: 0.9;
   }
+  .option:hover{
+    border: 1px solid #521400
+  }
 
 
 
@@ -125,7 +162,6 @@
   flex-direction: column;
   cursor: pointer;
   background-color: var(--button-background);
-  border: none;
   padding: 8px 10px;
 }
 .setting-name {
@@ -135,7 +171,7 @@
   opacity: 0.9;
 }
 .setting-img {
-  width: 4rem;
+  height: 4rem;
 }
 
 
@@ -149,7 +185,6 @@
   justify-content: center;
   cursor: pointer;
   border-radius: 5px;
-  border: none;
   background-color: var(--button-background);
   padding: 8px 10px;
 }
@@ -170,7 +205,6 @@
   gap: 0.5rem;
   cursor: pointer;
   border-radius: 5px;
-  border: none;
   background-color: var(--button-background);
   padding: 8px 10px;
 
@@ -192,18 +226,19 @@
 }
 
 .activate-button {
-  opacity: 1;
   pointer-events: auto;
 }
 .deactivate-button {
-  opacity: 0.5;
+  /* opacity: 0.5 !important; */
   pointer-events: none;
+  animation: fadeInHalf 1s ease-out forwards !important;
 }
 
-  .selected {
+
+.selected {
+    transition-duration:0.2s ;
     border: 1px solid #521400;
   }
-  
 
 @media all and (max-width: 600px) {
   .type-name {
