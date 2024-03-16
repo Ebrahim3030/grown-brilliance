@@ -29,14 +29,14 @@ export class Button {
           this.buttonDOM.classList.add("selected-type-option");
           this.buttonDOM.querySelector(".type-name")!.classList.add("selected-type-name");
         } else {
-            this.buttonDOM.classList.add("selected")
+            this.buttonDOM.classList.add("selected-button")
         }
       } else {
         if (this.buttonDOM.classList.contains("type-option")) {
           this.buttonDOM.classList.remove("selected-type-option");
           this.buttonDOM.querySelector(".type-name")!.classList.remove("selected-type-name");
         } else {
-            this.buttonDOM.classList.remove("selected")
+            this.buttonDOM.classList.remove("selected-button")
         }
       }
 
@@ -52,12 +52,9 @@ export class Button {
   }
   exit(){
     this.buttonDOM.style.animation="fadeOut 0.5s "
-    // this.buttonDOM.style.position="absolute"
     this.buttonDOM.addEventListener("animationend",()=>{
         
         this.buttonDOM.remove()
-        console.log("asfa")
-        // document.getElementById("style-div")!.innerHTML=''
     })
   }
   isIncompatible() {
@@ -100,7 +97,9 @@ export class Button {
     let img = document.createElement("img");
     let span = document.createElement("span");
 
-    button.classList.add("option");
+    button.classList.add("button");
+    img.classList.add("img");
+    span.classList.add("name");
     let buttonClass = `${this.category}-option`;
     let imgClass = `${this.category}-img`;
     let spanClass = `${this.category}-name`;
@@ -140,7 +139,6 @@ export class Button {
     //@ts-ignore
     window.selected[this.category] = {...window.selected[this.category],...this.data,inco: this.inco};
     refreshCategories();
-    // handleIncompatiblxity(this.data);
 
     switch (this.category) {
       case "type":

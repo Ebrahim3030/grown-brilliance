@@ -1,16 +1,9 @@
 .scroll-left-button {
   position: absolute;
-  background: white;
   border: none;
   cursor: pointer;
   left: -40px;
   cursor: pointer;
-  padding: 5px 10px;
-  font-size: medium;
-  color: brown;
-  font-weight: bold;
-  border-radius: 50%;
-  width: 10px;
   background-color: transparent;
   top: 50%;
   translate: 0 -50%;

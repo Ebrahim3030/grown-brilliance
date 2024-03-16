@@ -4,7 +4,6 @@ import { Button } from "./Button";
 import incompaltibilityData from "../incompatibility.json"
 import { ScrollButton } from "./scrollButton";
 import { timeout } from "webgi";
-import { refreshCategories } from "../main";
 
 
 export class Category {

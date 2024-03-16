@@ -13,247 +13,122 @@
 }
 
 @keyframes fadeInUp {
-
-    to {
-      opacity: 1;
-    }
+  to {
+    opacity: 1;
   }
-
-  @keyframes fadeInHalf {
-
-    to {
-      opacity: 0.5;
-    }
-  }
-  /* Fade-out animation */
-  @keyframes fadeOut {
-    from {
-      opacity: 1;
-    }
-    to {
-      opacity: 0;
-      /* transform: translateY(50px);  */
-    }
-  }
-
-.style-option {
-    animation-duration: 2s; /* Duration can be adjusted */
-    animation-fill-mode: forwards; /* Keeps the element in the final state of the animation */
 }
 
-.option{
+@keyframes fadeInHalf {
+  to {
+    opacity: 0.5;
+  }
+}
+
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
     opacity: 0;
-    transition: 0.5s;
-    border: 1px solid transparent;
-    animation: fadeInUp 1s ease-out forwards;
-    animation-delay:0.5s;
+  }
 }
 
-.option:hover{
-  border: 1px solid #521400
+.button {
+  opacity: 0;
+  transition: 0.5s;
+  border: 1px solid transparent;
+  animation: fadeInUp 1s ease-out forwards;
+  animation-delay: 0.5s;
+  cursor: pointer;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  cursor: pointer;
+  background-color: var(--button-background);
+  padding: 0.5rem 0.6rem;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.button:hover {
+  border: 1px solid #521400;
+}
+.selected-button {
+  transition-duration: 0.2s;
+  border: 1px solid var(--font-color);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.img {
+  height: 4rem;
+}
+.name {
+  color: var(--font-color);
+  font-family: var(--font-family);
 }
 
 .type-option {
-  width: auto;
-  height: 2rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 15px;
-  flex-shrink: 0;
-  cursor: pointer;
+  border: none;
   background-color: transparent;
-  position: relative;
+  padding: 0;
+}
+
+.type-option:hover {
   border: none;
 }
 
-.type-option:hover{
-    border: none !important;
+.type-option::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #dea593;
+  transform: scaleX(0);
+  transition: 0.3s;
+  border: none;
 }
 
-.type-option::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background-color: #dea593;
-    transform: scaleX(0); 
-    transition: 0.3s;
-    border: none;
-  }
-  
-  .type-option.selected-type-option::after {
-    transform: scaleX(1); 
-    border: none;
-  }
-
-
+.selected-type-option::after {
+  transform: scaleX(1);
+  border: none;
+}
 
 .type-name {
-  color: #521400;
-  font-family: var(--font-family);
   font-size: var(--medium-font-size);
-  margin-top: 3px;
   opacity: 0.5;
   transition: 0.3s;
 }
-.selected-type-option {
-  border:none;
-}
 
 .selected-type-name {
-    opacity: 1;
-  }
+  opacity: 1;
+}
 .type-name:hover {
-    opacity: 1;
-    scale: 1.1;
-  }
-
-
-
-.style-option {
-  border-radius: 5px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  cursor: pointer;
-  background-color: var(--button-background);
-  padding: 8px 10px;
+  opacity: 1;
+  scale: 1.1;
 }
-.style-img {
-  width: 8rem;
-  object-fit: cover;
-  border-radius: 12px;
-}
-.style-name {
-  color: var(--font-color);
-  font-weight: 500;
-  font-family: var(--font-family);
-  font-size: var(--small-font-size);
-  opacity: 0.9;
-  transition: 0.5s;
-
-}
-
-
-
-.shape-option {
-    border-radius: 5px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    cursor: pointer;
-    background-color: var(--button-background);
-    padding: 8px 10px;
-
-  }
-  .shape-img {
-    width: 4rem;
-    border-radius: 12px;
-  }
-  .shape-name {
-    color: var(--font-color);
-    font-family: var(--font-family);
-    font-size: var(--small-font-size);
-    margin-top: 3px;
-    opacity: 0.9;
-  }
-
-
-
-
-
-.setting-option {
-  border-radius: 5px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  cursor: pointer;
-  background-color: var(--button-background);
-  padding: 8px 10px;
-}
-.setting-name {
-  color: #521400;
-  font-family: var(--font-family);
-  font-size: var(--small-font-size);
-  opacity: 0.9;
-}
-.setting-img {
-  height: 4rem;
-}
-
-
-
-
-.carat-option {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  justify-content: center;
-  cursor: pointer;
-  border-radius: 5px;
-  background-color: var(--button-background);
-  padding: 8px 10px;
-}
-.carat-name {
-  color: var(--font-color);
-  font-family: var(--font-family);
-  font-size: var(--small-font-size);
-  opacity: 0.9;
-}
-
-
 
 .metal-option {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  cursor: pointer;
-  border-radius: 5px;
-  background-color: var(--button-background);
-  padding: 8px 10px;
-
-
+  flex-direction: row;
+  column-gap: 0.5rem;
 }
 .metal-img {
-  width: 20px;
-  height: 20px;
-  object-fit: cover;
-  border-radius: 100%;
-  
-}
-
-.metal-name {
-  color: var(--font-color);
-  font-family: var(--font-family);
-  font-size: var(--small-font-size);
-  opacity: 0.9;
+  height: 1.5rem;
+  width: 1.5rem;
+  border-radius: 1.5rem;
 }
 
 .activate-button {
   pointer-events: auto;
 }
 .deactivate-button {
-  /* opacity: 0.5 !important; */
   pointer-events: none;
-  animation: fadeInHalf 1s ease-out forwards ;
+  animation: fadeInHalf 1s ease-out forwards;
   animation-delay: 0.5s;
 }
-
-
-.selected {
-    transition-duration: 0.2s;
-    border: 1px solid #521400;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
-  }
 
 @media all and (max-width: 600px) {
   .type-name {

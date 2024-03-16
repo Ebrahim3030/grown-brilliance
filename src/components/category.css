@@ -1,40 +1,18 @@
-.type-div{
- 
 
-    height: 60px;
-    display: flex;
-    width: 75%;
-    justify-content:flex-start;
-    flex-shrink: 0;
-    column-gap: 10px;
-    align-items: center;
-  }
-  
-  
-  .type-div div{
-    transition: 0.075s;
-  }
-  
-  .style-div{
-  background-color: var(--background);
+
+.category{
   display: flex;
-  flex-shrink: 0;
-  column-gap: 20px;
+  column-gap: 1.2rem;
   align-items: center;
-  overflow-x: scroll; 
-  overflow-y: hidden;
-  flex-wrap: nowrap;
-
-
   
+}
+
+
+.type-div{
+    margin:1.2rem 0 ;
   }
 
-  .setting-div,.shape-div{
-    background-color: var(--background);
-    display: flex;
-    flex-shrink: 0;
-    column-gap: 20px;
-    align-items: center;
+  .style-div,.shape-div,.setting-div,.carat-div,.metal-div{
     overflow-x: scroll; 
     overflow-y: hidden;
     flex-wrap: nowrap;
@@ -42,55 +20,18 @@
 
   }
 
-  .carat-div{
-    background-color: var(--background);
-    display: flex;
-    flex-shrink: 0;
-    column-gap: 20px;
-    align-items: center;
-    overflow-x: scroll;
-  }
-
-  .metal-div{
-    background-color: var(--background);
-    display: flex;
-    column-gap: 20px;
-    align-items: center;
-   
-  }
 
   .style-div::-webkit-scrollbar,.shape-div::-webkit-scrollbar,
   .carat-div::-webkit-scrollbar,.setting-div::-webkit-scrollbar,
   .metal-div::-webkit-scrollbar {
     height: 0;
   }
-/*   
-  .style-div::-webkit-scrollbar-thumb,.shape-div::-webkit-scrollbar-thumb,
-  .carat-div::-webkit-scrollbar-thumb,.setting-div::-webkit-scrollbar-thumb{
-    background-color: #776464;
-    border-radius: 5px;
-  }
-  
-  .style-div::-webkit-scrollbar-track,.shape-div::-webkit-scrollbar-track,
-  .carat-div::-webkit-scrollbar-track,.setting-div::-webkit-scrollbar-track
-   {
-    background-color: #ddd;
-  } */
 
   @media all and (max-width: 600px) {
     .type-div{
         width: 85%;
     }
-   .carat-div{
-    overflow-x: scroll; 
-    overflow-y: hidden;
-    flex-wrap: nowrap;
-      }
-      .metal-div{
-        overflow-x: scroll; 
-        overflow-y: hidden;
-        flex-wrap: nowrap;
-      }
+
 }
 
 

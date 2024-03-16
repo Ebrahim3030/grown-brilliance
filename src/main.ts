@@ -9,7 +9,6 @@ import { Carat, Metal, Setting, Shape, Style, Type } from "./api";
 declare global {
     interface Window {
         webgiViewer: ViewerApp;
-        imageShape: string;
         categoryInstances: Category[];
         selected: {
             type: Type;
@@ -22,7 +21,6 @@ declare global {
     }
 }
 
-window.imageShape = "Round";
 window.categoryInstances = [];
 
 (async () => {
@@ -50,9 +48,9 @@ window.categoryInstances = [];
         new Category(data.settings, "setting", true),
         new Category(data.metals, "metal")
     );
+
     document.getElementById("ring-customization")!.style.visibility="visible"
 
-    // refreshCategories();
 
     handleTotalPrice();
     setupViewer();
