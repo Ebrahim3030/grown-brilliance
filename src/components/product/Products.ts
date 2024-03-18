@@ -65,7 +65,7 @@ export async function applyVariant(variant: Variant, config: ProductConfig, cara
 
     await ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(
         variant.alloys[0].layer,
-        getMaterialUrl(variant.alloys[0].label.replace(/^\d+\s*/, ''))
+        getMaterialUrl(variant.alloys[0].name)
     );
 
     let stones = await window.tapi.getStones(variant.stoneconfigs[0].hash);

@@ -8,4 +8,5 @@ export const API_DATA = (window as any).API_DATA || {
     GET_STONES: "getStones/:hash",
     DETERMINE_PRICE: "determinePrice",
     PLACE_ORDER: "placeOrder",
+    localStorage: window.localStorage,
 }

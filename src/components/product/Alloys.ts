@@ -1,4 +1,4 @@
-import { getMaterialUrl } from "../viewer/Shared";
+import {getMaterialUrl, getMetalMaterialImage} from "../viewer/Shared";
 import { determinePrice } from "./Price";
 import {Alloy} from '../../api'
 
@@ -9,26 +9,23 @@ const labelImageMap = {
 }
 
 export default function Alloys(alloy: Alloy, variantId: number, configId: number) {
-  const image = Object.entries(labelImageMap).find(([key]) => alloy.label.includes(key))?.[1] || "whitegold.png";
-  const cleanedLabel = alloy.label.replace(/^\d+\s*[-\s]*/, "");
+  const image = getMetalMaterialImage(alloy.name) || "whitegold.png";
 
   const AlloysButton = document.createElement("div");
   AlloysButton.className = "alloy";
   AlloysButton.innerHTML = /*html*/ `
     <img src="./images/${image}" class="alloy-image"/>
     <div>
-      ${cleanedLabel}
+      ${alloy.label}
     </div>`;
 
   AlloysButton.addEventListener("click", () => {
-    document.getElementById("checkout-metal")!.innerHTML=alloy.label
+    document.getElementById("checkout-metal")!.innerHTML=alloy.name
     determinePrice(undefined, undefined, [alloy])
-    handleClickAlloy(AlloysButton, alloy.layer, cleanedLabel);
+    handleClickAlloy(AlloysButton, alloy.layer, alloy.name);
   });
 
-
   return AlloysButton;
-
 }
 
 

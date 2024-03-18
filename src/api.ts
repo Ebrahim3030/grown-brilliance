@@ -1,20 +1,45 @@
 import {API_DATA} from './API_DATA'
 
 export class TraumwerkAPI{
+    cache: Record<string, any> = {}
+    localstorge = API_DATA.localStorage as Storage | undefined
+
+    saveCache(type: string, id: string|number, value: any){
+        value = JSON.stringify(value)
+        id = type + '-' + id
+        this.cache[id] = value
+        this.localstorge?.setItem(id, value)
+    }
+
+    getCache(type: string, id: string|number){
+        id = type + '-' + id
+        const res = this.cache[id] ?? this.localstorge?.getItem(id)
+        return res !== undefined ? JSON.parse(res) : res;
+    }
+
     /**
      * Collections with products
      */
     async getCollections(): Promise<Collection[]> {
+        const cache = this.getCache('collections', 'all')
+        if(cache) return cache
         const response = await fetch(API_DATA.BASE_URL + API_DATA.GET_PRODUCTS);
-        return (await response.json())?.data as Collection[] || [sampleCollection]
+        let res = (await response.json())?.data as Collection[] || [sampleCollection]
+        this.saveCache('collections', 'all', res)
+        return res
     }
 
     /**
      * Get the client data
      */
     async getClientData(): Promise<ClientData> {
+        const cache = this.getCache('clientData', 'all')
+        if(cache) return cache
+
         const response = await fetch(API_DATA.BASE_URL + API_DATA.GET_CLIENT_DATA);
-        return (await response.json())?.data as ClientData || sampleClientData
+        let res = (await response.json())?.data as ClientData || sampleClientData
+        this.saveCache('clientData', 'all', res)
+        return res;
     }
 
     /**
@@ -22,8 +47,11 @@ export class TraumwerkAPI{
      * @param productId
      */
     async getProductConfig(productId: number): Promise<ProductConfig> {
+        const cache = this.getCache('productConfig', productId)
+        if(cache) return cache
         const response = await fetch(API_DATA.BASE_URL + API_DATA.GET_PRODUCT_CONFIG.replace(':productId', productId.toString()));
         const data = (await response.json())?.data || sampleProductConfig
+        this.saveCache('productConfig', productId, data)
         return data
     }
 
@@ -32,8 +60,11 @@ export class TraumwerkAPI{
      * @param hash
      */
     async getStones(hash: string): Promise<Stone[]> {
+        const cache = this.getCache('stones', hash)
+        if(cache) return cache
         const response = await fetch(API_DATA.BASE_URL + API_DATA.GET_STONES.replace(':hash', hash));
         const data = (await response.json())?.data as Stone[] || [sampleStone]
+        this.saveCache('stones', hash, data)
         return data
     }
 

@@ -15,6 +15,6 @@ export async function determinePrice(product?: number, variant?: number, alloys?
     // console.log("Price:", price);
     const priceDetermine=document.getElementById("price") as HTMLElement
     priceDetermine.innerHTML= "&euro;" + price
-    const totalDaiv= document.getElementById("total") as HTMLElement
-    totalDaiv.innerHTML=`Total price: &euro;${price}`
+    const totalDiv= document.getElementById("total") as HTMLElement
+    totalDiv.innerHTML=`Total price: &euro;${price}`
 }

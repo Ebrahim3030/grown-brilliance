@@ -1,5 +1,5 @@
 import { MaterialPresetPlugin } from "../viewer/MaterialPresetPlugin";
-import { getDiamondUrl } from "../viewer/Shared";
+import {getDiamondLabel, getDiamondUrl} from "../viewer/Shared";
 import DiamondDetails from "./DiamondDetails";
 import {Stone} from '../../api'
 
@@ -9,6 +9,7 @@ const nameImageMap = {
   "yellow sapphire": "yellow.png",
   "emerland": "green.png",
   "sapphire": "blue.png",
+  "cubiczirconia": "silver.png",
 }
 
 export default function StonesOptions(
@@ -23,7 +24,7 @@ export default function StonesOptions(
   StonesOptions.innerHTML = /*html*/ `
     <img src="./images/${image}" class="stones-option-image"/>
     <div>
-      ${name}
+      ${getDiamondLabel(name)}
     </div>
 `;
 
