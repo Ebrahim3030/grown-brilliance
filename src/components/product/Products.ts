@@ -18,7 +18,25 @@ function handleClickCarat(clickedCarat: HTMLElement) {
     currentSelectedCarat = clickedCarat;
     currentSelectedCarat.classList.add("selected-carat")
 }
+// document.addEventListener("DOMContentLoaded", function() {
+//     const DiamondsContainer = document.getElementById("diamond")!;
+//     DiamondsContainer.addEventListener("click", () => {
+//         document.getElementById("details")!.style.display = "none";
+//         const sij = document.getElementById("ProductOptions")!;
+//         sij.style.display = "flex";
 
+//         // Remove all child nodes from sij
+//         while (sij.firstChild) {
+//             sij.removeChild(sij.firstChild);
+//         }
+
+//         const diamondDiv = document.getElementById("diamond-button")!;
+//         const naturalOption = document.getElementById("naturalOption") as HTMLElement;
+//         console.log(diamondDiv);
+
+//         sij.appendChild(diamondDiv);
+//     });
+// });
 export default function Products(
     variant: Variant,
     config: ProductConfig
@@ -67,13 +85,19 @@ export async function applyVariant(variant: Variant, config: ProductConfig, cara
         variant.alloys[0].layer,
         getMaterialUrl(variant.alloys[0].name)
     );
-
-    let stones = await window.tapi.getStones(variant.stoneconfigs[0].hash);
-    await ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(
-        variant.stoneconfigs[0].layer,
-        getDiamondUrl(stones[0]?.type)
-    );
-
+    // @ts-ignore
+    const stones = await window.tapi.getStones(variant.stoneconfigs?.[0]?.hash);
+    if (stones && stones[0]?.type) {
+        const diamondUrl = stones[0]?.type ? getDiamondUrl(stones[0].type) : undefined;
+        if (diamondUrl) {
+            
+            await ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(
+                // @ts-ignore
+                variant.stoneconfigs?.[0]?.layer,
+                diamondUrl
+            );
+        }
+    }
     window.webgiViewer.renderEnabled = true
 
     API_DATA.FIT_TO_VIEW && await window.webgiViewer.fitToView()
@@ -104,7 +128,9 @@ const clearScene = () => {
     // viewer?.getPluginByType<any>("Diamond")?.disposeAllCacheMaps();
 };
 
-function renderMetals(product: ProductConfig, variant: Variant) {
+
+
+function renderMetals(product: ProductConfig, variant: any) {
     const variantsContainer = document.getElementById("variant")!;
     variantsContainer.innerHTML = "";
 
@@ -112,12 +138,49 @@ function renderMetals(product: ProductConfig, variant: Variant) {
     variantsContainer.appendChild(variantElement);
 }
 
-function renderStones(product: ProductConfig, variant: Variant) {
+function renderStones(product: ProductConfig, variant: any) {
+    console.log(variant)
     const stonesContainer = document.getElementById("stones")!;
     stonesContainer.innerHTML = "";
-    variant.stoneconfigs.forEach(async (stone) => {
-        const stones = await window.tapi.getStones(stone.hash)
-        const stonesElement = StoneConfig(stone.layer, stones, stone.position);
-        stonesContainer.appendChild(stonesElement);
-    });
+    if (variant.stoneconfigs){
+
+        variant.stoneconfigs.forEach(async (stone:any) => {
+            const stones = await window.tapi.getStones(stone.hash)
+            const stonesElement = StoneConfig(stone.layer, stones, stone.position);
+            stonesContainer.appendChild(stonesElement);
+        });
+    }
 }
+
+const slider: HTMLElement | null = document.querySelector('#ProductOptions');
+
+    if (slider) {
+        let isDown: boolean = false;
+        let startX: number;
+        let scrollLeft: number;
+
+        slider.addEventListener('mousedown', (e: MouseEvent) => {
+            isDown = true;
+            slider.style.cursor = 'grabbing';
+            startX = e.pageX - slider.offsetLeft;
+            scrollLeft = slider.scrollLeft;
+        });
+
+        slider.addEventListener('mouseleave', () => {
+            isDown = false;
+            slider.style.cursor = 'grab';
+        });
+
+        slider.addEventListener('mouseup', () => {
+            isDown = false;
+            slider.style.cursor = 'grab';
+        });
+
+        slider.addEventListener('mousemove', (e: MouseEvent) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - slider.offsetLeft;
+            const walk = (x - startX) ; // The number 3 will determine the scroll speed
+            slider.scrollLeft = scrollLeft - walk;
+        });
+    }

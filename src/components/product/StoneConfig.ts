@@ -34,6 +34,7 @@ export default function StoneConfig(name: string, stonesOptions: Stone[], positi
     stonesOptions.forEach(stone => {
       if (!a[stone.type]) a[stone.type] = [];
       a[stone.type].push(stone);
+    
     });
     // const b = Object.keys(a);
     // const c = Object.values(a);

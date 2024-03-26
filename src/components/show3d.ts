@@ -1,11 +1,9 @@
 import Products, {applyVariant} from "./product/Products";
 import {setupViewer} from "./viewer/Viewer";
-
 import {ViewerApp} from "webgi";
 import Diamond from "./product/Diamond";
 import {Close} from './close'
-import {API_DATA} from '../API_DATA'
-import {Alloy, ProductConfig, TraumwerkAPI} from '../api'
+import {ProductConfig, TraumwerkAPI} from '../api'
 
 declare global {
     interface Window {
@@ -16,7 +14,10 @@ declare global {
             "variantId": number,
             "alloys": string[],
             "stones": { "id": number, "position": string }[]
-        }
+        };
+        UI_STRINGS: {
+            [key: string]: any;
+          };
 
     }
 }
@@ -28,15 +29,19 @@ window.selectedProducts = {
 }
 
 // natural, labgrown diamonds
-function renderDiamonds() {
+export function renderDiamonds(kind:string) {
     const DiamondsContainer = document.getElementById("diamond")!;
     DiamondsContainer.addEventListener("click", () => {
         document.getElementById("details")!.style.display = "none";
         const sij = document.getElementById("ProductOptions")!;
-
+        
         sij.style.display = "flex";
         sij.innerHTML = "";
-        const diamondDiv = Diamond();
+        const diamondDiv = Diamond(kind);
+        const naturalOption = document.getElementById(
+            "naturalOption"
+          ) as HTMLElement;
+          console.log(naturalOption)
         sij.appendChild(diamondDiv);
     });
 }
@@ -75,7 +80,7 @@ function closeButtonOnClick(){
 }
 
 export default async function show3d(config: ProductConfig) {
-    renderDiamonds();
+
 
     const show3dComponent = document.getElementById("canvas-div") as HTMLElement;
     const closeButton = document.querySelector(".close-button") as HTMLButtonElement;
@@ -93,7 +98,6 @@ export default async function show3d(config: ProductConfig) {
     }
 
     const variant = config.variants[0]
-    // applyVariant(variant.id, alloys, variant.stoneconfigs, variant.model_link,id)
     applyVariant(variant, config)
 
     window.webgiViewer.scene.activeCamera.target.set(0, 0, 0);

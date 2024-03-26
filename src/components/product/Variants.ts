@@ -12,6 +12,7 @@ export default function Variants(product: ProductConfig, variant: Variant) {
     const variantButton = temp.content.firstElementChild as HTMLElement;
 
     variantButton.addEventListener("click", () => {
+        
         document.getElementById("ProductOptions")!.style.display = "flex";
         // document.getElementById("CloseProduct")!.style.display = "block";
         document.getElementById("details")!.style.display = "none";

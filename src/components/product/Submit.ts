@@ -1,9 +1,15 @@
 import {API_DATA} from '../../API_DATA'
 
-export function placeOrder(){
+// Modified placeOrder to accept additional parameters
+export function placeOrder(commissionNumber:any, comment:string) {
     const url = API_DATA.BASE_URL + API_DATA.PLACE_ORDER;
-    const payload = window.selectedProducts
-
+    // Updated payload to include commissionNumber and comment
+    const payload = {
+        selectedProducts: window.selectedProducts,
+        commissionNumber: commissionNumber,
+        comment: comment
+    };
+  
 
     fetch(url, {
         method: "POST",
@@ -19,41 +25,35 @@ export function placeOrder(){
         return response.json();
     })
     .then(data => {
-       console.log(data)
-
+        console.log(data)
     })
     .catch(error => {
         console.error("There was a problem with your fetch operation:", error);
     });
-
-
 }
+
 export function inputSubmit() {
-    // const nameInput = document.querySelector('.name-input') as HTMLInputElement;
+
     const commissionNumberInput = document.querySelector('.commission-number') as HTMLInputElement;
     const commentInput = document.querySelector('.comment-input') as HTMLInputElement;
 
-    // const name = nameInput.value.trim();
     const commissionNumber = commissionNumberInput.value.trim();
     const comment = commentInput.value.trim();
 
-    if (/*name === '' || */commissionNumber === '' || comment === '') {
-
+    if (commissionNumber === '' || comment === '') {
         alert("Please fill in all the input fields.");
         return;
     }
 
-    // console.log(name);
     console.log(commissionNumber);
     console.log(comment);
 
-
-    // nameInput.value = '';
     commissionNumberInput.value = '';
     commentInput.value = '';
 
+    // Modified to pass commissionNumber and comment to placeOrder
+    placeOrder(commissionNumber, comment);
 
-    placeOrder()
     document.getElementById("checkout-layer")!.style.display = "none";
     const submissionIndicator = document.getElementById("submission-indicator") as HTMLElement;
     submissionIndicator.style.display = "block";
@@ -61,5 +61,4 @@ export function inputSubmit() {
     setTimeout(() => {
         submissionIndicator.style.display = "none";
     }, 3000);
-
 }

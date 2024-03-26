@@ -7,7 +7,7 @@ const nameImageMap = {
   "diamond": "silver.png",
   "ruby": "ruby.png",
   "yellow sapphire": "yellow.png",
-  "emerland": "green.png",
+  "emerald": "green.png",
   "sapphire": "blue.png",
   "cubiczirconia": "silver.png",
 }
@@ -73,6 +73,7 @@ function renderStoneDetails(details: Stone[],position:string) {
   detailsContainer.style.display = "flex";
 
   details.forEach((element) => {
+    
       const detailElement = DiamondDetails(
         element.weight,
         element.color,

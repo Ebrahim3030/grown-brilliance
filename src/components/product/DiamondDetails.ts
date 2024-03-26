@@ -33,8 +33,15 @@ export default function DiamondDetails(
                 <div>${symmetry} </div>
             </div>
         </div>
-        <h4 id="pic" style="text-decoration:underline; color:rgb(0, 56, 30); cursor:pointer">Show picture</h4>
-`;
+        `;
+
+   
+        if (image !== null) {
+          diamondDetails.style.height = '210px';
+          diamondDetails.innerHTML += /*html*/ `
+              <h4 id="pic" style="text-decoration:underline; color:rgb(0, 56, 30); cursor:pointer">Show picture</h4>
+          `;
+        }
 
   diamondDetails.addEventListener("click",()=>{
     document.getElementById("checkout-colour")!.innerHTML=colour
@@ -49,20 +56,23 @@ export default function DiamondDetails(
 
   function setupEventListeners() {
     const showPictureLink = diamondDetails.querySelector("#pic") as HTMLElement;
-    showPictureLink.addEventListener("click", () => {
-      diamondDetails.innerHTML = `<div class="showPicture" style="display: block;">
-                <img class="CloseDetails"  src="./images/close_button.svg"/>
-                <img src="./${image}" class="detailsImage">
-            </div>`;
+    if (showPictureLink){
 
-      const closeDetails = diamondDetails.querySelector(
-        ".CloseDetails"
-      ) as HTMLElement;
-      closeDetails.addEventListener("click", () => {
-        diamondDetails.innerHTML = originalContent;
-        setupEventListeners();
+      showPictureLink.addEventListener("click", () => {
+        diamondDetails.innerHTML = `<div class="showPicture" style="display: block;">
+                  <img class="CloseDetails"  src="./images/close_button.svg"/>
+                  <img src="./${image}" class="detailsImage">
+              </div>`;
+  
+        const closeDetails = diamondDetails.querySelector(
+          ".CloseDetails"
+        ) as HTMLElement;
+        closeDetails.addEventListener("click", () => {
+          diamondDetails.innerHTML = originalContent;
+          setupEventListeners();
+        });
       });
-    });
+    }
   }
 
   setupEventListeners();

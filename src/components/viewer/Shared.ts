@@ -8,6 +8,8 @@ const metalMaterialMap: any = {
   '750gw': 'gold-white-750.pmat',
   '750gwp': 'gold-white-750.pmat',
   '750gr': 'gold-rose-750.pmat',
+  '925s':'silver-925.pmat',
+  '950pt':'platinum-950.pmat'
   // '585gy': '585 Yellow Gold',
   // '585gw': '585 White Gold',
   // '585gwp': '585 White Gold (Palladium)',
@@ -30,6 +32,8 @@ const metalImageMap: any = {
   '750gw': 'whitegold.png',
   '750gwp': 'whitegold.png',
   '750gr': 'rosegold.png',
+  '925s':'whitegold.png',
+  '950pt':'whitegold.png'
 }
 
 
@@ -58,17 +62,7 @@ const diamondMaterialMap: any = {
 
 export function getMaterialUrl(name: string) {
   return `/materials/metal/${metalMaterialMap[name] ?? 'gold-yellow-750.pmat'}`;
-    //
-    // switch (name) {
-    //   case "Yellow Gold":
-    //     return "/materials/metal/gold-yellow-750.pmat";
-    //   case "White Gold":
-    //     return "/materials/metal/gold-white-750.pmat";
-    //   case "Rose Gold":
-    //     return "/materials/metal/gold-rose-750.pmat";
-    // }
-    //
-    // return "";
+
   }
 
 export function getMetalMaterialImage(name: string){
@@ -81,18 +75,5 @@ export function getDiamondLabel(name: string) {
 
 export function getDiamondUrl(name: string) {
   return `/materials/gem/${diamondMaterialMap[name] ?? 'diamond-white-1.dmat'}`;
-    // switch (name) {
-    //   case "ruby":
-    //     return "/materials/gem/ruby-1.dmat";
-    //   case "diamond":
-    //     return "/materials/gem/diamond-white-1.dmat";
-    //   case "yellow sapphire":
-    //     return "/materials/gem/sapphire-yellow.dmat";
-    //   case "emerland":
-    //     return "/materials/gem/emerald-1.dmat";
-    //   case "sapphire":
-    //     return "/materials/gem/sapphire-1.dmat";
-    // }
 
-    // return "";
   }

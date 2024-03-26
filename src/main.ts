@@ -1,6 +1,7 @@
 import Collections from "./components/collections";
-import {API_DATA} from './API_DATA'
 import {TraumwerkAPI} from './api'
+import { updateAllUI } from "./handleMultiLanguage";
+import Diamond from "./components/product/Diamond";
 
 async function fetchData() {
   const api = new TraumwerkAPI()
@@ -11,6 +12,11 @@ async function fetchData() {
     const clientData = await api.getClientData()
 
     document.querySelector('.designer-name')!.innerHTML = clientData.company_name
+    const logoImageElement = document.querySelector(".logo") as HTMLImageElement;
+    if (clientData.image_link){
+      logoImageElement.src = clientData.image_link;
+    }
+    
 
     collections.forEach((element) => {
       const collectionElements = Collections(element);
@@ -23,3 +29,12 @@ async function fetchData() {
 }
 fetchData()
 
+
+//update the UI strings
+document.addEventListener("DOMContentLoaded", function() {
+  updateAllUI();
+});
+
+
+const a=document.getElementById("diamond-button")!
+console.log(a)
