@@ -6,10 +6,10 @@ export default function Diamond(kind: string) {
     font-family: 'Neue Haas Grotesk Display Pro', sans-serif;  justify-content: center;
     align-items: center;">
      
-     <div id="naturalOption" class="diamond-option" ${kind === 'Natural' ? 'style="display: none;"' : ''}>
+     <div id="naturalOption" class="diamond-option" ${kind === 'LabGrown' ? 'style="display: none;"' : ''}>
          Natural
      </div>
-     <div id="labGrownOption" class="diamond-option" ${kind === 'LabGrown' ? 'style="display: none;"' : ''}>
+     <div id="labGrownOption" class="diamond-option" ${kind === 'Natural' ? 'style="display: none;"' : ''}>
          Lab-Grown
      </div>
     
