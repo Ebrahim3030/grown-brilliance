@@ -770,11 +770,7 @@ height: 3px;
     display: none;
 }
 
-.diamond-option1 {
-    cursor: pointer;
-    font-size: 1.25rem;
-}
-.diamond-option2 {
+.diamond-option {
     cursor: pointer;
     font-size: 1.25rem;
 }

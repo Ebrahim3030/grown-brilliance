@@ -18,6 +18,10 @@ export default function StonesOptions(
   details: Stone[],
   position:string
 ) {
+  const firstStoneButton = document.querySelector(".stones-options") as HTMLElement;
+  if (firstStoneButton) {
+    setStonesOptionStyling(firstStoneButton);
+  }
   let image = nameImageMap[name] || "silver.png";
   let StonesOptions = document.createElement("div");
   StonesOptions.classList.add("stones-options");
@@ -33,6 +37,7 @@ export default function StonesOptions(
 
     handleStonesOptionsClick(StonesOptions, categoryName, name);
     renderStoneDetails(details,position);
+    removeStonesOptionStyling(firstStoneButton)
   });
 
   return StonesOptions;
@@ -45,24 +50,17 @@ function handleStonesOptionsClick(
   categoryName: string,
   name: string
 ) {
-  if (currentSelectedStonesOptions) {
-    currentSelectedStonesOptions.style.color = "#777777";
-    currentSelectedStonesOptions.style.boxShadow = "none";
-    currentSelectedStonesOptions
-      .querySelector(".stones-option-image")
-      ?.classList.remove("rounded-border");
-  }
+  removeStonesOptionStyling(currentSelectedStonesOptions);
+  setStonesOptionStyling(clickedStonesOptions);
 
   clickedStonesOptions.style.color = "black";
-  // clickedStonesOptions.style.boxShadow = "";
+
 
   ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(
     categoryName,
     getDiamondUrl(name)
   );
-  clickedStonesOptions
-    .querySelector(".stones-option-image")
-    ?.classList.add("rounded-border");
+
 
   currentSelectedStonesOptions = clickedStonesOptions;
 }
@@ -87,4 +85,24 @@ function renderStoneDetails(details: Stone[],position:string) {
       );
       detailsContainer.appendChild(detailElement);
   });
+}
+
+
+function removeStonesOptionStyling(stonesOption: HTMLElement | null) {
+  if (stonesOption) {
+    stonesOption.style.color = "#777777";
+    stonesOption.style.boxShadow = "none";
+    stonesOption
+      .querySelector(".stones-option-image")
+      ?.classList.remove("rounded-border");
+  }
+}
+
+
+function setStonesOptionStyling(stonesOption: HTMLElement) {
+  stonesOption.style.color = "black";
+  // stonesOption.style.boxShadow = "";
+  stonesOption
+    .querySelector(".stones-option-image")
+    ?.classList.add("rounded-border");
 }
