@@ -9,7 +9,7 @@
       if (submitButtonElement) submitButtonElement.textContent = window.UI_STRINGS.general.submitButton;
       if (exitElement) exitElement.textContent = window.UI_STRINGS.general.exitButton;
     };
-  
+
     // Collections UI updates
     const updateCollectionsUI = () => {
       const collectionsHeaderElement = document.getElementById("collectionsHeader");
@@ -17,20 +17,20 @@
       if (pathLine) pathLine.textContent = window.UI_STRINGS.collections.path;
       if (collectionsHeaderElement) collectionsHeaderElement.textContent = window.UI_STRINGS.collections.header;
     };
-  
+
     // Checkout UI updates
     const updateCheckoutUI = () => {
-        const contactInfoElement = document.querySelector(".contct-information h3"); 
-        const commissionNumberInput = document.querySelector("input.commission-number"); 
-        const commentInput = document.querySelector("input.comment-input");      
+        const contactInfoElement = document.querySelector(".contact-information h3");
+        const commissionNumberInput = document.querySelector("input.commission-number");
+        const commentInput = document.querySelector("input.comment-input");
         if (contactInfoElement) contactInfoElement.textContent = window.UI_STRINGS.checkout.contactInfo;
         if (commissionNumberInput) commissionNumberInput.setAttribute("placeholder", window.UI_STRINGS.checkout.commissionNumberPlaceholder);
         if (commentInput) commentInput.setAttribute("placeholder", window.UI_STRINGS.checkout.addCommentPlaceholder);
-      
 
-        const productDetailsElement = document.querySelector(".product-details h3");   
+
+        const productDetailsElement = document.querySelector(".product-details h3");
         if (productDetailsElement) productDetailsElement.textContent = window.UI_STRINGS.checkout.productDetails;
-      
+
 
         const variantElement = document.getElementById("key-variant");
         const metalElement = document.getElementById("key-metal");
@@ -49,18 +49,18 @@
         if (polishElement) polishElement.textContent = window.UI_STRINGS.checkout.polish;
         if (symmetryElement) symmetryElement.textContent = window.UI_STRINGS.checkout.symmetry;
       };
-  
- 
+
+
       export const updateAllUI = () => {
         if (!window.UI_STRINGS) {
           console.error("UI strings configuration is missing!");
           return;
         }
-      
+
         updateGeneralUI();
         updateCollectionsUI();
         updateCheckoutUI();
-      
+
       };
 
 
