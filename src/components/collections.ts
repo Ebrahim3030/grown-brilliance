@@ -1,10 +1,9 @@
 import Option from "./Option";
-import {Collection, Product} from '../api'
-
+import { Collection, Product } from "../api";
 
 export default function Collections(collection: Collection) {
   let collectionElement = document.createElement("button");
-  collectionElement.classList.add('collection-button')
+  collectionElement.classList.add("collection-button");
   collectionElement.innerHTML = /*html*/ `
           <img src="${collection.image_link}">
           <span class="collection-name">${collection.name}</span>

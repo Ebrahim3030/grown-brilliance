@@ -20,7 +20,6 @@ export default function StoneConfig(name: string, stonesOptions: Stone[], positi
 
   stonesButton.addEventListener("click", () => {
     document.getElementById("ProductOptions")!.style.display = "flex";
-    // document.getElementById("CloseProduct")!.style.display = "block";
     document.getElementById("details")!.style.display = "none";
 
     renderStonesOptions();
@@ -36,16 +35,12 @@ export default function StoneConfig(name: string, stonesOptions: Stone[], positi
       a[stone.type].push(stone);
     
     });
-    // const b = Object.keys(a);
-    // const c = Object.values(a);
+
 
     Object.entries(a).forEach(([key, values]) => {
       alloyContainer.appendChild(StonesOptions(name, key as any, values, position));
     })
-    // b.forEach((element) => {
-    //   const alloyElement = StonesOptions(name, element as any, c, position);
-    //   alloyContainer.appendChild(alloyElement);
-    // });
+ 
 
     alloyContainer.appendChild(Close());
   }
