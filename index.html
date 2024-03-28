@@ -1,164 +1,183 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <link rel="stylesheet" href="./src/style.css"/>
-    <link href="https://fonts.cdnfonts.com/css/neue-haas-grotesk-display-pro" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Traumwerk IJewel3D</title>
-    <script>
-      window.API_DATA = {
-        BASE_URL: "https://traumwerkdesign.de/api/",
-        FIT_TO_VIEW: true,
-        PROXY_URL: "https://generic-cors-proxy.repalash.workers.dev/",
-        GET_PRODUCTS: "getProducts",
-        GET_CLIENT_DATA: "getClientData",
-        GET_PRODUCT_CONFIG: "getProductConfig/:productId",
-        GET_STONES: "getStones/:hash",
-        DETERMINE_PRICE: "determinePrice",
-        PLACE_ORDER: "placeOrder",
-        localStorage: window.localStorage,
-      }
-    </script>
-  </head>
-  <body>
-    <div id="app">
-
-      <div class="designer-name font-Neue"></div>
-      <div id="container">
-        <div id="collections" class="collections sidebar-width">
-          <div class="collections-header sidebar-width">
-            <img src="./images/logo.svg" class="logo" onclick="location.reload();" />
-            <div class="page-title font-nanum-myeongjo-bold">
-              <div class="page-path font-Neue">
-                Home / Configurator / Collections
-              </div>
-              Collections
-            </div>
-            <button class="close-button hidden">EXIT</button>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="./images/logo.svg" />
+  <link rel="stylesheet" href="./src/style.css" />
+  <link
+          href="https://fonts.cdnfonts.com/css/neue-haas-grotesk-display-pro"
+          rel="stylesheet"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+          href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&display=swap"
+          rel="stylesheet"
+  />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Traumwerk IJewel3D</title>
+  <script>
+    window.API_DATA = {
+      BASE_URL: "https://traumwerkdesign.de/api/",
+      FIT_TO_VIEW: true,
+      PROXY_URL: "https://generic-cors-proxy.repalash.workers.dev/",
+      GET_PRODUCTS: "getProducts",
+      GET_CLIENT_DATA: "getClientData",
+      GET_PRODUCT_CONFIG: "getProductConfig/:productId",
+      GET_STONES: "getStones/:hash",
+      DETERMINE_PRICE: "determinePrice",
+      PLACE_ORDER: "placeOrder",
+      localStorage: window.localStorage,
+    };
+    window.UI_STRINGS = {
+      general: {
+        exitButton: "EXIT",
+        submissionSuccess: "Submission Successful!",
+        submitButton: "SUBMIT",
+      },
+      collections: {
+        header: "Collections",
+        path: "Home / Configurator / Collections",
+      },
+      checkout: {
+        contactInfo: "Contact information",
+        commissionNumberPlaceholder: "Commission Number",
+        addCommentPlaceholder: "Add comment",
+        productDetails: "Product details",
+        variant: "Variant",
+        metal: "Metal",
+        stone: "Stone",
+        color: "Colour",
+        clarity: "Clarity",
+        cut: "Cut",
+        polish: "Polish",
+        symmetry: "Symmetry",
+      },
+    };
+  </script>
+</head>
+<body>
+<div id="app">
+  <div class="designer-name font-Neue"></div>
+  <div id="container">
+    <div id="collections" class="collections sidebar-width">
+      <div class="collections-header sidebar-width">
+        <img
+                src="./images/logo.svg"
+                class="logo"
+                onclick="location.reload();"
+        />
+        <div class="page-title font-nanum-myeongjo-bold">
+          <div class="page-path font-Neue" id="path">
+            Home / Configurator / Collections
           </div>
-
+          <div id="collectionsHeader">Collections</div>
         </div>
-        <div class="right-container">
-          <div id="options">
-            <img id="Willkommen" src="./images/Willkommen.svg"/>
-          </div>
-        </div>
-        <div>
-
-        </div>
+        <button class="close-button hidden">EXIT</button>
       </div>
-      <div class="canvas-div" id="canvas-div">
-        <canvas id='webGI-canvas'></canvas>
-         <div id='canvasUI'>
-          <div id="content">
-            <div id="config">
-              <div id="details">
-
-              </div>
-              <div id="contain">
-                <div id="ProductOptions">
-                  <div id="alloys">
-                  </div>
-                  <div id="stones-options">
-                  </div>
-                </div>
-
-              </div>
-              <div id='ProductConfig' class='ProductConfig'>
-
-                <div id='carat'>
-                  <img src="./images/stones.svg"/>
-                </div>
-                <div id='variant'></div>
-                <div id="diamond">
-                  <img src="./images/stones.svg"/>
-                </div>
-                <div id='stones'>
-
-                </div>
-
-              </div>
-              <div class="cart" id="cart">
-                <img src="./images/cart.svg"/>
-              </div>
-              <div id="price"></div>
-
-            </div>
-
-          </div>
-
-         </div>
-        </div>
-        <div class="checkout-layer" id="checkout-layer">
-          <div class="checkout" id="checkout">
-            <div class="checkout-close" id="checkout-close">
-              <img src="./images/close_button.svg"/>
-            </div>
-            <div class="checkout-header">
-              <div class="checkout-logo">
-                <img src="./images/logo.svg"/>
-              </div>
-
-              <div class="checkout-date" id="checkout-date">12/4546/86</div>
-            </div>
-            <div class="checkout-container">
-              <div class="contct-information">
-                <h3>Contact information</h3>
-<!--                <input class="name-input" type="text" placeholder="Name"/>-->
-                <input class="commission-number"  type="text" placeholder="Commission Number"/>
-<!--                <h3>Comment</h3>-->
-                <input class="comment-input"  type="text" placeholder="Add comment"/>
-
-
-              </div>
-              <div class="product-details">
-                <h3>Product details</h3>
-              <div class="product-details-container">
-                <div class="product-details-keys">
-                  <div>Variant</div>
-                  <div>Metal </div>
-                  <div>Stone </div>
-                  <div>Colour</div>
-                  <div>Clarity </div>
-                  <div>Cut </div>
-                  <div>Polish </div>
-                  <div>Symmetry</div>
-              </div>
-              <div class="product-details-values">
-                <div id="checkout-variant"> sav</div>
-                <div id="checkout-metal">asf </div>
-                <div id="checkout-stone"> </div>
-                <div id="checkout-colour"> </div>
-                <div id="checkout-clarity"> </div>
-                <div id="checkout-cut"> </div>
-                <div id="checkout-polish"> </div>
-                <div id="checkout-symmetry"> </div>
-              </div>
-              </div>
-
-              </div>
-
-
-            </div>
-            <div class="checkout-footer">
-              <div class="total" id="total">
-              </div>
-              <button class="submit" id="submit">
-                SUBMIT
-              </button>
-            </div>
-          </div>
-        </div>
-        <div id="submission-indicator" class="submission-success">
-          Submission Successful!
-      </div>
-
     </div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+    <div class="right-container">
+      <div id="options">
+        <img id="Willkommen" src="./images/Willkommen.svg" />
+      </div>
+    </div>
+    <div></div>
+  </div>
+  <div class="canvas-div" id="canvas-div">
+    <canvas id="webGI-canvas"></canvas>
+    <div id="canvasUI">
+      <div id="content">
+        <div id="config">
+          <div id="details"></div>
+          <div id="contain">
+            <div id="ProductOptions">
+              <!-- <div id="alloys"></div>
+              <div id="stones-options"></div> -->
+            </div>
+          </div>
+          <div id="ProductConfig" class="ProductConfig">
+            <div id="carat">
+              <img src="./images/stones.svg" />
+            </div>
+            <div id="variant"></div>
+            <div id="diamond">
+              <img src="./images/stones.svg" />
+            </div>
+            <div id="stones"></div>
+          </div>
+          <div class="cart" id="cart">
+            <img src="./images/cart.svg" />
+          </div>
+          <div id="price"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="checkout-layer" id="checkout-layer">
+    <div class="checkout" id="checkout">
+      <div class="checkout-close" id="checkout-close">
+        <img src="./images/close_button.svg" />
+      </div>
+      <div class="checkout-header">
+        <div class="checkout-logo">
+          <img src="./images/logo.svg" />
+        </div>
+
+        <div class="checkout-date" id="checkout-date">12/4546/86</div>
+      </div>
+      <div class="checkout-container">
+        <div class="contact-information">
+          <h3>Contact information</h3>
+          <!--                <input class="name-input" type="text" placeholder="Name"/>-->
+          <input
+                  class="commission-number"
+                  type="text"
+                  placeholder="Commission Number"
+          />
+          <!--                <h3>Comment</h3>-->
+          <input
+                  class="comment-input"
+                  type="text"
+                  placeholder="Add comment"
+          />
+        </div>
+        <div class="product-details">
+          <h3>Product details</h3>
+          <div class="product-details-container">
+            <div class="product-details-keys">
+              <div id="key-variant">Variant</div>
+              <div id="key-metal">Metal</div>
+              <div id="key-stone">Stone</div>
+              <div id="key-colour">Colour</div>
+              <div id="key-clarity">Clarity</div>
+              <div id="key-cut">Cut</div>
+              <div id="key-polish">Polish</div>
+              <div id="key-symmetry">Symmetry</div>
+            </div>
+            <div class="product-details-values">
+              <div id="checkout-variant"></div>
+              <div id="checkout-metal"></div>
+              <div id="checkout-stone"></div>
+              <div id="checkout-colour"></div>
+              <div id="checkout-clarity"></div>
+              <div id="checkout-cut"></div>
+              <div id="checkout-polish"></div>
+              <div id="checkout-symmetry"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="checkout-footer">
+        <div class="total" id="total"></div>
+        <button class="submit" id="submit">SUBMIT</button>
+      </div>
+    </div>
+  </div>
+  <div id="submission-indicator" class="submission-success">
+    Submission Successful!
+  </div>
+</div>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
 </html>

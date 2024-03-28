@@ -707,6 +707,10 @@ details {
         z-index: 1;
     }
 
+    .right-container{
+        min-width: 100%;
+    }
+
 }
 
 .right-container::-webkit-scrollbar {
@@ -822,14 +826,14 @@ details {
     margin: 2rem 0;
 }
 
-.contct-information {
+.contact-information {
     display: flex;
     flex-direction: column;
     flex: 1;
     gap: 1rem;
 }
 
-.contct-information h3, .product-details h3 {
+.contact-information h3, .product-details h3 {
     color: #52807E;
     font-family: 'Neue Haas Grotesk Display Pro', sans-serif;
     margin: 0;
@@ -920,7 +924,7 @@ details {
 
     }
 
-    .contct-information h3, .product-details h3 {
+    .contact-information h3, .product-details h3 {
         font-size: medium;
     }
 

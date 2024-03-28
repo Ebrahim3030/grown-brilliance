@@ -33,10 +33,10 @@ async function setupViewer(canvas: HTMLCanvasElement) {
     assetManager: true
   });
 
-  window.addEventListener("resize", () => {
-    viewer.renderer.displayCanvasScaling = window.devicePixelRatio
-  })
-  viewer.renderer.displayCanvasScaling = window.devicePixelRatio
+  // window.addEventListener("resize", () => {
+  //   viewer.renderer.displayCanvasScaling = window.devicePixelRatio
+  // })
+  viewer.renderer.displayCanvasScaling = Math.min(1.5, window.devicePixelRatio)
 
   const loadingScreen = await viewer.addPlugin(LoadingScreenPlugin);
   loadingScreen.minimizeOnSceneObjectLoad = false
