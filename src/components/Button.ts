@@ -61,6 +61,7 @@ export class Button {
     let result = false;
 
     if (!this.inco) return false;
+    console.log(this.inco)
 
     Object.entries(window.selected).forEach(([key, value]) => {
       if (result) return;
@@ -79,7 +80,6 @@ export class Button {
         }
       }
     });
-
     return result;
   }
 

@@ -1,350 +1,304 @@
 {
-  "types": [
-    {
-      "id": 1,
-      "name": "POPULAR",
-      "styles": [
-        {
-          "id": 1,
-          "name": "Traditional Solitaire",
-          "image": "./design.png",
-          "price": 525,
-          "model_link":"Shank/30141-Shank-Cathedral-2mm-4Prong-Basket - Claw Prong SHANK.glb"
-        },
-        {
+    "type": [
+      {
+        "id": 1,
+        "name": "CLASSIC",
+        "style": [
+          {
             "id": 2,
-            "name": "tht",
-            "image": "./design.png",
-            "price":643,
-            "model_link":"Shank/30144-Shank-Flat-2mm-HiddenHalo - Round Prong Shank.glb"
-        },
-        {
-            "id": 3,
-            "name": "rtjk",
-            "image": "./design.png",
-            "price": 8566,
-            "model_link":"Shank/30147-Shank-Knife-2mm-HiddenHalo - Claw Prong Shank.glb"
-        },
-        {
-            "id": 4,
-            "name": "lyul",
-            "image": "./design.png",
-            "price": 374,
-            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
-        },
-        {
-            "id": 4,
-            "name": "lyul",
-            "image": "./design.png",
-            "price": 374,
-            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
-        },
-        {
-            "id": 4,
-            "name": "lyul",
-            "image": "./design.png",
-            "price": 374,
-            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "name": "CLASSIC",
-      "styles": [
-        {
-            "id": 5,
             "name": "Traditional Solitaire",
             "image": "./design.png",
             "price": 235,
-            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
-        },
-        {
-            "id": 6,
+            "model_link": "Shanks/GF-Config-Shank-01 ShankBase - Render.3dm"
+          },
+          {
+            "id": 3,
             "name": "a",
             "image": "./design.png",
             "price": 856,
-            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
-        },
-        {
-            "id": 7,
+            "model_link": "Shanks/GF-Config-Shank-02 ShankBase - Render.3dm"
+          },
+          {
+            "id": 4,
             "name": "b",
             "image": "./design.png",
             "price": 3463,
-            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
-        },
-        {
-            "id": 8,
+            "model_link": "Shanks/GF-Config-Shank-03 ShankBase - Render.3dm"
+          },
+          {
+            "id": 5,
             "name": "c",
             "image": "./design.png",
             "price": 6798,
-            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
-        },
-        {
-            "id": 4,
+            "model_link": "Shanks/GF-Config-Shank-04 ShankBase - Render.3dm"
+          },
+          {
+            "id": 6,
             "name": "lyul",
             "image": "./design.png",
             "price": 374,
-            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
-        },
-        {
-            "id": 4,
+            "model_link": "Shanks/GF-Config-Shank-05 ShankBase - Render.3dm"
+          },
+          {
+            "id": 7,
             "name": "lyul",
             "image": "./design.png",
             "price": 374,
-            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "name": "LUXE",
-      "styles": [
-        {
+            "model_link": "Shanks/GF-Config-Shank-06 ShankBase - Render.3dm"
+          },
+          {
+            "id": 8,
+            "name": "lyul",
+            "image": "./design.png",
+            "price": 374,
+            "model_link": "Shanks/GF-Config-Shank-07 ShankBase - Render.3dm"
+          },
+          {
             "id": 9,
-            "name": "Pave",
+            "name": "lyul",
             "image": "./design.png",
-            "price": 8790,
-            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
-        },
-        {
-            "id": 10,
+            "price": 374,
+            "model_link": "Shanks/GF-Config-Shank-08 ShankBase - Render.3dm"
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "name": "LUXE",
+        "style": [
+          {
+            "id": 11,
             "name": "Split shank",
             "image": "./design.png",
             "price": 236,
-            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
-        },
-        {
-            "id": 11,
+            "model_link": "Shanks/GF-Config-Shank-09 ShankBase - Render.3dm"
+          },
+          {
+            "id": 12,
             "name": "Double Twist",
             "image": "./design.png",
             "price": 568,
-            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
-        },
-        {
-            "id": 12,
+            "model_link": "Shanks/GF-Config-Shank-10 ShankBase - Render.3dm"
+          },
+          {
+            "id": 13,
             "name": "Twist",
             "image": "./design.png",
             "price": 236,
-            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
-        },
-        {
-            "id": 4,
+            "model_link": "Shanks/GF-Config-Shank-11 ShankBase - Render.3dm"
+          },
+          {
+            "id": 14,
             "name": "lyul",
             "image": "./design.png",
             "price": 374,
-            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
-        },
-        {
-            "id": 4,
+            "model_link": "Shanks/GF-Config-Shank-12 ShankBase - Render.3dm"
+          },
+          {
+            "id": 15,
             "name": "lyul",
             "image": "./design.png",
             "price": 374,
-            "model_link":"Shank/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Shank.glb"
-        }
-      ]
-    }
-  
-  ],
-  "shapes": [
-    {
-      "id": 1,
-      "name": "Round",
-      "image": "shape.png",
-      "model_link":"Head/30141-Shank-Cathedral-2mm-4Prong-Basket - Claw Prong HEAD.glb"
-    },
-    {
-        "id": 2,
+            "model_link": "Shanks/GF-Config-Shank-13 ShankBase - Render.3dm"
+          },
+          {
+            "id": 16,
+            "name": "lyul",
+            "image": "./design.png",
+            "price": 374,
+            "model_link": "Shanks/GF-Config-Shank-14 ShankBase - Render.3dm"
+          },
+          {
+            "id": 17,
+            "name": "lyul",
+            "image": "./design.png",
+            "price": 374,
+            "model_link": "Shanks/GF-Config-Shank-15 ShankBase - Render.3dm"
+          },
+          {
+            "id": 18,
+            "name": "lyul",
+            "image": "./design.png",
+            "price": 374,
+            "model_link": "Shanks/GF-Config-Shank-16 ShankBase - Render.3dm"
+          },
+          {
+            "id": 19,
+            "name": "lyul",
+            "image": "./design.png",
+            "price": 374,
+            "model_link": "Shanks/GF-Config-Shank-17 ShankBase - Render.3dm"
+          },
+          {
+            "id": 20,
+            "name": "lyul",
+            "image": "./design.png",
+            "price": 374,
+            "model_link": "Shanks/GF-Config-Shank-18 ShankBase - Render.3dm"
+          },
+          {
+            "id": 21,
+            "name": "lyul",
+            "image": "./design.png",
+            "price": 374,
+            "model_link": "Shanks/GF-Config-Shank-19 ShankBase - Render.3dm"
+          },
+          {
+            "id": 22,
+            "name": "lyul",
+            "image": "./design.png",
+            "price": 374,
+            "model_link": "Shanks/GF-Config-Shank-20 ShankBase - Render.3dm"
+          }
+        ]
+      }
+    ],
+    "shape": [
+      {
+        "id": 23,
+        "name": "Round",
+        "image": "shape.png",
+        "model_link": "Heads/GF-Config-Head-01-RD150 - Render.3dm"
+      },
+      {
+        "id": 24,
         "name": "Oval",
         "image": "shape.png",
-        "model_link":"Head/30141-Shank-Cathedral-2mm-4Prong-Basket - Round Prong HEAD.glb"
-    },
-    {
-        "id": 3,
-        "name": "Cushion",
-        "image": "shape.png",
-        "model_link":"Head/30141-Shank-Cathedral-2mm-HiddenHalo- Claw Prong HEAD.glb"
-    },
-    {
-        "id": 4,
-        "name": "Emerald",
-        "image": "shape.png",
-        "model_link":"Head/30141-Shank-Cathedral-2mm-HiddenHalo-Round Prong HEAD.glb"
-    },
-    {
-        "id": 5,
-        "name": "Pear",
-        "image": "shape.png",
-        "model_link":"Head/30141-Shank-Cathedral-2mm-Peekaboo - Claw Prong HEAD.glb"
-    },{
-      "id": 6,
-      "name": "Round",
-      "image": "shape.png",
-      "model_link":"Head/30144-Shank-Flat-2mm-4Prong-Basket - Claw Prong Head.glb"
-    },
-    {
-        "id": 7,
+        "model_link": "Heads/GF-Config-Head-02-RD150 - Render.3dm"
+      },
+      {
+        "id": 56,
         "name": "Oval",
         "image": "shape.png",
-        "model_link":"Head/30144-Shank-Flat-2mm-4Prong-Basket - Round Prong Head.glb"
-    },
-    {
-        "id": 8,
+        "model_link": "Heads/GF-Config-Head-03-RD150 - Render.3dm"
+      },
+      {
+        "id": 25,
         "name": "Cushion",
         "image": "shape.png",
-        "model_link":"Head/30144-Shank-Flat-2mm-HiddenHalo - Claw Prong Head.glb"
-    },
-    {
-        "id": 9,
+        "model_link": "Heads/GF-Config-Head-04-RD150 - Render.3dm"
+      },
+      {
+        "id": 26,
         "name": "Emerald",
         "image": "shape.png",
-        "model_link":"Head/30144-Shank-Flat-2mm-HiddenHalo - Round Prong Head.glb"
-    },
-    {
-        "id": 10,
+        "model_link": "Heads/GF-Config-Head-06-RD150 - Render.3dm"
+      },
+      {
+        "id": 27,
         "name": "Pear",
         "image": "shape.png",
-        "model_link":"Head/30144-Shank-Flat-2mm-Peekaboo - Claw Prong Head.glb"
-    },
-    {
-      "id": 11,
-      "name": "Round",
-      "image": "shape.png",
-      "model_link":"Head/30144-Shank-Flat-2mm-Peekaboo - Round Prong Head.glb"
-    },
-    {
-        "id": 12,
+        "model_link": "Heads/GF-Config-Head-05-RD150 - Render.3dm"
+      },
+      {
+        "id": 28,
+        "name": "Round",
+        "image": "shape.png",
+        "model_link": "Heads/GF-Config-Head-07-RD150 - Render.3dm"
+      },
+      {
+        "id": 29,
         "name": "Oval",
         "image": "shape.png",
-        "model_link":"Head/30147-Shank-Knife-2mm-4Prong-Basket - Claw Prong Head.glb"
-    },
-    {
-        "id": 13,
-        "name": "Cushion",
-        "image": "shape.png",
-        "model_link":"Head/30147-Shank-Knife-2mm-4Prong-Basket - Round Prong Head.glb"
-    },
-    {
-        "id": 14,
-        "name": "Emerald",
-        "image": "shape.png",
-        "model_link":"Head/30147-Shank-Knife-2mm-HiddenHalo - Claw Prong Head.glb"
-    },
-    {
-        "id": 15,
-        "name": "Pear",
-        "image": "shape.png",
-        "model_link":"Head/30147-Shank-Knife-2mm-HiddenHalo - Round Prong Head.glb"
-    },
-    {
-      "id": 16,
-      "name": "Round",
-      "image": "shape.png",
-      "model_link":"Head/30147-Shank-Knife-2mm-Peekaboo - Claw Prong Head.glb"
-    },
-    {
-        "id": 17,
-        "name": "Oval",
-        "image": "shape.png",
-        "model_link":"Head/30147-Shank-Knife-2mm-Peekaboo - Round Prong Shank Head.glb"
-    },
-    {
-        "id": 18,
-        "name": "Cushion",
-        "image": "shape.png",
-        "model_link":"Head/30150-Shank-Rd-2mm-4Prong-Basket - Claw Prong Head.glb"
-    },
-    {
-        "id": 19,
-        "name": "Emerald",
-        "image": "shape.png",
-        "model_link":"Head/30150-Shank-Rd-2mm-4Prong-Basket - Round Prong Head.glb"
-    },
-    {
-        "id": 20,
-        "name": "Pear",
-        "image": "shape.png",
-        "model_link":"Head/30150-Shank-Rd-2mm-4Prong-Peekaboo - Claw Prong Head.glb"
-    }
-  ],
-  "settings": [
-    {
-      "id": 1,
-      "name": "Classic Prong",
-      "images": {"Round": "r.png", "Oval": "shape.png"},
-      "price": 144
-    },
-    {
-        "id": 2,
+        "model_link": "Heads/GF-Config-Head-08-RD150 - Render.3dm"
+      }
+    ],
+    "setting": [
+      {
+        "id": 43,
+        "name": "Classic Prong",
+        "images": {
+          "Round": "r.png",
+          "Oval": "shape.png"
+        },
+        "price": 144
+      },
+      {
+        "id": 44,
         "name": "Classic 6 Prong",
-        "images": {"Round": "r.png", "Oval": "shape.png"},
+        "images": {
+          "Round": "r.png",
+          "Oval": "shape.png"
+        },
         "price": 643
-       
-    },
-    {
-        "id": 3,
+      },
+      {
+        "id": 45,
         "name": "Single Halo",
-        "images": {"Round": "r.png", "Oval": "shape.png"},
+        "images": {
+          "Round": "r.png",
+          "Oval": "shape.png"
+        },
         "price": 745
-       
-    },
-    {
-        "id": 4,
+      },
+      {
+        "id": 46,
         "name": "Hidden Halo",
-        "images": {"Round": "r.png", "Oval": "shape.png"},
+        "images": {
+          "Round": "r.png",
+          "Oval": "shape.png"
+        },
         "price": 3436
-       
-    },
-    {
-        "id": 5,
+      },
+      {
+        "id": 47,
         "name": "Double Halo",
-        "images": {"Round": "r.png", "Oval": "shape.png"},
+        "images": {
+          "Round": "r.png",
+          "Oval": "shape.png"
+        },
         "price": 458
-       
-    }
-  ],
-  "carats": [
-    {
-        "id": 1,
+      }
+    ],
+    "carat": [
+      {
+        "id": 48,
         "name": "1.00",
         "price": 484
-    },{
-        "id": 2,
+      },
+      {
+        "id": 49,
         "name": "1.50",
         "price": 845
-    },{
-        "id": 3,
+      },
+      {
+        "id": 50,
         "name": "2.00",
         "price": 2327
-    },{
-        "id": 4,
+      },
+      {
+        "id": 51,
         "name": "2.50",
         "price": 8568
-    },{
-        "id": 5,
+      },
+      {
+        "id": 52,
         "name": "3.00",
         "price": 1
-    }
-  ],
-  "metals": [
-    {
-        "id": 1,
+      }
+    ],
+    "metal": [
+      {
+        "id": 53,
         "name": "White Gold",
-        "color":"White Gold",
-        "image":"Untitled (3).png",
+        "color": "White Gold",
+        "image": "Untitled (3).png",
         "price": 7457
-    },{
-        "id": 2,
+      },
+      {
+        "id": 54,
         "name": "Yellow Gold",
-        "image":"Untitled (2).png",
+        "image": "Untitled (2).png",
         "price": 3500,
-        "color":"Yellow Gold"
-    },{
-        "id": 3,
+        "color": "Yellow Gold"
+      },
+      {
+        "id": 55,
         "name": "Rose Gold",
-        "image":"Untitled (1).png",
+        "image": "Untitled (1).png",
         "price": 8468,
-        "color":"Rose Gold"
-    }
-  ]
-}
+        "color": "Rose Gold"
+      }
+    ]
+  }
+  

@@ -3,10 +3,10 @@
 
         "style":[
             {
-                "id":1,
+                "id":2,
                 "incompatible":{
                     "setting": ["Classic 6 Prong","Double Halo"],
-                    "shape": ["Emerald"]
+                    "shape": ["Emerald","Pear"]
                 }
             },
             {
@@ -17,94 +17,6 @@
             },
             {
                 "id":4,
-                "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
-                }
-            },
-            {
-                "id":5,
-                "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
-                }
-            },
-            {
-                "id":6,
-                "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
-                }
-            },
-            {
-                "id":7,
-                "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
-                }
-            },
-            {
-                "id":1,
-                "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
-                }
-            },
-            {
-                "id":8,
-                "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
-                }
-            },
-            {
-                "id":9,
-                "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
-                }
-            },
-            {
-                "id":10,
-                "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
-                }
-            },
-            {
-                "id":11,
-                "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
-                }
-            },
-            {
-                "id":12,
-                "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
-                }
-            }
-            
-            
-        ],
-        "shape":[
-            {
-                "id":1,
-                "incompatible":{
-                    "setting": ["Double Halo"]
-                }
-            },
-            {
-                "id":2,
-                "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
-                }
-            },
-            {
-                "id":3,
-                "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
-                }
-            },
-            {
-                "id":4,
-                "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
-                }
-            },
-            {
-                "id":20,
                 "incompatible":{
                     "setting": ["Classic 6 Prong","Double Halo"]
                 }
@@ -162,39 +74,49 @@
                 "incompatible":{
                     "setting": ["Classic 6 Prong","Double Halo"]
                 }
+            }
+            
+            
+        ],
+        "shape":[
+            {
+                "id":23,
+                "incompatible":{
+                    "setting": ["Double Halo"]
+                }
             },
             {
-                "id":14,
+                "id":24,
                 "incompatible":{
                     "setting": ["Classic 6 Prong","Double Halo"]
                 }
             },
             {
-                "id":15,
+                "id":25,
                 "incompatible":{
                     "setting": ["Classic 6 Prong","Double Halo"]
                 }
             },
             {
-                "id":16,
+                "id":26,
                 "incompatible":{
                     "setting": ["Classic 6 Prong","Double Halo"]
                 }
             },
             {
-                "id":17,
+                "id":27,
                 "incompatible":{
                     "setting": ["Classic 6 Prong","Double Halo"]
                 }
             },
             {
-                "id":18,
+                "id":28,
                 "incompatible":{
                     "setting": ["Classic 6 Prong","Double Halo"]
                 }
             },
             {
-                "id":19,
+                "id":29,
                 "incompatible":{
                     "setting": ["Classic 6 Prong","Double Halo"]
                 }
@@ -202,16 +124,37 @@
         ],
         "setting":[
             {
-                "id":1,
+                "id":43,
                 "incompatible": {
                     "style": [""]
                   }
             },
             {
-                "id":2,
+                "id":44,
                 "incompatible": {
-                    "shape": ["Oval","Cushion","Emerald","Pear"],
-                    "style": ["Traditional Solitaire"]
+                    "shape": [""],
+                    "style": [""]
+                  }
+            },
+            {
+                "id":45,
+                "incompatible": {
+                    "shape": [""],
+                    "style": [""]
+                  }
+            },
+            {
+                "id":46,
+                "incompatible": {
+                    "shape": [""],
+                    "style": [""]
+                  }
+            },
+            {
+                "id":47,
+                "incompatible": {
+                    "shape": [""],
+                    "style": [""]
                   }
             }
         ]

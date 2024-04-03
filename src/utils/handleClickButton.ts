@@ -1,9 +1,9 @@
 import { handleTotalPrice } from "./handleTotalPrice";
 import { getMaterialUrl } from "../components/viewer/Shared";
-import { applyMaterial, loadMpdel } from "../components/viewer/Viewer";
+import { applyMaterial, loadMpdel, updateHead } from "../components/viewer/Viewer";
 import { Category } from "../components/Category";
 import datas from  "../updated-data.json"
-import { timeout } from "webgi";
+
 
 
 
@@ -13,7 +13,7 @@ export async function typeButtonClicked(data:any){
         button.exit()
     })
     window.categoryInstances =  window.categoryInstances.filter((c) => c.category !== "style")
-    window.categoryInstances.push(new Category(data.styles,"style"))
+    window.categoryInstances.push(new Category(data.style,"style"))
 
 }
 
@@ -23,7 +23,12 @@ export async function styleButtonClicked(data:any){
     handleTotalPrice()
     window.selected.style.model?._modelObject.removeFromParent();
     window.selected.style.model=await loadMpdel(data.model_link);
-    applyMaterial("Shank",getMaterialUrl(window.selected.metal.color))
+    updateHead()
+    applyMaterial("Metal 02",getMaterialUrl(window.selected.metal.color));
+    applyMaterial("Metal 01",getMaterialUrl(window.selected.metal.color));
+    applyMaterial("/Silver-f0e1bef8-7480-40bb-a4aa-0a15c0518902","/metal/diamond-white-1.dmat");
+    applyMaterial("WhiteMetal","/metal/diamond-white-1.dmat");
+    applyMaterial("Gem 03","/metal/diamond-white-1.dmat");
 
 }
 
@@ -35,13 +40,20 @@ export async function shapeButtonClicked(button:any,data:any){
         button.exit()
     })
     window.categoryInstances =  window.categoryInstances.filter((c) => c.category !== "setting")
-    window.categoryInstances.push(new Category(datas.settings,"setting",true))
+    window.categoryInstances.push(new Category(datas.setting,"setting",true))
 
     window.selected.shape.model._modelObject.removeFromParent();
     window.selected.shape.model=await loadMpdel(data.model_link);
-    applyMaterial("Head",getMaterialUrl(window.selected.metal.color))
-    applyMaterial("Gem 01","/metal/diamond-white-1.dmat")
-    applyMaterial("Gem 02","/metal/diamond-white-1.dmat")
+    updateHead()
+    applyMaterial("Metal 01",getMaterialUrl(window.selected.metal.color));
+    applyMaterial("Metal 02",getMaterialUrl(window.selected.metal.color));
+    applyMaterial("/Yellow Gold WWD-045e4ff7-a84b-40ce-802f-f7eebcfa0024","/metal/diamond-white-1.dmat");
+    applyMaterial("Gem 01","/metal/diamond-white-1.dmat");
+    applyMaterial("Gem 02","/metal/diamond-white-1.dmat");
+    applyMaterial("/Moissanite Forever Brilliant-1c734566-2837-4bb9-a6be-875c82c8bc21","/metal/diamond-white-1.dmat")
+    applyMaterial("Diamond","/metal/diamond-white-1.dmat");
+    applyMaterial("default","/metal/diamond-white-1.dmat")
+    
 }
 
 
@@ -66,8 +78,8 @@ export async function metalButtonClicked(data:any){
     window.selected.metal.price=data.price
     handleTotalPrice()
     window.selected.metal.color=data.color
-    applyMaterial("Shank",getMaterialUrl(window.selected.metal.color))
-    applyMaterial("Head",getMaterialUrl(window.selected.metal.color))
+    applyMaterial("Metal 01",getMaterialUrl(window.selected.metal.color))
+    applyMaterial("Metal 02",getMaterialUrl(window.selected.metal.color))
 
 }
 

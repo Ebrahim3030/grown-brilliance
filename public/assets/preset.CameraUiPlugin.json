@@ -1,0 +1,81 @@
+{
+  "type": "CameraUiPlugin",
+  "activeCamera": {
+    "userData": {},
+    "camControls": {
+      "type": "OrbitControls",
+      "dollyZoom": false,
+      "enableDamping": true,
+      "dampingFactor": 0.08,
+      "autoRotate": false,
+      "autoRotateSpeed": 2,
+      "enableZoom": true,
+      "zoomSpeed": 0.15,
+      "maxZoomSpeed": 0.2,
+      "enableRotate": true,
+      "rotateSpeed": 2,
+      "enablePan": true,
+      "panSpeed": 1,
+      "autoPushTarget": false,
+      "autoPullTarget": false,
+      "minDistance": 0.35,
+      "maxDistance": 1000,
+      "minZoom": 0.01,
+      "maxZoom": 1000,
+      "minPolarAngle": 0,
+      "maxPolarAngle": 3.141592653589793,
+      "minAzimuthAngle": -10000,
+      "maxAzimuthAngle": 10000,
+      "clampMin": {
+        "x": -10000,
+        "y": -10000,
+        "z": -10000,
+        "isVector3": true
+      },
+      "clampMax": {
+        "x": 10000,
+        "y": 10000,
+        "z": 10000,
+        "isVector3": true
+      },
+      "screenSpacePanning": true,
+      "keyPanSpeed": 7
+    },
+    "camOptions": {
+      "type": "PerspectiveCamera",
+      "aspect": "auto",
+      "focus": 10,
+      "fov": 25,
+      "zoom": 1,
+      "frustumSize": 1,
+      "top": 1,
+      "bottom": -1,
+      "left": -1,
+      "right": 1,
+      "controlsMode": "orbit",
+      "controlsEnabled": true
+    },
+    "position": {
+      "x": -0.4013793454271193,
+      "y": 1.3326154518887823,
+      "z": -12.995047865604047,
+      "isVector3": true
+    },
+    "target": {
+      "x": 0,
+      "y": 0,
+      "z": -1.3877787807814457e-17,
+      "isVector3": true
+    }
+  },
+  "resources": {
+    "geometries": {},
+    "materials": {},
+    "textures": {},
+    "images": {},
+    "shapes": {},
+    "skeletons": {},
+    "animations": {},
+    "extras": {}
+  }
+}

@@ -10,7 +10,7 @@ interface Option{
   }
   
   export interface Type extends Option {
-    styles: Style[];
+    style: Style[];
   }
   
  export interface Shape extends Option {
@@ -40,7 +40,7 @@ interface Option{
  const sampleType:Type={
     "id":1,
     "name":"MOST POPULAR",
-    "styles": [
+    "style": [
         {
             "id": 1,
             "name": "Traditional Solitaire",

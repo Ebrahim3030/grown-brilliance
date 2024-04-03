@@ -1,5 +1,5 @@
 import { ViewerApp } from "webgi";
-import { applyMaterial, loadMpdel, setupViewer } from "./components/viewer/Viewer";
+import { applyMaterial, loadMpdel, setupViewer, updateHead } from "./components/viewer/Viewer";
 import data from './updated-data.json';
 import { handleTotalPrice } from "./utils/handleTotalPrice";
 import { getMaterialUrl } from "./components/viewer/Shared";
@@ -24,12 +24,12 @@ declare global {
 window.categoryInstances = [];
 
 (async () => {
-    const firstType = data.types[0];
-    const firstStyle = data.types[0].styles[0];
-    const firstCarat = data.carats[0];
-    const firstSetting = data.settings[0];
-    const firstMetal = data.metals[0];
-    const firstShape = data.shapes[0];
+    const firstType = data.type[0];
+    const firstStyle = data.type[0].style[0];
+    const firstCarat = data.carat[0];
+    const firstSetting = data.setting[0];
+    const firstMetal = data.metal[0];
+    const firstShape = data.shape[0];
 
     window.selected = {
         type: firstType,
@@ -41,27 +41,28 @@ window.categoryInstances = [];
     };
 
     window.categoryInstances.push(
-        new Category(data.types, "type"),
-        new Category(data.types[0].styles, "style", true),
-        new Category(data.shapes, "shape", true),
-        new Category(data.carats, "carat"),
-        new Category(data.settings, "setting", true),
-        new Category(data.metals, "metal")
+        new Category(data.type, "type"),
+        new Category(data.type[0].style, "style", true),
+        new Category(data.shape, "shape", true),
+        new Category(data.carat, "carat"),
+        new Category(data.setting, "setting", true),
+        new Category(data.metal, "metal")
     );
 
     document.getElementById("ring-customization")!.style.visibility="visible"
 
 
     handleTotalPrice();
-    setupViewer();
+    await setupViewer();
 
-    window.selected.style.model = await loadMpdel(data.types[0].styles[0].model_link);
-    window.selected.shape.model = await loadMpdel(data.shapes[0].model_link);
+    window.selected.style.model = await loadMpdel(data.type[0].style[0].model_link);
+    window.selected.shape.model = await loadMpdel(data.shape[0].model_link);
+   
 
-    applyMaterial("Shank", getMaterialUrl(window.selected.metal.color));
-    applyMaterial("Head", getMaterialUrl(window.selected.metal.color));
-    applyMaterial("Gem 01", "/metal/diamond-white-1.dmat");
-    applyMaterial("Gem 02", "/metal/diamond-white-1.dmat");
+    applyMaterial("Metal 01", getMaterialUrl(window.selected.metal.color));
+    applyMaterial("Metal 02", getMaterialUrl(window.selected.metal.color));
+    applyMaterial("/Yellow Gold WWD-045e4ff7-a84b-40ce-802f-f7eebcfa0024","/metal/diamond-white-1.dmat");
+    updateHead()
 })();
 
 export function refreshCategories() {
