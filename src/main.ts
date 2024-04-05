@@ -33,7 +33,7 @@ window.categoryInstances = [];
 
     window.selected = {
         type: firstType,
-        style: firstStyle as any,
+        style: firstStyle as Style & { model: any },
         shape: firstShape as Shape & { model: any },
         carat: firstCarat,
         setting: firstSetting as any,
@@ -53,18 +53,28 @@ window.categoryInstances = [];
 
 
     handleTotalPrice();
+    
     await setupViewer();
-
-    window.selected.style.model = await loadMpdel(data.type[0].style[0].model_link);
+    
     window.selected.shape.model = await loadMpdel(data.shape[0].model_link);
+    window.selected.style.model = await loadMpdel(data.type[0].style[0].model_link);
    
 
     applyMaterial("Metal 01", getMaterialUrl(window.selected.metal.color));
     applyMaterial("Metal 02", getMaterialUrl(window.selected.metal.color));
     applyMaterial("/Yellow Gold WWD-045e4ff7-a84b-40ce-802f-f7eebcfa0024","/metal/diamond-white-1.dmat");
     // setTimeout(updateHead,3000);
+    function abcd(){
+        console.log(window.selected.shape.model);    
+    }
+    function abcds(){
+        console.log(window.selected.style.model);
+        
+    }
+    setTimeout(abcd,100)
+    setTimeout(abcds,100)
     updateHead()
-
+    
     
 })();
 

@@ -9,7 +9,7 @@
             "name": "Traditional Solitaire",
             "image": "./design.png",
             "price": 235,
-            "model_link": "Shanks/GF-Config-Shank-01 ShankBase - Render.3dm"
+            "model_link": "Shanks/GF-Config-Shank-02 ShankBase - Render.3dm"
           },
           {
             "id": 3,
@@ -158,7 +158,7 @@
         "id": 23,
         "name": "Round",
         "image": "shape.png",
-        "model_link": "Heads/GF-Config-Head-01-RD150 - Render.3dm"
+        "model_link": "Heads/GF-Config-Head-02-RD150 - Render.3dm"
       },
       {
         "id": 24,

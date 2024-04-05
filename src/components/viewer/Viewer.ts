@@ -123,7 +123,7 @@ export async function applyMaterial(name: string, materialURL: string) {
 }
 
 export function updateHead() {
-  console.log("updateHead called")
+
   const rootScaleFactor = 1;
   let viewer = window.webgiViewer;
   const metalHeadInsert = getObjectByMaterialName("ShankBase");

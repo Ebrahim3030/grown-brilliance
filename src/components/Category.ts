@@ -44,7 +44,7 @@ export class Category {
     const categoryDiv = document.getElementById(this.category + "-div");
     if (!categoryDiv) return;
     let btnInco: any;
-
+    
     for (let element of this.data) {
       if (
         incompaltibilityData[this.category as keyof typeof incompaltibilityData]
@@ -63,8 +63,8 @@ export class Category {
         //@ts-ignore
       window.selected[this.category] = {...window.selected[this.category],...this.buttons[0].data,inco: this.buttons[0].inco};
       refreshCategories()
-   
-
+    
+    
     }
   }
 }

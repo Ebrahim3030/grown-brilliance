@@ -61,7 +61,6 @@ export class Button {
     let result = false;
 
     if (!this.inco) return false;
-    console.log(this.inco)
 
     Object.entries(window.selected).forEach(([key, value]) => {
       if (result) return;
@@ -138,7 +137,6 @@ export class Button {
   handleClick() {
     //@ts-ignore
     window.selected[this.category] = {...window.selected[this.category],...this.data,inco: this.inco};
-    
     refreshCategories();
 
     switch (this.category) {
