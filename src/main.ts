@@ -41,12 +41,12 @@ window.categoryInstances = [];
     };
 
     window.categoryInstances.push(
-        new Category(data.type, "type"),
-        new Category(data.type[0].style, "style", true),
-        new Category(data.shape, "shape", true),
-        new Category(data.carat, "carat"),
-        new Category(data.setting, "setting", true),
-        new Category(data.metal, "metal")
+        new Category(data.type, "type",undefined,true),
+        new Category(data.type[0].style, "style", true,true),
+        new Category(data.shape, "shape", true,true),
+        new Category(data.carat, "carat",undefined,true),
+        new Category(data.setting, "setting", true,true),
+        new Category(data.metal, "metal",undefined,true)
     );
 
     document.getElementById("ring-customization")!.style.visibility="visible"
@@ -62,7 +62,10 @@ window.categoryInstances = [];
     applyMaterial("Metal 01", getMaterialUrl(window.selected.metal.color));
     applyMaterial("Metal 02", getMaterialUrl(window.selected.metal.color));
     applyMaterial("/Yellow Gold WWD-045e4ff7-a84b-40ce-802f-f7eebcfa0024","/metal/diamond-white-1.dmat");
+    // setTimeout(updateHead,3000);
     updateHead()
+
+    
 })();
 
 export function refreshCategories() {

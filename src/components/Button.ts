@@ -138,6 +138,7 @@ export class Button {
   handleClick() {
     //@ts-ignore
     window.selected[this.category] = {...window.selected[this.category],...this.data,inco: this.inco};
+    
     refreshCategories();
 
     switch (this.category) {

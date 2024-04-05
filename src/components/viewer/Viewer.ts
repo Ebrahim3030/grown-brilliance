@@ -76,7 +76,7 @@ async function setupViewer() {
   // shankModel?._modelObject?.removeFromParent()
 
   // Load an environment map if not set in the glb file\
-  await viewer.load("assets/preset.CameraUiPlugin (1).json")
+  await viewer.load("assets/preset.CameraUiPlugin.json")
   viewer.setEnvironmentMap("/assets/env-gem-1.hdr");
 
   // Add some UI for tweak and testing.
@@ -123,6 +123,7 @@ export async function applyMaterial(name: string, materialURL: string) {
 }
 
 export function updateHead() {
+  console.log("updateHead called")
   const rootScaleFactor = 1;
   let viewer = window.webgiViewer;
   const metalHeadInsert = getObjectByMaterialName("ShankBase");
