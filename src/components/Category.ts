@@ -60,8 +60,10 @@ export class Category {
 
     }
     if(this.selectFirst){
-        //@ts-ignore
-      window.selected[this.category] = {...window.selected[this.category],...this.buttons[0].data,inco: this.buttons[0].inco};
+
+       //@ts-ignore
+      window.selected[this.category].inco = this.buttons[0].inco;
+    
       refreshCategories()
     
     

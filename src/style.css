@@ -42,7 +42,9 @@ body{
   
 
 }
-
+#canvas-container{
+  width: 25rem;
+}
 #webgi-canvas{
   background-color: var(--background);
   height: 100vh;

@@ -11,8 +11,8 @@
   "devDependencies": {
     "typescript": "^5.2.2",
     "vite": "^5.0.8",
-    "webgi": "https://dist.pixotronics.com/webgi/runtime/bundle-0.9.1.tgz",
-    "@types/webgi": "https://dist.pixotronics.com/webgi/runtime/bundle-types-0.9.1.tgz"
+    "@types/webgi": "https://dist.pixotronics.com/webgi/runtime/bundle-types-0.9.5.tgz",
+    "webgi": "https://dist.pixotronics.com/webgi/runtime/bundle-0.9.5.tgz"
 
   }
 }
