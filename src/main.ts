@@ -63,16 +63,6 @@ window.categoryInstances = [];
     applyMaterial("Metal 01", getMaterialUrl(window.selected.metal.color));
     applyMaterial("Metal 02", getMaterialUrl(window.selected.metal.color));
     applyMaterial("/Yellow Gold WWD-045e4ff7-a84b-40ce-802f-f7eebcfa0024","/metal/diamond-white-1.dmat");
-    // setTimeout(updateHead,3000);
-    function abcd(){
-        console.log(window.selected.shape.model);    
-    }
-    function abcds(){
-        console.log(window.selected.style.model);
-        
-    }
-    setTimeout(abcd,100)
-    setTimeout(abcds,100)
     updateHead()
     
     
