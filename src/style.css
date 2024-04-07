@@ -135,6 +135,11 @@ body{
   transform: translateX(-1rem);
 }
 
+@media all and (min-width: 1150px){
+  .setting{
+    position: unset;
+  }
+}
 
 
 @media all and (min-width: 601px) and (max-width:849px){
