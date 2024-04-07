@@ -34,5 +34,12 @@
 
 }
 
+@media all and (min-width: 850px) and (max-width:950px){
+
+  .metal-div{
+    column-gap: 0.3rem;
+  }
+
+}
 
   

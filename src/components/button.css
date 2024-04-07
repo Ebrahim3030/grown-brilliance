@@ -135,3 +135,18 @@
     font-size: var(--small-font-size);
   }
 }
+
+@media all and (min-width: 850px) and (max-width:950px){
+
+  .metal-option{
+    font-size: var(--small-font-size);
+    column-gap: 0.2rem;
+    padding: 0.5rem 0.5rem;
+  }
+  .metal-img{
+    height: 1rem;
+    width: 1rem;
+    border-radius: 1rem;
+  }
+
+}
