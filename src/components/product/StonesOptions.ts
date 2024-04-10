@@ -2,6 +2,7 @@ import { MaterialPresetPlugin } from "../viewer/MaterialPresetPlugin";
 import { getDiamondLabel, getDiamondUrl } from "../viewer/Shared";
 import DiamondDetails from "./DiamondDetails";
 import { Stone } from "../../api";
+import { determinePrice } from "./Price";
 
 const nameImageMap = {
   diamond: "silver.png",
@@ -36,10 +37,18 @@ export default function StonesOptions(
 
   StonesOptions.addEventListener("click", () => {
     document.getElementById("checkout-stone")!.innerHTML = name;
-
+    determinePrice(undefined, undefined, undefined, [
+      { id: details[0].id, position: position },
+    ])
     handleStonesOptionsClick(StonesOptions, categoryName, name);
     renderStoneDetails(details, position);
     removeStonesOptionStyling(firstStoneButton);
+    console.log(window.selectedProducts.stones);
+
+    console.log(StonesOptions)
+    console.log(categoryName)
+    console.log(name)
+  
   });
 
   return StonesOptions;
@@ -73,6 +82,7 @@ function renderStoneDetails(details: Stone[], position: string) {
   details.forEach((element) => {
     const detailElement = DiamondDetails(
       element.weight,
+      window.selecetedStoneKind,
       element.color,
       element.clarity,
       element.cut,

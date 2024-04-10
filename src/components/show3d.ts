@@ -9,11 +9,19 @@ declare global {
   interface Window {
     tapi: TraumwerkAPI;
     webgiViewer: ViewerApp;
+    stoneKind:string[];
+    selecetedStoneKind:string;
     selectedProducts: {
       productId: number;
       variantId: number;
       alloys: string[];
       stones: { id: number; position: string }[];
+      options:{
+        size: number,
+        commissionNo: any,
+        comment: any
+      }
+
     };
     UI_STRINGS: {
       [key: string]: any;
@@ -25,17 +33,25 @@ window.selectedProducts = {
   variantId: -1,
   alloys: [],
   stones: [],
+  options:{
+    size:47,
+    commissionNo:"",
+    comment:""
+  }
+
 };
+window.selecetedStoneKind="Natural"
+
 
 // natural, labgrown diamonds
-export function renderDiamonds(kind: string) {
+export function renderDiamonds() {
   const DiamondsContainer = document.getElementById("diamond")!;
   DiamondsContainer.addEventListener("click", () => {
     document.getElementById("details")!.style.display = "none";
     const sij = document.getElementById("ProductOptions")!;
     sij.style.display = "flex";
     sij.innerHTML = "";
-    const diamondDiv = Diamond(kind);
+    const diamondDiv = Diamond();
     sij.appendChild(diamondDiv);
   });
 }

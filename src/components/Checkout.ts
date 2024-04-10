@@ -1,4 +1,4 @@
-import {API_DATA} from '../API_DATA'
+
 import {ProductConfig, Stone, Variant} from '../api'
 
 export function Checkout(config: ProductConfig, variant: Variant, stone: Stone) {
