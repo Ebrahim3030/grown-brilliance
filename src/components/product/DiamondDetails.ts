@@ -1,5 +1,6 @@
+import { Checkout } from "../Checkout";
 import { determinePrice } from "./Price";
-let currentlySelected:any = null;
+let currentlySelected: any = null;
 export default function DiamondDetails(
   weight: number,
   kind: string,
@@ -14,9 +15,6 @@ export default function DiamondDetails(
 ) {
   let diamondDetails = document.createElement("div");
   diamondDetails.id = "diamond-details";
-
-
-  
 
   diamondDetails.innerHTML = /*html*/ `
         <h2 id="stone-weight">
@@ -49,37 +47,36 @@ export default function DiamondDetails(
               <h4 id="pic" style="text-decoration:underline; color:rgb(0, 56, 30); cursor:pointer">Show picture</h4>
           `;
   }
- 
+
   diamondDetails.addEventListener("click", () => {
-
-    
-    const firstDetails=document.querySelector("#diamond-details")! as HTMLElement
-    firstDetails.style.border="2px solid #52807E"
+    const firstDetails = document.querySelector("#diamond-details")! as HTMLElement;
+    firstDetails.style.border = "2px solid #52807E";
     if (currentlySelected) {
-      currentlySelected.style.border="2px solid #52807E"
+      currentlySelected.style.border = "2px solid #52807E";
     }
-
 
     currentlySelected = diamondDetails;
     diamondDetails.style.border = "3px solid #3e6b69";
 
-    document.getElementById("checkout-colour")!.innerHTML = colour;
-    document.getElementById("checkout-clarity")!.innerHTML = clarity;
-    document.getElementById("checkout-cut")!.innerHTML = cut;
-    document.getElementById("checkout-polish")!.innerHTML = polish;
-    document.getElementById("checkout-symmetry")!.innerHTML = symmetry;
-    determinePrice(undefined, undefined, undefined, [
-      { id: id, position: position },
-    ]);
+    // document.getElementById("checkout-colour")!.innerHTML = colour;
+    // document.getElementById("checkout-clarity")!.innerHTML = clarity;
+    // document.getElementById("checkout-cut")!.innerHTML = cut;
+    // document.getElementById("checkout-polish")!.innerHTML = polish;
+    // document.getElementById("checkout-symmetry")!.innerHTML = symmetry;
+
+    let stones = window.selectedProducts.stones.filter((stone) => stone.position !== position);
+    stones.push({ id: id, position: position });
+    console.log(stones);
 
 
+    determinePrice(undefined, undefined, undefined, stones);
+    Checkout();
   });
-  
-    const firstDetails=document.querySelector("#diamond-details")! as HTMLElement
-    if(firstDetails){
-      firstDetails.style.border = "3px solid #3e6b69";
-    }
 
+  const firstDetails = document.querySelector("#diamond-details")! as HTMLElement;
+  if (firstDetails) {
+    firstDetails.style.border = "3px solid #3e6b69";
+  }
 
   const originalContent = diamondDetails.innerHTML;
 
@@ -92,9 +89,7 @@ export default function DiamondDetails(
                   <img src="./${image}" class="detailsImage">
               </div>`;
 
-        const closeDetails = diamondDetails.querySelector(
-          ".CloseDetails"
-        ) as HTMLElement;
+        const closeDetails = diamondDetails.querySelector(".CloseDetails") as HTMLElement;
         closeDetails.addEventListener("click", () => {
           diamondDetails.innerHTML = originalContent;
           setupEventListeners();
@@ -146,5 +141,5 @@ export default function DiamondDetails(
 // } else {
 //     document.getElementById("symmetry")!.style.display = "block";
 // }
-  
+
 // }

@@ -43,16 +43,18 @@ window.selectedProducts = {
 window.selecetedStoneKind="Natural"
 
 
-// natural, labgrown diamonds
+
 export function renderDiamonds() {
+  console.log("sds")
   const DiamondsContainer = document.getElementById("diamond")!;
   DiamondsContainer.addEventListener("click", () => {
+    console.log("asfs")
     document.getElementById("details")!.style.display = "none";
-    const sij = document.getElementById("ProductOptions")!;
-    sij.style.display = "flex";
-    sij.innerHTML = "";
+    const productOptions = document.getElementById("ProductOptions")!;
+    productOptions.style.display = "flex";
+    productOptions.innerHTML = "";
     const diamondDiv = Diamond();
-    sij.appendChild(diamondDiv);
+    productOptions.appendChild(diamondDiv);
   });
 }
 
@@ -64,16 +66,6 @@ function clearScene() {
   });
   viewer?.scene.disposeSceneModels();
 
-  //materials
-  // const manager = viewer?.getManager();
-  // if (!manager) return;
-  // for (const material of manager!.materials!.getAllMaterials()) {
-  //   if ((material as any).isDiamondMaterial) {
-  //     material.dispose();
-  //   }
-  // }
-
-  // viewer?.getPluginByType<any>("Diamond")?.disposeAllCacheMaps();
 }
 
 function closeButtonOnClick() {
