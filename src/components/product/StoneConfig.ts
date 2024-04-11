@@ -33,19 +33,15 @@ export default function StoneConfig(name: string, stonesOptions: Stone[], positi
     stonesOptions.forEach(stone => {
       if (!a[stone.type]) a[stone.type] = [];
       a[stone.type].push(stone);
-    
     });
 
-
+    // console.log(a, stonesOptions)
     Object.entries(a).forEach(([key, values]) => {
-      values.forEach(value=>{
-        if(value.kind==window.selecetedStoneKind){
- 
-          alloyContainer.appendChild(StonesOptions(name, key as any, values, position));
-        }
-      })
+      const selectedKinds = values.filter(value=>value.kind==window.selecetedStoneKind)
+      if(selectedKinds.length==0) return;
+      alloyContainer.appendChild(StonesOptions(name, key as any, values, position));
     })
- 
+
 
     alloyContainer.appendChild(Close());
   }

@@ -20,6 +20,7 @@ export default function Option(option: Product) {
     const config = await window.tapi.getProductConfig(option.id) as ProductConfig;
     window.selectedProducts.productId = option.id;
     const type = config.type;
+    console.log(config)
     renderDiamonds()
     if (type == "ring") {
       document.getElementById("model-type")!.style.display = "block";
