@@ -40,18 +40,18 @@ export default function StonesOptions(
 
     let stones = window.selectedProducts.stones.filter((stone) => stone.position !== position);
     stones.push({ id: details[0].id, position: position });
-    
+
     determinePrice(undefined, undefined, undefined, stones);
     Checkout();
     handleStonesOptionsClick(StonesOptions, categoryName, name);
     renderStoneDetails(details, position);
     removeStonesOptionStyling(firstStoneButton);
-    console.log(window.selectedProducts.stones);
+    // console.log(window.selectedProducts.stones);
 
-    console.log(StonesOptions)
-    console.log(categoryName)
-    console.log(name)
-  
+    // console.log(StonesOptions)
+    // console.log(categoryName)
+    // console.log(name)
+
   });
 
   return StonesOptions;

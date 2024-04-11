@@ -66,7 +66,7 @@ export default function DiamondDetails(
 
     let stones = window.selectedProducts.stones.filter((stone) => stone.position !== position);
     stones.push({ id: id, position: position });
-    console.log(stones);
+    // console.log(stones);
 
 
     determinePrice(undefined, undefined, undefined, stones);

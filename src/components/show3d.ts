@@ -45,10 +45,10 @@ window.selecetedStoneKind="Natural"
 
 
 export function renderDiamonds() {
-  console.log("sds")
+  // console.log("sds")
   const DiamondsContainer = document.getElementById("diamond")!;
   DiamondsContainer.addEventListener("click", () => {
-    console.log("asfs")
+    // console.log("asfs")
     document.getElementById("details")!.style.display = "none";
     const productOptions = document.getElementById("ProductOptions")!;
     productOptions.style.display = "flex";
