@@ -116,6 +116,7 @@ const sampleCollection: Collection = {
             "name": "Testring 1",
             "description": "Ein klassischer Ring",
             "image_link": "https://traumwerkdesign.de/images/test_product.png",
+            "type":"",
             "\"measurement\"": "measurement",
             "sort_order": 0,
             "collection_id": 1
@@ -126,6 +127,7 @@ const sampleCollection: Collection = {
             "name": "Kette Panzer",
             "description": "Eine Panzerkette für Migranten",
             "image_link": "https://traumwerkdesign.de/images/test_product.png",
+            "type":"",
             "\"measurement\"": "measurement",
             "sort_order": 0,
             "collection_id": 1
@@ -136,6 +138,7 @@ const sampleCollection: Collection = {
             "name": "Test-Hochzeitsring",
             "description": "Ein weiterer toller Test",
             "image_link": "https://traumwerkdesign.de/images/test_product.png",
+            "type":"",
             "\"measurement\"": "measurement",
             "sort_order": 0,
             "collection_id": 1
@@ -146,6 +149,7 @@ const sampleCollection: Collection = {
             "name": "CR022 Solitaire Ring ",
             "description": "Solitaire Ring with 6 Prongs Simple",
             "image_link": "https://traumwerkdesign.de/images/test_product.png",
+            "type":"",
             "\"measurement\"": "measurement",
             "sort_order": 0,
             "collection_id": 1
@@ -156,6 +160,7 @@ const sampleCollection: Collection = {
             "name": "CB400 Bracelet with two rings",
             "description": "Bracelet with two rings",
             "image_link": "https://traumwerkdesign.de/images/test_product.png",
+            "type":"",
             "\"measurement\"": "measurement",
             "sort_order": 0,
             "collection_id": 1
@@ -166,6 +171,7 @@ const sampleCollection: Collection = {
             "name": "CB104 Bracelet seven stones",
             "description": "CB104 Bracelet seven stones",
             "image_link": "https://traumwerkdesign.de/images/test_product.png",
+            "type":"",
             "\"measurement\"": "measurement",
             "sort_order": 0,
             "collection_id": 1
@@ -176,6 +182,7 @@ const sampleCollection: Collection = {
             "name": "CB403 Bracelet with stones",
             "description": "CB403 Bracelet with stones",
             "image_link": "https://traumwerkdesign.de/images/test_product.png",
+            "type":"",
             "\"measurement\"": "measurement",
             "sort_order": 0,
             "collection_id": 1
@@ -186,6 +193,7 @@ const sampleCollection: Collection = {
             "name": "CB404 Bracelet with stones",
             "description": "CB404 Bracelet with stones",
             "image_link": "https://traumwerkdesign.de/images/test_product.png",
+            "type":"",
             "\"measurement\"": "measurement",
             "sort_order": 0,
             "collection_id": 1
@@ -196,6 +204,7 @@ const sampleCollection: Collection = {
             "name": "CE011 Earstuds plate big",
             "description": "CE011 Earstuds plate big",
             "image_link": "https://traumwerkdesign.de/images/test_product.png",
+            "type":"",
             "\"measurement\"": "measurement",
             "sort_order": 0,
             "collection_id": 1
@@ -206,6 +215,7 @@ const sampleCollection: Collection = {
             "name": "CE400 Ear studs horseshoe",
             "description": "CE400 Ear studs horseshoe",
             "image_link": "https://traumwerkdesign.de/images/test_product.png",
+            "type":"",
             "\"measurement\"": "measurement",
             "sort_order": 0,
             "collection_id": 1
@@ -216,6 +226,7 @@ const sampleCollection: Collection = {
             "name": "CE401 three stones ear studs",
             "description": "CE401 three stones ear studs",
             "image_link": "https://traumwerkdesign.de/images/test_product.png",
+            "type":"",
             "\"measurement\"": "measurement",
             "sort_order": 0,
             "collection_id": 1
@@ -226,6 +237,7 @@ const sampleCollection: Collection = {
             "name": "CN124 Nacklace with pendant baguette",
             "description": "CN124 Nacklace with pendant baguette",
             "image_link": "https://traumwerkdesign.de/images/test_product.png",
+            "type":"",
             "\"measurement\"": "measurement",
             "sort_order": 0,
             "collection_id": 1
@@ -236,6 +248,7 @@ const sampleCollection: Collection = {
             "name": "CN401 Necklace with pendant butterfly",
             "description": "CN401 Necklace with pendant butterfly",
             "image_link": "https://traumwerkdesign.de/images/test_product.png",
+            "type":"",
             "\"measurement\"": "measurement",
             "sort_order": 0,
             "collection_id": 1
@@ -246,6 +259,7 @@ const sampleCollection: Collection = {
             "name": "CN407 pendant with stones cross",
             "description": "CN407 pendant with stones cross",
             "image_link": "https://traumwerkdesign.de/images/test_product.png",
+            "type":"",
             "\"measurement\"": "measurement",
             "sort_order": 0,
             "collection_id": 1
@@ -271,6 +285,7 @@ const sampleProductConfig: ProductConfig = {
     "preview_active": 0,
     "created_at": "2024-01-24T22:36:51.000000Z",
     "updated_at": "2024-01-24T22:36:51.000000Z",
+    "type":"",
     "variants": [
         {
             "id": 1,
@@ -336,6 +351,7 @@ export interface Product{
     name: string,
     description: string,
     image_link: string,
+    type:string,
     ['"measurement"']: string,
     sort_order: number,
     collection_id: number
@@ -353,6 +369,7 @@ export interface ProductConfig{
     name: string,
     description: string,
     image_link: string,
+    type:string,
     measurements: string,
     sort_order: number,
     active: number,

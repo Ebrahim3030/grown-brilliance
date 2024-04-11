@@ -1,14 +1,11 @@
 import { API_DATA } from "../../API_DATA";
 
 // Modified placeOrder to accept additional parameters
-export function placeOrder(commissionNumber: any, comment: string) {
+export function placeOrder() {
   const url = API_DATA.BASE_URL + API_DATA.PLACE_ORDER;
   // Updated payload to include commissionNumber and comment
-  const payload = {
-    selectedProducts: window.selectedProducts,
-    commissionNumber: commissionNumber,
-    comment: comment,
-  };
+  const payload =window.selectedProducts
+  console.log(window.selectedProducts)
 
   fetch(url, {
     method: "POST",
@@ -39,22 +36,20 @@ export function inputSubmit() {
     ".comment-input"
   ) as HTMLInputElement;
 
-  const commissionNumber = commissionNumberInput.value.trim();
-  const comment = commentInput.value.trim();
+  window.selectedProducts.options.commissionNo = commissionNumberInput.value.trim();
+  window.selectedProducts.options.comment = commentInput.value.trim();
 
-  if (commissionNumber === "" || comment === "") {
+  if (window.selectedProducts.options.commissionNo === "" || window.selectedProducts.options.comment === "") {
     alert("Please fill in all the input fields.");
     return;
   }
 
-  console.log(commissionNumber);
-  console.log(comment);
 
   commissionNumberInput.value = "";
   commentInput.value = "";
 
-  // Modified to pass commissionNumber and comment to placeOrder
-  placeOrder(commissionNumber, comment);
+
+  placeOrder();
 
   document.getElementById("checkout-layer")!.style.display = "none";
   const submissionIndicator = document.getElementById(

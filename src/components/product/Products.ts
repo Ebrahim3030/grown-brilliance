@@ -125,6 +125,46 @@ function renderStones(product: ProductConfig, variant: any) {
       const stones = await window.tapi.getStones(stone.hash);
       const stonesElement = StoneConfig(stone.layer, stones, stone.position);
       stonesContainer.appendChild(stonesElement);
+
+
+      function getUniqueKinds(stones: any) {
+        const uniqueKinds: string[] = [];
+      
+
+        stones.forEach((stone: any) => {
+          const kind = stone.kind; 
+          if (!uniqueKinds.includes(kind)) {
+            uniqueKinds.push(kind); 
+          }
+        });
+        return uniqueKinds;
+      
+    }
+    
+    
+    const uniqueKinds: any = getUniqueKinds(stones);
+    window.stoneKind=uniqueKinds
+    const hasNaturalAndLab = window.stoneKind.includes('Natural') && window.stoneKind.includes('Lab');
+    if (!hasNaturalAndLab) {
+        if(window.stoneKind.includes('Natural')){
+            window.selecetedStoneKind="Natural";
+            document.getElementById("diamond")!.style.display="none"
+        }
+        else{
+
+            window.selecetedStoneKind="Lab";
+            document.getElementById("diamond")!.style.display="none"
+        }
+    }
+    else{
+        document.getElementById("diamond")!.style.display="flex"
+    }
+    // console.log(window.selecetedStoneKind)
+    // console.log(window.stoneKind)
+    
+
+
+    
     });
   }
 }

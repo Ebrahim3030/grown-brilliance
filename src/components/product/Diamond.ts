@@ -1,19 +1,15 @@
-import { Close } from '../close'
+import {Close} from '../close'
 
-export default function Diamond(kind: string) {
-  const firstDiamondButton = document.querySelector(".asd") as HTMLElement;
-  if (firstDiamondButton) {
-    firstDiamondButton.style.textDecoration = "underline"
-  }
+export default function Diamond() {
   let temp = document.createElement("template");
   const html = /*html*/ `<div style="display:flex; column-gap:30px;color:#52807E;
     font-family: 'Neue Haas Grotesk Display Pro', sans-serif;  justify-content: center;
-    align-items: center;" class="asd">
+    align-items: center;">
      
-     <div id="naturalOption" class="diamond-option" ${kind === 'LabGrown' ? 'style="display: none;"' : 'style="text-decoration: underline;"'}>
+     <div id="naturalOption" class="diamond-option" >
          Natural
      </div>
-     <div id="labGrownOption" class="diamond-option" ${kind === 'Natural' ? 'style="display: none;"' : ''}>
+     <div id="labGrownOption" class="diamond-option">
          Lab-Grown
      </div>
     
@@ -22,23 +18,25 @@ export default function Diamond(kind: string) {
   temp.innerHTML = trimmedHtml;
   const diamondDiv = temp.content.firstElementChild as HTMLElement;
 
+
   const naturalOption = diamondDiv.querySelector(
     "#naturalOption"
   ) as HTMLElement;
   const labGrownOption = diamondDiv.querySelector(
     "#labGrownOption"
   ) as HTMLElement;
-
+    naturalOption.style.textDecoration="underline"
   naturalOption.addEventListener("click", () => {
+    window.selecetedStoneKind="Natural"
     naturalOption.style.textDecoration = "underline";
     labGrownOption.style.textDecoration = "none";
   });
 
   labGrownOption.addEventListener("click", () => {
+    window.selecetedStoneKind="Lab"
     labGrownOption.style.textDecoration = "underline";
     naturalOption.style.textDecoration = "none";
   });
-
   diamondDiv.appendChild(Close());
 
   return diamondDiv;

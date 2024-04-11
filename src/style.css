@@ -279,6 +279,29 @@ height: 3px;
     cursor: pointer;
     margin: 0 12px
 }
+#model-type{
+    cursor: pointer;
+    margin: 0 12px;
+    display: none;
+}
+#ring-size{
+    display: flex;
+    color:#52807E ;
+    font-family: 'Neue Haas Grotesk Display Pro', sans-serif !important;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    /* border: 1px solid #52807E; */
+    font-size: 30px;
+    padding: 3px 5px;
+    border: none;
+
+}
+#stone-weight{
+    color:#52807E ;
+    margin-bottom: 0;
+    margin-top: 8px;
+}
 
 #diamond-details {
     cursor: pointer;
@@ -287,13 +310,14 @@ height: 3px;
     border-radius: 20px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     padding-left: 18px;
     border-style: solid;
     border-width: 2px;
     border-color: #52807E;
     background-color: #ffffffdc;
     position: relative;
+    box-sizing: border-box;
 
 
 }
@@ -309,7 +333,7 @@ height: 3px;
     row-gap: 5px;
     padding: 10px 5px;
 
-    height: 250px;
+    height: 200px;
 
     justify-content: center;
 
@@ -317,6 +341,21 @@ height: 3px;
 
 #details::-webkit-scrollbar {
     width: 5px;
+
+}
+#kind-button{
+ background-color: transparent;
+ border: none;
+ width: fit-content;
+ color: white;
+ font-family:'Neue Haas Grotesk Display Pro', sans-serif !important;
+ font-size: small;
+ border-radius: 8px;
+ margin-left: -5px;
+ background-color: rgb(120, 120, 120);
+ margin-bottom: 10px;
+ font-weight:500;
+
 
 }
 
@@ -329,6 +368,11 @@ height: 3px;
 
 #details::-webkit-scrollbar-track {
     background-color: #9c9c9c;
+}
+.selected-details{
+    border-style: solid;
+    border-width: 4px;
+    border-color: #010101;
 }
 
 #contain {

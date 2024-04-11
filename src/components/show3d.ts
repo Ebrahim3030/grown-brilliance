@@ -9,11 +9,19 @@ declare global {
   interface Window {
     tapi: TraumwerkAPI;
     webgiViewer: ViewerApp;
+    stoneKind:string[];
+    selecetedStoneKind:string;
     selectedProducts: {
       productId: number;
       variantId: number;
       alloys: string[];
       stones: { id: number; position: string }[];
+      options:{
+        size: string,
+        commissionNo: any,
+        comment: any
+      }
+
     };
     UI_STRINGS: {
       [key: string]: any;
@@ -25,18 +33,28 @@ window.selectedProducts = {
   variantId: -1,
   alloys: [],
   stones: [],
-};
+  options:{
+    size:"",
+    commissionNo:"",
+    comment:""
+  }
 
-// natural, labgrown diamonds
-export function renderDiamonds(kind: string) {
+};
+window.selecetedStoneKind="Natural"
+
+
+
+export function renderDiamonds() {
+  console.log("sds")
   const DiamondsContainer = document.getElementById("diamond")!;
   DiamondsContainer.addEventListener("click", () => {
+    console.log("asfs")
     document.getElementById("details")!.style.display = "none";
-    const sij = document.getElementById("ProductOptions")!;
-    sij.style.display = "flex";
-    sij.innerHTML = "";
-    const diamondDiv = Diamond(kind);
-    sij.appendChild(diamondDiv);
+    const productOptions = document.getElementById("ProductOptions")!;
+    productOptions.style.display = "flex";
+    productOptions.innerHTML = "";
+    const diamondDiv = Diamond();
+    productOptions.appendChild(diamondDiv);
   });
 }
 
@@ -48,16 +66,6 @@ function clearScene() {
   });
   viewer?.scene.disposeSceneModels();
 
-  //materials
-  // const manager = viewer?.getManager();
-  // if (!manager) return;
-  // for (const material of manager!.materials!.getAllMaterials()) {
-  //   if ((material as any).isDiamondMaterial) {
-  //     material.dispose();
-  //   }
-  // }
-
-  // viewer?.getPluginByType<any>("Diamond")?.disposeAllCacheMaps();
 }
 
 function closeButtonOnClick() {
