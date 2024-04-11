@@ -2,7 +2,7 @@ import { Checkout, showCheckout } from "./Checkout";
 import { determinePrice } from "./product/Price";
 import { inputSubmit } from "./product/Submit";
 import show3d, { renderDiamonds } from "./show3d";
-import { Product } from "../api";
+import { Product, ProductConfig } from "../api";
 import RingSize from "./product/Size";
 import { Close } from "./close";
 
@@ -16,7 +16,8 @@ export default function Option(option: Product) {
   `;
 
   optionButton.addEventListener("click", async () => {
-    const config = await window.tapi.getProductConfig(option.id);
+
+    const config = await window.tapi.getProductConfig(option.id) as ProductConfig;
     window.selectedProducts.productId = option.id;
     const type = config.type;
     renderDiamonds()
@@ -43,7 +44,7 @@ export default function Option(option: Product) {
         }
 
         populateProductDetails();
-        // populateProductDetails().appendChild(Close)
+
         document.getElementById("ring-size")!.style.color = "#6A6A6A";
         document.getElementById("ring-size")!.style.textDecoration = "underline";
       });
