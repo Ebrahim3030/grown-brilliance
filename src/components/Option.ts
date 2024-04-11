@@ -35,7 +35,7 @@ export default function Option(option: Product) {
           if (!productDetails) return;
 
           for (let i = 47; i <= 60; i++) {
-            const ringSizeElement = RingSize(i);
+            const ringSizeElement = RingSize(i.toString());
             productDetails.appendChild(ringSizeElement);
           }
 

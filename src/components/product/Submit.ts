@@ -5,6 +5,7 @@ export function placeOrder() {
   const url = API_DATA.BASE_URL + API_DATA.PLACE_ORDER;
   // Updated payload to include commissionNumber and comment
   const payload =window.selectedProducts
+  console.log(window.selectedProducts)
 
   fetch(url, {
     method: "POST",

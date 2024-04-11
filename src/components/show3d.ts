@@ -17,7 +17,7 @@ declare global {
       alloys: string[];
       stones: { id: number; position: string }[];
       options:{
-        size: number,
+        size: string,
         commissionNo: any,
         comment: any
       }
@@ -34,7 +34,7 @@ window.selectedProducts = {
   alloys: [],
   stones: [],
   options:{
-    size:47,
+    size:"",
     commissionNo:"",
     comment:""
   }

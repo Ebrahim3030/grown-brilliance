@@ -1,7 +1,7 @@
 import { Close } from "../close";
 
 let currentlySelected:any = null;
-export default function RingSize(size:number) {
+export default function RingSize(size:string) {
     let temp = document.createElement("template");
     const html = /*html*/ `
          <button id="ring-size">
@@ -13,6 +13,7 @@ export default function RingSize(size:number) {
           const ringSize = temp.content.firstElementChild as HTMLElement;
           
           ringSize.addEventListener("click",()=>{
+            
             document.getElementById("ring-size")!.style.color="#52807E"
             document.getElementById("ring-size")!.style.textDecoration="none"
               window.selectedProducts.options.size=size
