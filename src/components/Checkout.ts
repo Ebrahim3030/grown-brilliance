@@ -37,16 +37,12 @@ export async function Checkout( ) {
     const variantDaiv = document.getElementById("checkout-variant") as HTMLElement
     const metalDaiv = document.getElementById("checkout-metal") as HTMLElement
     const stoneDivs = stoneDetails.map((detail) => document.getElementById(`checkout-${detail}`) as HTMLElement)
-    // const stoneDaiv = document.getElementById("checkout-type") as HTMLElement
-    // const colorDaiv = document.getElementById("checkout-colour") as HTMLElement
-    // const clarityDaiv = document.getElementById("checkout-clarity") as HTMLElement
-    // const cutDaiv = document.getElementById("checkout-cut") as HTMLElement
-    // const polishDaiv = document.getElementById("checkout-polish") as HTMLElement
-    // const symmetryDaiv = document.getElementById("checkout-symmetry") as HTMLElement
+
 
 
     variantDaiv.innerHTML = variant.name
     metalDaiv.innerHTML = variant.alloys[0].label
+ 
     if(stones && stones.length > 0) {
 
         //add detials
@@ -66,12 +62,8 @@ export async function Checkout( ) {
         })
 
 
-        // stoneDaiv.innerHTML = joinStoneDetails(stones, 'type')
-        // colorDaiv.innerHTML = joinStoneDetails(stones, 'color')
-        // clarityDaiv.innerHTML = joinStoneDetails(stones, 'clarity')
-        // cutDaiv.innerHTML = joinStoneDetails(stones, 'cut')
-        // polishDaiv.innerHTML = joinStoneDetails(stones, 'polish')
-        // symmetryDaiv.innerHTML = joinStoneDetails(stones, 'symmetry')
+
+
         
     }
 
@@ -83,7 +75,17 @@ function joinStoneDetails(stones: Stone[] , key: keyof Stone) {
 
 export function showCheckout() {
     const sf = document.getElementById("cart") as HTMLElement
-    sf.addEventListener("click", () => {
+    sf.addEventListener("click", async () => {
+        const config = await window.tapi.getProductConfig(window.selectedProducts.productId);
+        const sizeDaiv = document.getElementById("checkout-size") as HTMLElement
+        sizeDaiv.innerHTML=window.selectedProducts.options.size
+        if (config.type!="ring"){
+            sizeDaiv.style.display="none";
+            document.getElementById("key-size")!.style.display="none"
+        }else{
+            sizeDaiv.style.display="flex";
+            document.getElementById("key-size")!.style.display="flex"
+        }
         document.getElementById("checkout-layer")!.style.display = "flex"
         const anana = document.getElementById("checkout-close") as HTMLElement
         anana.addEventListener("click", () => {

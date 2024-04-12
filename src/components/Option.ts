@@ -20,7 +20,6 @@ export default function Option(option: Product) {
     const config = await window.tapi.getProductConfig(option.id) as ProductConfig;
     window.selectedProducts.productId = option.id;
     const type = config.type;
-    console.log(config)
     renderDiamonds()
     if (type == "ring") {
       document.getElementById("model-type")!.style.display = "block";
@@ -50,6 +49,10 @@ export default function Option(option: Product) {
         document.getElementById("ring-size")!.style.textDecoration = "underline";
       });
     }
+    else{
+      document.getElementById("model-type")!.style.display = "none";
+    }
+
     const variant = config.variants[0];
     const stones = [];
     const stones1 = [];
