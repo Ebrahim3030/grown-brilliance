@@ -25,7 +25,13 @@ export default function Diamond() {
   const labGrownOption = diamondDiv.querySelector(
     "#labGrownOption"
   ) as HTMLElement;
-    naturalOption.style.textDecoration="underline"
+  if(window.selecetedStoneKind === 'Natural') naturalOption.style.textDecoration='underline'
+  else if(window.selecetedStoneKind === 'Lab') labGrownOption.style.textDecoration='underline'
+  else {
+    window.selecetedStoneKind="Natural"
+    naturalOption.style.textDecoration='underline'
+  }
+
   naturalOption.addEventListener("click", () => {
     window.selecetedStoneKind="Natural"
     naturalOption.style.textDecoration = "underline";

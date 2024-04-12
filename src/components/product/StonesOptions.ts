@@ -84,9 +84,10 @@ function renderStoneDetails(details: Stone[], position: string) {
     detailsContainer.style.display = "flex";
 
     details.forEach((element) => {
+        if(element.kind !== window.selecetedStoneKind) return;
         const detailElement = DiamondDetails(
             element.weight,
-            window.selecetedStoneKind,
+            element.kind,
             element.color,
             element.clarity,
             element.cut,

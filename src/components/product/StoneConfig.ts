@@ -39,7 +39,7 @@ export default function StoneConfig(name: string, stonesOptions: Stone[], positi
     Object.entries(a).forEach(([key, values]) => {
       const selectedKinds = values.filter(value=>value.kind==window.selecetedStoneKind)
       if(selectedKinds.length==0) return;
-      alloyContainer.appendChild(StonesOptions(name, key as any, values, position));
+      alloyContainer.appendChild(StonesOptions(name, key as any, selectedKinds, position));
     })
 
 
