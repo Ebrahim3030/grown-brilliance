@@ -22,6 +22,7 @@ export default function Option(option: Product) {
     const type = config.type;
     renderDiamonds()
     if (type == "ring") {
+      window.selectedProducts.options.size="47"
       document.getElementById("model-type")!.style.display = "block";
 
       const ringSizeDiv = document.getElementById("model-type")! as HTMLElement;
@@ -51,6 +52,7 @@ export default function Option(option: Product) {
     }
     else{
       document.getElementById("model-type")!.style.display = "none";
+      window.selectedProducts.options.size=""
     }
 
     const variant = config.variants[0];
@@ -90,6 +92,7 @@ export default function Option(option: Product) {
     });
 
     document.getElementById("canvas-div")!.style.visibility = "visible";
+    console.log(window.selectedProducts.options.size)
   });
 
   return optionButton;

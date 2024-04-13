@@ -41,7 +41,7 @@ window.selectedProducts = {
 
 };
 window.selecetedStoneKind="Natural"
-window.selectedProducts.options.size="47"
+window.selectedProducts.options.size=""
 
 
 
