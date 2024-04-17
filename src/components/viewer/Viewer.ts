@@ -53,6 +53,7 @@ export async function loadMpdel(model: string) {
     autoScale: false,
   });
 }
+// window.webgiViewer.scene.modelRoot.scale.set(0.1,0.1,0.1)
 export async function applyMaterial(name: string, materialURL: string) {
   let sourceMaterial = (
     await window.webgiViewer
@@ -124,5 +125,33 @@ function getObjectByMaterialName(name: string) {
   });
   return result;
 }
+export function updateSettingHead() {
+
+  const rootScaleFactor = 1;
+  let viewer = window.webgiViewer;
+  const metalHeadInsert = getObjectByMaterialName("ShankBase");
+  if (!metalHeadInsert) {
+    console.log("not found");
+    return;
+  }
+
+
+  const metalHead = window.selected.setting.model._modelObject
+  if(!metalHead){
+    
+  }
+
+  const bounds = viewer.scene.getBounds(false, true); 
+
+  const height =
+    bounds.setFromObject(metalHead).getSize(bounds.min.clone()).y /
+    rootScaleFactor;
+  bounds
+    .setFromObject(metalHeadInsert)
+    .getCenter(metalHead!.position)
+    // .multiplyScalar(1 / rootScaleFactor);
+  // metalHead.position.y += height / 2;
+}
+
 
 export { setupViewer };

@@ -6,13 +6,13 @@
                 "id":2,
                 "incompatible":{
                     "setting": ["Classic 6 Prong","Double Halo"],
-                    "shape": ["Emerald","Pear"]
+                    "shape": [""]
                 }
             },
             {
                 "id":3,
                 "incompatible":{
-                    "setting": ["Double Halo" , "Classic 6 Prong"]
+                    "setting": [""]
                 }
             },
             {

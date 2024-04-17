@@ -59,13 +59,7 @@
             "image": "./design.png",
             "price": 374,
             "model_link": "Shanks/GF-Config-Shank-08 ShankBase - Render.3dm"
-          }
-        ]
-      },
-      {
-        "id": 10,
-        "name": "LUXE",
-        "style": [
+          },
           {
             "id": 11,
             "name": "Split shank",
@@ -158,49 +152,49 @@
         "id": 23,
         "name": "Round",
         "image": "shape.png",
-        "model_link": "Heads/GF-Config-Head-02-RD150 - Render.3dm"
+        "model_link": "Heads/Head-03/GF-Config-Head-03-CU150 - Render.glb"
       },
       {
         "id": 24,
-        "name": "Oval",
+        "name": "Cushion",
         "image": "shape.png",
-        "model_link": "Heads/GF-Config-Head-02-RD150 - Render.3dm"
+        "model_link": "Heads/Head-03/GF-Config-Head-03-CU150 - Render.glb"
       },
       {
         "id": 56,
-        "name": "Oval",
+        "name": "Cushion",
         "image": "shape.png",
-        "model_link": "Heads/GF-Config-Head-03-RD150 - Render.3dm"
+        "model_link": "Heads/Head-03/GF-Config-Head-03-EL CU150 - Render.glb"
       },
       {
         "id": 25,
-        "name": "Cushion",
+        "name": "Emerland ",
         "image": "shape.png",
-        "model_link": "Heads/GF-Config-Head-04-RD150 - Render.3dm"
+        "model_link": "Heads/Head-03/GF-Config-Head-03-EM150 - Render.glb"
       },
       {
         "id": 26,
-        "name": "Emerald",
+        "name": "Pear",
         "image": "shape.png",
-        "model_link": "Heads/GF-Config-Head-06-RD150 - Render.3dm"
+        "model_link": "Heads/Head-03/GF-Config-Head-03-PS150 - Render.glb"
       },
       {
         "id": 27,
-        "name": "Pear",
+        "name": "Rectangle",
         "image": "shape.png",
-        "model_link": "Heads/GF-Config-Head-05-RD150 - Render.3dm"
+        "model_link": "Heads/Head-03/GF-Config-Head-03-RT150 - Render.glb"
       },
       {
         "id": 28,
         "name": "Round",
         "image": "shape.png",
-        "model_link": "Heads/GF-Config-Head-07-RD150 - Render.3dm"
+        "model_link": "Heads/Head-03/GF-Config-Head-03-MQ150 - Render.glb"
       },
       {
         "id": 29,
         "name": "Oval",
         "image": "shape.png",
-        "model_link": "Heads/GF-Config-Head-08-RD150 - Render.3dm"
+        "model_link": "Heads/Head-03/GF-Config-Head-03-OV150 - Render.glb"
       }
     ],
     "setting": [
@@ -211,7 +205,8 @@
           "Round": "r.png",
           "Oval": "shape.png"
         },
-        "price": 144
+        "price": 144,
+        "model_link": "Heads/Head-01/GF-Config-Head-01-RD150 - Render.glb"
       },
       {
         "id": 44,
@@ -220,7 +215,8 @@
           "Round": "r.png",
           "Oval": "shape.png"
         },
-        "price": 643
+        "price": 643,
+        "model_link": "Heads/Head-02/GF-Config-Head-02-RD150 - Render.glb"
       },
       {
         "id": 45,
@@ -229,7 +225,8 @@
           "Round": "r.png",
           "Oval": "shape.png"
         },
-        "price": 745
+        "price": 745,
+        "model_link": "Heads/Head-04/GF-Config-Head-04-RD150 - Render.glb"
       },
       {
         "id": 46,
@@ -238,7 +235,8 @@
           "Round": "r.png",
           "Oval": "shape.png"
         },
-        "price": 3436
+        "price": 3436,
+        "model_link": "Heads/Head-05/GF-Config-Head-05-RD150 - Render.glb"
       },
       {
         "id": 47,
@@ -247,7 +245,8 @@
           "Round": "r.png",
           "Oval": "shape.png"
         },
-        "price": 458
+        "price": 458,
+        "model_link": "Heads/Head-06/GF-Config-Head-06-RD150 - Render.glb"
       }
     ],
     "carat": [

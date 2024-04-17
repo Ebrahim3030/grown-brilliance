@@ -15,7 +15,7 @@ declare global {
             style: Style & { model: any };
             shape: Shape & { model: any };
             carat: Carat;
-            setting: Setting;
+            setting: Setting & { model: any };
             metal: Metal;
         };
     }
@@ -36,7 +36,7 @@ window.categoryInstances = [];
         style: firstStyle as Style & { model: any },
         shape: firstShape as Shape & { model: any },
         carat: firstCarat,
-        setting: firstSetting as any,
+        setting: firstSetting as any &{model: any},
         metal: firstMetal
     };
 
@@ -56,14 +56,18 @@ window.categoryInstances = [];
     
     await setupViewer();
     
+    
     window.selected.shape.model = await loadMpdel(data.shape[0].model_link);
     window.selected.style.model = await loadMpdel(data.type[0].style[0].model_link);
-   
-
+    
     applyMaterial("Metal 01", getMaterialUrl(window.selected.metal.color));
     applyMaterial("Metal 02", getMaterialUrl(window.selected.metal.color));
-    applyMaterial("/Yellow Gold WWD-045e4ff7-a84b-40ce-802f-f7eebcfa0024","/metal/diamond-white-1.dmat");
+    applyMaterial("Gem 01","/metal/diamond-white-1.dmat");
+    applyMaterial("Gem 02","/metal/diamond-white-1.dmat");
     updateHead()
+    
+    // window.webgiViewer.scene.modelRoot.scale.set(0.1,0.1,0.1)
+   
     
     
 })();
