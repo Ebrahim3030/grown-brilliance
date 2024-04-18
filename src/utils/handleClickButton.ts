@@ -46,9 +46,11 @@ export async function shapeButtonClicked(button:any,data:any){
 
     window.categoryInstances =  window.categoryInstances.filter((c) => c.category !== "setting")
     window.categoryInstances.push(new Category(datas.setting,"setting",true));
-    window.selected.setting.model?._modelObject.removeFromParent();
-    window.webgiViewer.scene.modelRoot.remove(window.selected.shape.model?._modelObject);
+    const prevShapeModel = window.selected.shape.model;
+    const prevSettingModel = window.selected.setting.model;
     window.selected.shape = {...window.selected.shape ,  model :await loadMpdel(data.model_link)};
+    window.webgiViewer.scene.modelRoot.remove(prevShapeModel?._modelObject);
+    prevSettingModel?._modelObject.removeFromParent();
     
     
     applyMaterial("Metal 01",getMaterialUrl(window.selected.metal.color));
@@ -75,9 +77,11 @@ export async function caratButtonClicked(data:any){
 export async function settingButtonClicked(data:any){
     window.selected.setting.price=data.price
     handleTotalPrice()
-    window.selected.setting.model?._modelObject.removeFromParent();
-    window.selected.shape.model?._modelObject.removeFromParent();
+    const prevShapeModel = window.selected.shape.model;
+    const prevSettingModel = window.selected.setting.model;
     window.selected.setting = {...window.selected.setting ,  model :await loadMpdel(data.model_link)};
+    prevSettingModel?._modelObject.removeFromParent();
+    prevShapeModel?._modelObject.removeFromParent();
 
     applyMaterial("Metal 01",getMaterialUrl(window.selected.metal.color));
     applyMaterial("Metal 02",getMaterialUrl(window.selected.metal.color));
