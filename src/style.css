@@ -43,13 +43,13 @@ body{
 
 }
 #canvas-container{
-  width: 25rem;
+  width: 35rem;
 }
 #webgi-canvas{
   background-color: var(--background);
   height: 100vh;
   border-radius: 0.5rem;
-  width: 25rem;
+  width: 35rem;
   z-index: 100;
 
 }
@@ -135,8 +135,13 @@ body{
   transform: translateX(-1rem);
 }
 
-@media all and (min-width: 1150px){
+@media all and (min-width: 1300px){
   .setting{
+    position: unset;
+  }
+}
+@media all and (min-width: 1550px){
+  .shape{
     position: unset;
   }
 }
