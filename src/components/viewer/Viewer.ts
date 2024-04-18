@@ -42,8 +42,8 @@ async function setupViewer() {
 
   viewer.renderer.refreshPipeline()
 
-  await viewer.load("assets/preset.CameraUiPlugin.json")
-  viewer.setEnvironmentMap("/assets/env-gem-1.hdr");
+  await viewer.load("assets/sceneSettings.vjson")
+  // viewer.setEnvironmentMap("/assets/env-gem-1.hdr");
 
 
 }

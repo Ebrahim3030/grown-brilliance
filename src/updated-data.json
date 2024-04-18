@@ -152,7 +152,7 @@
         "id": 23,
         "name": "Round",
         "image": "shape.png",
-        "model_link": "Heads/Head-03/GF-Config-Head-03-CU150 - Render.glb"
+        "model_link": "Heads/Head-03/GF-Config-Head-03-RD150 - Render.glb"
       },
       {
         "id": 24,
@@ -162,7 +162,7 @@
       },
       {
         "id": 56,
-        "name": "Cushion",
+        "name": "EL-Cushion",
         "image": "shape.png",
         "model_link": "Heads/Head-03/GF-Config-Head-03-EL CU150 - Render.glb"
       },
@@ -186,7 +186,7 @@
       },
       {
         "id": 28,
-        "name": "Round",
+        "name": "MQ",
         "image": "shape.png",
         "model_link": "Heads/Head-03/GF-Config-Head-03-MQ150 - Render.glb"
       },
@@ -203,7 +203,12 @@
         "name": "Classic Prong",
         "images": {
           "Round": "r.png",
-          "Oval": "shape.png"
+          "Oval": "r.png",
+          "Cushion": "shape.png",
+          "Emerland":"shape.png",
+          "EL-Cushion": "r.png",
+          "Pear":"r.png",
+          "Rectangle":"shape.png"
         },
         "price": 144,
         "model_link": "Heads/Head-01/GF-Config-Head-01-RD150 - Render.glb"
@@ -213,7 +218,12 @@
         "name": "Classic 6 Prong",
         "images": {
           "Round": "r.png",
-          "Oval": "shape.png"
+          "Oval": "r.png",
+          "Cushion": "shape.png",
+          "Emerland":"shape.png",
+          "EL-Cushion": "r.png",
+          "Pear":"r.png",
+          "Rectangle":"shape.png"
         },
         "price": 643,
         "model_link": "Heads/Head-02/GF-Config-Head-02-RD150 - Render.glb"
@@ -223,7 +233,12 @@
         "name": "Single Halo",
         "images": {
           "Round": "r.png",
-          "Oval": "shape.png"
+          "Oval": "r.png",
+          "Cushion": "shape.png",
+          "Emerland":"shape.png",
+          "EL-Cushion": "r.png",
+          "Pear":"r.png",
+          "Rectangle":"shape.png"
         },
         "price": 745,
         "model_link": "Heads/Head-04/GF-Config-Head-04-RD150 - Render.glb"
@@ -233,7 +248,12 @@
         "name": "Hidden Halo",
         "images": {
           "Round": "r.png",
-          "Oval": "shape.png"
+          "Oval": "r.png",
+          "Cushion": "shape.png",
+          "Emerland":"shape.png",
+          "EL-Cushion": "r.png",
+          "Pear":"r.png",
+          "Rectangle":"shape.png"
         },
         "price": 3436,
         "model_link": "Heads/Head-05/GF-Config-Head-05-RD150 - Render.glb"
@@ -243,7 +263,12 @@
         "name": "Double Halo",
         "images": {
           "Round": "r.png",
-          "Oval": "shape.png"
+          "Oval": "r.png",
+          "Cushion": "shape.png",
+          "Emerland":"shape.png",
+          "EL-Cushion": "r.png",
+          "Pear":"r.png",
+          "Rectangle":"shape.png"
         },
         "price": 458,
         "model_link": "Heads/Head-06/GF-Config-Head-06-RD150 - Render.glb"

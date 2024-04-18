@@ -5,7 +5,7 @@
             {
                 "id":2,
                 "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"],
+                    "setting": [""],
                     "shape": [""]
                 }
             },
@@ -88,7 +88,7 @@
             {
                 "id":24,
                 "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
+                    "setting": [""]
                 }
             },
             {
@@ -126,7 +126,8 @@
             {
                 "id":43,
                 "incompatible": {
-                    "style": [""]
+                    "style": [""],
+                    "shape": [""]
                   }
             },
             {

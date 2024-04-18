@@ -7,6 +7,7 @@ import datas from  "../updated-data.json"
 
 
 
+
 export async function typeButtonClicked(data:any){
     const c=window.categoryInstances.find((c) => c.category == "style");
     c?.buttons.forEach(button=>{
@@ -21,8 +22,9 @@ export async function typeButtonClicked(data:any){
 export async function styleButtonClicked(data:any){
     window.selected.style.price=data.price;
     handleTotalPrice()
-    window.selected.style.model?._modelObject.removeFromParent();
+    const prevModel = window.selected.style.model;
     window.selected.style.model=await loadMpdel(data.model_link);
+    prevModel?._modelObject.removeFromParent();
     updateHead()
     applyMaterial("Metal 02",getMaterialUrl(window.selected.metal.color));
     applyMaterial("Metal 01",getMaterialUrl(window.selected.metal.color));
@@ -41,12 +43,14 @@ export async function shapeButtonClicked(button:any,data:any){
     c?.buttons.forEach(button=>{
         button.exit()
     })
+
     window.categoryInstances =  window.categoryInstances.filter((c) => c.category !== "setting")
-    window.categoryInstances.push(new Category(datas.setting,"setting",true))
+    window.categoryInstances.push(new Category(datas.setting,"setting",true));
     window.selected.setting.model?._modelObject.removeFromParent();
-    window.selected.shape.model?._modelObject.removeFromParent();
-    console.log(window.selected.shape.model._modelObject)
-    window.selected.shape.model=await loadMpdel(data.model_link);
+    window.webgiViewer.scene.modelRoot.remove(window.selected.shape.model?._modelObject);
+    window.selected.shape = {...window.selected.shape ,  model :await loadMpdel(data.model_link)};
+    
+    
     applyMaterial("Metal 01",getMaterialUrl(window.selected.metal.color));
     applyMaterial("Metal 02",getMaterialUrl(window.selected.metal.color));
     applyMaterial("Gem 01","/metal/diamond-white-1.dmat");
@@ -73,7 +77,8 @@ export async function settingButtonClicked(data:any){
     handleTotalPrice()
     window.selected.setting.model?._modelObject.removeFromParent();
     window.selected.shape.model?._modelObject.removeFromParent();
-    window.selected.setting.model=await loadMpdel(data.model_link);
+    window.selected.setting = {...window.selected.setting ,  model :await loadMpdel(data.model_link)};
+
     applyMaterial("Metal 01",getMaterialUrl(window.selected.metal.color));
     applyMaterial("Metal 02",getMaterialUrl(window.selected.metal.color));
     applyMaterial("Gem 01","/metal/diamond-white-1.dmat");
