@@ -3,6 +3,7 @@ import { getMaterialUrl } from "../components/viewer/Shared";
 import { applyMaterial, loadMpdel, updateHead, updateSettingHead } from "../components/viewer/Viewer";
 import { Category } from "../components/Category";
 import datas from  "../updated-data.json"
+import { now } from "webgi";
 
 
 
@@ -19,50 +20,92 @@ export async function typeButtonClicked(data:any){
 }
 
 
-export async function styleButtonClicked(data:any){
-    window.selected.style.price=data.price;
-    handleTotalPrice()
-    const prevModel = window.selected.style.model;
-    window.selected.style.model=await loadMpdel(data.model_link);
-    prevModel?._modelObject.removeFromParent();
-    updateHead()
-    applyMaterial("Metal 02",getMaterialUrl(window.selected.metal.color));
-    applyMaterial("Metal 01",getMaterialUrl(window.selected.metal.color));
-    applyMaterial("/Silver-f0e1bef8-7480-40bb-a4aa-0a15c0518902","/metal/diamond-white-1.dmat");
-    applyMaterial("WhiteMetal","/metal/diamond-white-1.dmat");
-    applyMaterial("Gem 03","/metal/diamond-white-1.dmat");
-    applyMaterial("Gem 01","/metal/diamond-white-1.dmat");
-    applyMaterial("Gem 02","/metal/diamond-white-1.dmat");
 
+let lastStyleTime = 0;
+let currentStyle: any = datas.type[0].style[0];
+
+export async function styleButtonClicked(data:any) {
+  
+    if (currentStyle === data) {
+        return;
+    }
+
+    currentStyle = data;
+
+    window.selected.style.price = data.price;
+    handleTotalPrice();
+    const time = now();
+    lastStyleTime = time;
+
+    const model = await loadMpdel(data.model_link);
+    if (lastStyleTime !== time) {
+        if (model && model._modelObject) {
+            model._modelObject.removeFromParent();
+        }
+        return;
+    }
+    if (!model) {
+        return;
+    }
+    if (window.selected.style.model && window.selected.style.model._modelObject) {
+        window.selected.style.model._modelObject.removeFromParent();
+    }
+    window.selected.style.model = model;
+
+    updateHead();
+    applyMaterial("Metal 02", getMaterialUrl(window.selected.metal.color));
+    applyMaterial("Metal 01", getMaterialUrl(window.selected.metal.color));
+    applyMaterial("/Silver-f0e1bef8-7480-40bb-a4aa-0a15c0518902", "/metal/diamond-white-1.dmat");
+    applyMaterial("WhiteMetal", "/metal/diamond-white-1.dmat");
+    applyMaterial("Gem 03", "/metal/diamond-white-1.dmat");
+    applyMaterial("Gem 01", "/metal/diamond-white-1.dmat");
+    applyMaterial("Gem 02", "/metal/diamond-white-1.dmat");
 }
 
-export async function shapeButtonClicked(button:any,data:any){
-    let spanInnerHTML = button.querySelector('span').innerHTML;
-    window.selected.shape.name=spanInnerHTML;
-    const c=window.categoryInstances.find((c) => c.category == "setting");
-    c?.buttons.forEach(button=>{
-        button.exit()
-    })
+let lastShapeTime = 0;
+let currentShape:any=datas.shape[0]
 
-    window.categoryInstances =  window.categoryInstances.filter((c) => c.category !== "setting")
-    window.categoryInstances.push(new Category(datas.setting,"setting",true));
+export async function shapeButtonClicked(button: any, data: any) {
+    
+    if (currentShape === data) {
+        return;
+    }
+
+    currentShape = data;
+
+    const spanInnerHTML = button.querySelector('span').innerHTML;
+    window.selected.shape.name = spanInnerHTML;
+    const time = Date.now();
+    lastShapeTime = time;
+
+    const c = window.categoryInstances.find((c) => c.category == "setting");
+    c?.buttons.forEach(button => {
+        button.exit();
+    });
+
+    window.categoryInstances = window.categoryInstances.filter((c) => c.category !== "setting");
+    window.categoryInstances.push(new Category(datas.setting, "setting", true));
+
+    const model = await loadMpdel(data.model_link);
+    if (lastShapeTime !== time) {
+        model._modelObject.removeFromParent();
+        return;
+    }
+
     const prevShapeModel = window.selected.shape.model;
     const prevSettingModel = window.selected.setting.model;
-    window.selected.shape = {...window.selected.shape ,  model :await loadMpdel(data.model_link)};
     window.webgiViewer.scene.modelRoot.remove(prevShapeModel?._modelObject);
     prevSettingModel?._modelObject.removeFromParent();
-    
-    
-    applyMaterial("Metal 01",getMaterialUrl(window.selected.metal.color));
-    applyMaterial("Metal 02",getMaterialUrl(window.selected.metal.color));
-    applyMaterial("Gem 01","/metal/diamond-white-1.dmat");
-    applyMaterial("Gem 02","/metal/diamond-white-1.dmat");
-    
 
-    updateHead() 
-    
-    
+    window.selected.shape.model = model;
+    applyMaterial("Metal 01", getMaterialUrl(window.selected.metal.color));
+    applyMaterial("Metal 02", getMaterialUrl(window.selected.metal.color));
+    applyMaterial("Gem 01", "/metal/diamond-white-1.dmat");
+    applyMaterial("Gem 02", "/metal/diamond-white-1.dmat");
+
+    updateHead();
 }
+
 
 
 
@@ -74,25 +117,41 @@ export async function caratButtonClicked(data:any){
 
 
 
-export async function settingButtonClicked(data:any){
-    window.selected.setting.price=data.price
-    handleTotalPrice()
-    const prevShapeModel = window.selected.shape.model;
+let lastSettingTime = 0;
+let currentSetting:any=datas.setting[0]
+
+export async function settingButtonClicked(data: any) {
+    
+    if (currentSetting === data) {
+        return;
+    }
+
+    currentSetting = data;
+
+    window.selected.setting.price = data.price;
+    handleTotalPrice();
+    const time = Date.now();
+    lastSettingTime = time;
+
+    const model = await loadMpdel(data.model_link);
+    if (lastSettingTime !== time) {
+        model._modelObject.removeFromParent();
+        return;
+    }
+
     const prevSettingModel = window.selected.setting.model;
-    window.selected.setting = {...window.selected.setting ,  model :await loadMpdel(data.model_link)};
+    const prevShapeModel = window.selected.shape.model;
     prevSettingModel?._modelObject.removeFromParent();
     prevShapeModel?._modelObject.removeFromParent();
 
-    applyMaterial("Metal 01",getMaterialUrl(window.selected.metal.color));
-    applyMaterial("Metal 02",getMaterialUrl(window.selected.metal.color));
-    applyMaterial("Gem 01","/metal/diamond-white-1.dmat");
-    applyMaterial("Gem 02","/metal/diamond-white-1.dmat");
+    window.selected.setting.model = model;
+    applyMaterial("Metal 01", getMaterialUrl(window.selected.metal.color));
+    applyMaterial("Metal 02", getMaterialUrl(window.selected.metal.color));
+    applyMaterial("Gem 01", "/metal/diamond-white-1.dmat");
+    applyMaterial("Gem 02", "/metal/diamond-white-1.dmat");
 
-    
-    updateSettingHead()
-   
+    updateSettingHead();
 }
-
 
 
 export async function metalButtonClicked(data:any){
