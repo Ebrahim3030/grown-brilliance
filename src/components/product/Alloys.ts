@@ -16,7 +16,7 @@ export default function Alloys(
   if (firstAlloyButton) {
     setAlloyStyling(firstAlloyButton);
   }
-  console.log(window.selectedProducts.alloys)
+
   const image = getMetalMaterialImage(alloy.name) || "whitegold.png";
 
   const AlloysButton = document.createElement("div");
@@ -28,7 +28,7 @@ export default function Alloys(
     </div>`;
 
   AlloysButton.addEventListener("click", () => {
-    document.getElementById("checkout-metal")!.innerHTML = alloy.name;
+    document.getElementById("checkout-alloy")!.innerHTML = alloy.name;
     determinePrice(undefined, undefined, [alloy]);
     handleClickAlloy(AlloysButton, alloy.layer, alloy.name);
     removeAlloyStyling(firstAlloyButton);

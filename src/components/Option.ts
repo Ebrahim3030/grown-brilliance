@@ -5,6 +5,7 @@ import show3d, { renderDiamonds } from "./show3d";
 import { Product, ProductConfig } from "../api";
 import RingSize from "./product/Size";
 import { Close } from "./close";
+import { combineDofShader } from "webgi";
 
 export default function Option(option: Product) {
   const optionButton = document.createElement("button");
@@ -26,6 +27,7 @@ export default function Option(option: Product) {
     const productDescription=document.getElementById("product-description")
     productName!.innerHTML=config.name;
     productDescription!.innerHTML=config.description;
+    
 
 
     if (type == "ring") {

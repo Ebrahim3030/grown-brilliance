@@ -17,21 +17,9 @@ export default function Variants(product: ProductConfig, variant: Variant) {
     document.getElementById("details")!.style.display = "none";
     productCarat!.innerHTML=variant.name
     renderAlloys();
-    function setAlloyStyling(alloy:any) {
-      alloy.style.color = "black";
-      alloy.querySelector(".alloy-image").classList.add("rounded-border");
-    }
-    
    
-    const alloys = document.querySelectorAll(".alloy");
-    alloys.forEach(alloy => {
-      const labelDiv = alloy.querySelector('div'); 
-      console.log(labelDiv)
-      console.log(window.selectedProducts.alloys[0])
-      // if (labelDiv.textContent === window.selectedProducts.alloys[0]) {
-      //   setAlloyStyling(alloy);
-      // }
-    });
+   
+
   });
 
   function renderAlloys() {
