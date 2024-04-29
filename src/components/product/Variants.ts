@@ -10,12 +10,28 @@ export default function Variants(product: ProductConfig, variant: Variant) {
     </div>`;
   temp.innerHTML = html.trim();
   const variantButton = temp.content.firstElementChild as HTMLElement;
-
+  const productCarat=document.getElementById("product-carat");
+  productCarat!.innerHTML=variant.name
   variantButton.addEventListener("click", () => {
     document.getElementById("ProductOptions")!.style.display = "flex";
     document.getElementById("details")!.style.display = "none";
-
+    productCarat!.innerHTML=variant.name
     renderAlloys();
+    function setAlloyStyling(alloy:any) {
+      alloy.style.color = "black";
+      alloy.querySelector(".alloy-image").classList.add("rounded-border");
+    }
+    
+   
+    const alloys = document.querySelectorAll(".alloy");
+    alloys.forEach(alloy => {
+      const labelDiv = alloy.querySelector('div'); 
+      console.log(labelDiv)
+      console.log(window.selectedProducts.alloys[0])
+      // if (labelDiv.textContent === window.selectedProducts.alloys[0]) {
+      //   setAlloyStyling(alloy);
+      // }
+    });
   });
 
   function renderAlloys() {
@@ -23,7 +39,7 @@ export default function Variants(product: ProductConfig, variant: Variant) {
     alloyContainer.innerHTML = "";
 
     variant.alloys.forEach((alloy) => {
-      const alloyElement = Alloys(alloy, variant.id, product.id);
+      const alloyElement = Alloys(alloy);
       alloyContainer.appendChild(alloyElement);
     });
 

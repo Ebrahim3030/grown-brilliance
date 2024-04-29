@@ -51,22 +51,21 @@ export default function DiamondDetails(
   diamondDetails.addEventListener("click", () => {
     const firstDetails = document.querySelector("#diamond-details")! as HTMLElement;
     firstDetails.style.border = "2px solid #52807E";
+    firstDetails.style.backgroundColor="#ffffffc2"
     if (currentlySelected) {
       currentlySelected.style.border = "2px solid #52807E";
+      currentlySelected.style.backgroundColor="#ffffffc2"
     }
 
     currentlySelected = diamondDetails;
     diamondDetails.style.border = "3px solid #3e6b69";
+    diamondDetails.style.backgroundColor="white"
 
-    // document.getElementById("checkout-colour")!.innerHTML = colour;
-    // document.getElementById("checkout-clarity")!.innerHTML = clarity;
-    // document.getElementById("checkout-cut")!.innerHTML = cut;
-    // document.getElementById("checkout-polish")!.innerHTML = polish;
-    // document.getElementById("checkout-symmetry")!.innerHTML = symmetry;
+    
 
     let stones = window.selectedProducts.stones.filter((stone) => stone.position !== position);
     stones.push({ id: id, position: position });
-    // console.log(stones);
+
 
 
     determinePrice(undefined, undefined, undefined, stones);
@@ -76,6 +75,7 @@ export default function DiamondDetails(
   const firstDetails = document.querySelector("#diamond-details")! as HTMLElement;
   if (firstDetails) {
     firstDetails.style.border = "3px solid #3e6b69";
+    firstDetails.style.backgroundColor="white"
   }
 
   const originalContent = diamondDetails.innerHTML;
@@ -102,44 +102,3 @@ export default function DiamondDetails(
 
   return diamondDetails;
 }
-// export function checkDetails( weight: number,
-//   kind:string,
-//   colour: string,
-//   clarity: string,
-//   cut: string,
-//   polish: string,
-//   symmetry: string,
-//   image: string,
-//   id: number,
-//   position: string){
-//   if (colour == "" || colour == "0") {
-//     document.getElementById("colour")!.style.display = "none";
-// } else {
-//     document.getElementById("colour")!.style.display = "block";
-// }
-
-// if (clarity == "" || clarity == "0") {
-//     document.getElementById("clarity")!.style.display = "none";
-// } else {
-//     document.getElementById("clarity")!.style.display = "block";
-// }
-
-// if (cut == "" || cut == "0") {
-//     document.getElementById("cut")!.style.display = "none";
-// } else {
-//     document.getElementById("cut")!.style.display = "block";
-// }
-
-// if (polish == "" || polish == "0") {
-//     document.getElementById("polish")!.style.display = "none";
-// } else {
-//     document.getElementById("polish")!.style.display = "block";
-// }
-
-// if (symmetry == "" || symmetry == "0") {
-//     document.getElementById("symmetry")!.style.display = "none";
-// } else {
-//     document.getElementById("symmetry")!.style.display = "block";
-// }
-
-// }

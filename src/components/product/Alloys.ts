@@ -10,13 +10,13 @@ const labelImageMap = {
 
 export default function Alloys(
   alloy: Alloy,
-  variantId: number,
-  configId: number
+
 ) {
   const firstAlloyButton = document.querySelector(".alloy") as HTMLElement;
   if (firstAlloyButton) {
     setAlloyStyling(firstAlloyButton);
   }
+  console.log(window.selectedProducts.alloys)
   const image = getMetalMaterialImage(alloy.name) || "whitegold.png";
 
   const AlloysButton = document.createElement("div");

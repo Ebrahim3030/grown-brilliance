@@ -20,7 +20,8 @@ export default function StonesOptions(
     details: Stone[],
     position: string
 ) {
-    // console.log(details, position, categoryName, name)
+    
+
     const firstStoneButton = document.querySelector(
         ".stones-options"
     ) as HTMLElement;
@@ -28,7 +29,7 @@ export default function StonesOptions(
         setStonesOptionStyling(firstStoneButton);
     }
     let image = nameImageMap[name] || "silver.png";
-    let StonesOptions = document.createElement("div");
+    let StonesOptions = document.createElement("button");
     StonesOptions.classList.add("stones-options");
     StonesOptions.innerHTML = /*html*/ `
     <img src="./images/${image}" class="stones-option-image"/>
@@ -47,12 +48,7 @@ export default function StonesOptions(
         handleStonesOptionsClick(StonesOptions, categoryName, name);
         renderStoneDetails(details, position);
         removeStonesOptionStyling(firstStoneButton);
-        // console.log(window.selectedProducts.stones);
-
-        // console.log(StonesOptions)
-        // console.log(categoryName)
-        // console.log(name)
-
+       
     });
 
     return StonesOptions;

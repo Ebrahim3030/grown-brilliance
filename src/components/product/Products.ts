@@ -24,7 +24,6 @@ export default function Products(variant: Variant, config: ProductConfig) {
 
   caratButton.addEventListener("click", async (): Promise<any> => {
     document.getElementById("checkout-variant")!.innerHTML = variant.name;
-    // await applyVariant(variantId, metals, stones, model, id, caratButton)
     await applyVariant(variant, config, caratButton);
     determinePrice(config.id, variant.id);
   });
@@ -49,7 +48,6 @@ export async function applyVariant(
   }
 
   const canvas = document.getElementById("#webGI-canvas") as HTMLCanvasElement;
-  // const camera = window.webgiViewer.scene.activeCamera.toJSON();
   clearScene();
   if (!window.webgiViewer) {
     await setupViewer(canvas);
@@ -159,9 +157,7 @@ function renderStones(product: ProductConfig, variant: any) {
     else{
         document.getElementById("diamond")!.style.display="flex"
     }
-    // console.log(window.selecetedStoneKind)
-    // console.log(window.stoneKind)
-    
+
 
 
     

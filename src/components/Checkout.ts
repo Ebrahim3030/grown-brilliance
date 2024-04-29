@@ -1,8 +1,9 @@
 
-import {ProductConfig, Stone, Variant} from '../api'
+import {Stone, Variant} from '../api'
 
 
-const stoneDetails = ["type", "color", "clarity", "cut", "polish", "symmetry"]
+
+const stoneDetails = ["type", "color", "clarity", "cut", "polish", "symmetry","kind"]
 
 export async function Checkout( ) {
     const variantId = window.selectedProducts.variantId;
@@ -34,14 +35,22 @@ export async function Checkout( ) {
     const day = String(today.getDate()).padStart(2, '0');
 
     dateDaiv.innerHTML = `${year}-${month}-${day}`;
-    const variantDaiv = document.getElementById("checkout-variant") as HTMLElement
-    const metalDaiv = document.getElementById("checkout-metal") as HTMLElement
+    const productTypeDiv = document.getElementById("checkout-product-type") as HTMLElement
+    const variantDiv = document.getElementById("checkout-variant") as HTMLElement
+    const artNoDiv = document.getElementById("checkout-article-no") as HTMLElement
+    const alloyDiv = document.getElementById("checkout-alloy") as HTMLElement
+    const positionDiv = document.getElementById("checkout-position") as HTMLElement
+  
     const stoneDivs = stoneDetails.map((detail) => document.getElementById(`checkout-${detail}`) as HTMLElement)
 
 
+    productTypeDiv.innerHTML=config.type
+    variantDiv.innerHTML = variant.name
+    artNoDiv.innerHTML=variant.art_no
+    let positions = variant.stoneconfigs.map(stone => stone.position === '0' ? undefined : stone.position).filter(Boolean).join(", ");
+    positionDiv.innerHTML = positions;
 
-    variantDaiv.innerHTML = variant.name
-    metalDaiv.innerHTML = variant.alloys[0].label
+    alloyDiv.innerHTML = variant.alloys[0].label
  
     if(stones && stones.length > 0) {
 

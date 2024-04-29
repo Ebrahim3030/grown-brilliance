@@ -21,6 +21,13 @@ export default function Option(option: Product) {
     window.selectedProducts.productId = option.id;
     const type = config.type;
     renderDiamonds()
+
+    const productName=document.getElementById("product-name")
+    const productDescription=document.getElementById("product-description")
+    productName!.innerHTML=config.name;
+    productDescription!.innerHTML=config.description;
+
+
     if (type == "ring") {
       window.selectedProducts.options.size="47"
       document.getElementById("model-type")!.style.display = "block";
