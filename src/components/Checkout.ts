@@ -36,21 +36,15 @@ export async function Checkout( ) {
 
     dateDaiv.innerHTML = `${year}-${month}-${day}`;
     const productTypeDiv = document.getElementById("checkout-product-type") as HTMLElement
-    // const variantDiv = document.getElementById("checkout-variant") as HTMLElement
     const artNoDiv = document.getElementById("checkout-article-no") as HTMLElement
     const alloyDiv = document.getElementById("checkout-alloy") as HTMLElement
     const stonesDiv1 = document.getElementById("stones-detailes1") as HTMLElement
     const stonesDiv2 = document.getElementById("stones-detailes2") as HTMLElement
-    // const positionDiv = document.getElementById("checkout-position") as HTMLElement
-  
-    // const stoneDivs = stoneDetails.map((detail) => document.getElementById(`checkout-${detail}`) as HTMLElement)
+
 
 
     productTypeDiv.innerHTML=config.type
-    // variantDiv.innerHTML = variant.name
     artNoDiv.innerHTML=variant.art_no
-    let positions = variant.stoneconfigs.map(stone => stone.position === '0' ? undefined : stone.position).filter(Boolean).join(", ");
-    // positionDiv.innerHTML = positions;
 
     alloyDiv.innerHTML = variant.alloys[0].label
    // Check if the required elements and properties exist before setting innerHTML for stonesDiv1
@@ -66,23 +60,7 @@ if (variant.stoneconfigs && variant.stoneconfigs[0] && stones && stones[0]) {
   } else {
     stonesDiv2.innerHTML = "Information not available."; // Or any other placeholder text or action
   }
-    // if(stones && stones.length > 0) {
 
-    //     //add detials
-    //     stoneDetails.forEach((detail, index) => {
-    //         stoneDivs[index].innerHTML = joinStoneDetails(stones, detail as keyof Stone)
-    //     })
-    //     //hide empty details
-    //     stoneDivs.forEach((div, index) => {
-    //         if(div.innerHTML === "") {
-    //             div.style.display = "none"
-    //             //hide the label
-    //             document.getElementById(`key-${stoneDetails[index]}`)!.style.display = "none"
-    //         }else {
-    //             div.style.display = "block"
-    //             document.getElementById(`key-${stoneDetails[index]}`)!.style.display = "block"
-    //         }
-    //     })
 
 
 
@@ -92,9 +70,7 @@ if (variant.stoneconfigs && variant.stoneconfigs[0] && stones && stones[0]) {
 
 
 
-// function joinStoneDetails(stones: Stone[] , key: keyof Stone) {
-//     return stones.map(stone => stone[key] === '0' ? undefined : stone[key]).filter(Boolean).join(", ")
-// }
+
 
 export function showCheckout() {
     const sf = document.getElementById("cart") as HTMLElement
