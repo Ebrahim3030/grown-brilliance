@@ -437,7 +437,10 @@ height: 3px;
     margin-bottom: 0.5rem;
 }
 
-
+/* .checkout-stones{
+    margin-top: 20px;
+    color: #010101;
+} */
 #price {
     position: absolute;
     right: 5rem;
@@ -913,8 +916,13 @@ height: 3px;
 .contact-information h3, .product-details h3 {
     color: #52807E;
     font-family: 'Neue Haas Grotesk Display Pro', sans-serif;
-    margin: 0;
+    margin-top: 20px;
+    margin-bottom: 0;
     padding-bottom: 0.5rem;
+}
+#stones-detailes1,#stones-detailes2{
+    color: #52807E;
+    font-family: 'Neue Haas Grotesk Display Pro', sans-serif;
 }
 
 .commission-number {
@@ -1016,6 +1024,7 @@ height: 3px;
 
     .contact-information h3, .product-details h3 {
         font-size: medium;
+        margin-top: 20px;
     }
 
     .product-details-keys div {
