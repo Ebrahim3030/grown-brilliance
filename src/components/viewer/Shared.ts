@@ -77,3 +77,21 @@ export function getDiamondUrl(name: string) {
   return `/materials/gem/${diamondMaterialMap[name] ?? 'diamond-white-1.dmat'}`;
 
   }
+
+
+  export function clickedButtonAddStyle(div: HTMLElement,className:string){
+    div.style.color = "black";
+    div.querySelector(className)?.classList.add("rounded-border");
+    
+  
+  }
+
+  
+  export function clickedButtonRemoveStyle(div: HTMLElement | null,className:string){
+    if(div){
+
+      div!.style.color = "#777777";
+      div!.querySelector(className)?.classList.remove("rounded-border");
+      
+    }
+  }

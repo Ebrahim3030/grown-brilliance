@@ -13,6 +13,7 @@ export default function Variants(product: ProductConfig, variant: Variant) {
   const productCarat=document.getElementById("product-carat");
   productCarat!.innerHTML=variant.name
   variantButton.addEventListener("click", () => {
+    window.selectedDivs.variantDiv=variantButton
     document.getElementById("ProductOptions")!.style.display = "flex";
     document.getElementById("details")!.style.display = "none";
     productCarat!.innerHTML=variant.name

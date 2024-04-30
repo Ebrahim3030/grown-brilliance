@@ -1,4 +1,4 @@
-import { getMaterialUrl, getMetalMaterialImage } from "../viewer/Shared";
+import { clickedButtonAddStyle, clickedButtonRemoveStyle, getMaterialUrl, getMetalMaterialImage } from "../viewer/Shared";
 import { determinePrice } from "./Price";
 import { Alloy } from "../../api";
 
@@ -14,7 +14,7 @@ export default function Alloys(
 ) {
   const firstAlloyButton = document.querySelector(".alloy") as HTMLElement;
   if (firstAlloyButton) {
-    setAlloyStyling(firstAlloyButton);
+    clickedButtonAddStyle(firstAlloyButton,".alloy-image");
   }
 
   const image = getMetalMaterialImage(alloy.name) || "whitegold.png";
@@ -31,7 +31,7 @@ export default function Alloys(
     document.getElementById("checkout-alloy")!.innerHTML = alloy.name;
     determinePrice(undefined, undefined, [alloy]);
     handleClickAlloy(AlloysButton, alloy.layer, alloy.name);
-    removeAlloyStyling(firstAlloyButton);
+    clickedButtonRemoveStyle(firstAlloyButton,".alloy-image");
   });
 
   return AlloysButton;
@@ -45,23 +45,14 @@ function handleClickAlloy(
   name: string
 ) {
   if (currentSelectedAlloys) {
-    removeAlloyStyling(currentSelectedAlloys);
+    clickedButtonRemoveStyle(currentSelectedAlloys,".alloy-image");
   }
   (window as any).materialPresetsPlugin.apply(
     categoryName,
     getMaterialUrl(name)
   );
-  setAlloyStyling(clickedAlloy);
+  clickedButtonAddStyle(clickedAlloy,".alloy-image");
 
   currentSelectedAlloys = clickedAlloy;
 }
 
-function removeAlloyStyling(alloy: HTMLElement) {
-  alloy.style.color = "#777777";
-  alloy.querySelector(".alloy-image")?.classList.remove("rounded-border");
-}
-
-function setAlloyStyling(alloy: HTMLElement) {
-  alloy.style.color = "black";
-  alloy.querySelector(".alloy-image")!.classList.add("rounded-border");
-}

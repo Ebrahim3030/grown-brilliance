@@ -23,6 +23,12 @@ declare global {
       }
 
     };
+    selectedDivs:{
+      caratDiv:any;
+      alloyDiv:any;
+      kindDiv:any;
+      stoneDiv:any;
+    };
     UI_STRINGS: {
       [key: string]: any;
     };
@@ -44,12 +50,15 @@ window.selecetedStoneKind="Natural"
 window.selectedProducts.options.size=""
 
 
-
+window.selectedDivs={
+  caratDiv:null,
+  alloyDiv:null,
+  kindDiv:null,
+  stoneDiv:null,
+}
 export function renderDiamonds() {
-  // console.log("sds")
   const DiamondsContainer = document.getElementById("diamond")!;
   DiamondsContainer.addEventListener("click", () => {
-    // console.log("asfs")
     document.getElementById("details")!.style.display = "none";
     const productOptions = document.getElementById("ProductOptions")!;
     productOptions.style.display = "flex";
@@ -90,8 +99,6 @@ export default async function show3d(config: ProductConfig) {
   ) as HTMLButtonElement;
   closeButton.classList.remove("hidden");
   closeButton.onclick = closeButtonOnClick;
-
-//   console.log(document.querySelector(".collections-header"));
   document.querySelector(".collections-header")!.classList.add("collections-header-inner");
 
   const canvas = show3dComponent.querySelector(
@@ -117,7 +124,12 @@ export default async function show3d(config: ProductConfig) {
     document.getElementById("ProductOptions")!.style.display = "flex";
     config.variants.forEach((element) => {
       const products = Products(element, config);
+      console.log(products)
+      console.log(window.selectedDivs.caratDiv)
       document.getElementById("ProductOptions")?.appendChild(products!);
+      if (window.selectedDivs.caratDiv && products === window.selectedDivs.caratDiv) {
+        products.style.fontSize="large"  
+      }
     });
     document.getElementById("ProductOptions")?.appendChild(Close());
   };

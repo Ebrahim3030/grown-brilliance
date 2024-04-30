@@ -33,3 +33,12 @@ fetchData();
 document.addEventListener("DOMContentLoaded", function () {
   updateAllUI();
 });
+export function applyClickStyles(element: HTMLElement, isSelected: boolean) {
+  if (isSelected) {
+    element.style.color = "black";
+    element.classList.add("rounded-border");
+  } else {
+    element.style.color = "#777777";
+    element.classList.remove("rounded-border");
+  }
+}

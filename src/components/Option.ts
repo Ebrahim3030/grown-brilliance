@@ -5,7 +5,7 @@ import show3d, { renderDiamonds } from "./show3d";
 import { Product, ProductConfig } from "../api";
 import RingSize from "./product/Size";
 import { Close } from "./close";
-import { combineDofShader } from "webgi";
+
 
 export default function Option(option: Product) {
   const optionButton = document.createElement("button");
@@ -36,25 +36,19 @@ export default function Option(option: Product) {
 
       const ringSizeDiv = document.getElementById("model-type")! as HTMLElement;
       ringSizeDiv.addEventListener("click", () => {
-        function populateProductDetails() {
+      
           document.getElementById("details")!.style.display = "none";
           const alloyContainer = document.getElementById("ProductOptions")!;
           alloyContainer.innerHTML = "";
-
           const productDetails = document.getElementById("ProductOptions");
           if (!productDetails) return;
-
           for (let i = 47; i <= 60; i++) {
             const ringSizeElement = RingSize(i.toString());
             productDetails.appendChild(ringSizeElement);
           }
-
           productDetails.style.display = "flex";
           productDetails.appendChild(Close());
-        }
-
-        populateProductDetails();
-
+        
         document.getElementById("ring-size")!.style.color = "#6A6A6A";
         document.getElementById("ring-size")!.style.textDecoration = "underline";
       });
@@ -101,7 +95,7 @@ export default function Option(option: Product) {
     });
 
     document.getElementById("canvas-div")!.style.visibility = "visible";
-    console.log(window.selectedProducts.options.size)
+
   });
 
   return optionButton;

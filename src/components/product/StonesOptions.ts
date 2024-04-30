@@ -1,5 +1,5 @@
 import {MaterialPresetPlugin} from "../viewer/MaterialPresetPlugin";
-import {getDiamondLabel, getDiamondUrl} from "../viewer/Shared";
+import {clickedButtonAddStyle, clickedButtonRemoveStyle, getDiamondLabel, getDiamondUrl} from "../viewer/Shared";
 import DiamondDetails from "./DiamondDetails";
 import {Stone} from "../../api";
 import {determinePrice} from "./Price";
@@ -26,7 +26,7 @@ export default function StonesOptions(
         ".stones-options"
     ) as HTMLElement;
     if (firstStoneButton) {
-        setStonesOptionStyling(firstStoneButton);
+        clickedButtonAddStyle(firstStoneButton,".stones-option-image");
     }
     let image = nameImageMap[name] || "silver.png";
     let StonesOptions = document.createElement("button");
@@ -47,12 +47,13 @@ export default function StonesOptions(
         Checkout();
         handleStonesOptionsClick(StonesOptions, categoryName, name);
         renderStoneDetails(details, position);
-        removeStonesOptionStyling(firstStoneButton);
+        clickedButtonRemoveStyle(firstStoneButton,".stones-option-image");
        
     });
 
     return StonesOptions;
 }
+
 
 let currentSelectedStonesOptions: HTMLElement | null = null;
 
@@ -61,14 +62,15 @@ function handleStonesOptionsClick(
     categoryName: string,
     name: string
 ) {
-    removeStonesOptionStyling(currentSelectedStonesOptions);
-    setStonesOptionStyling(clickedStonesOptions);
+    clickedButtonRemoveStyle(currentSelectedStonesOptions,".stones-option-image");
+    clickedButtonAddStyle(clickedStonesOptions,".stones-option-image");
 
-    clickedStonesOptions.style.color = "black";
+    // clickedStonesOptions.style.color = "black";
 
     ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(
         categoryName,
         getDiamondUrl(name)
+       
     );
 
     currentSelectedStonesOptions = clickedStonesOptions;
@@ -97,7 +99,7 @@ function renderStoneDetails(details: Stone[], position: string) {
     });
 }
 
-function removeStonesOptionStyling(stonesOption: HTMLElement | null) {
+function clic(stonesOption: HTMLElement | null) {
     if (stonesOption) {
         stonesOption.style.color = "#777777";
         stonesOption.style.boxShadow = "none";

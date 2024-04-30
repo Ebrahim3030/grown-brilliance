@@ -23,6 +23,7 @@ export default function Products(variant: Variant, config: ProductConfig) {
   caratButton.innerText = variant.name;
 
   caratButton.addEventListener("click", async (): Promise<any> => {
+    window.selectedDivs.caratDiv=caratButton
     document.getElementById("checkout-variant")!.innerHTML = variant.name;
     await applyVariant(variant, config, caratButton);
     determinePrice(config.id, variant.id);
@@ -35,7 +36,7 @@ export default function Products(variant: Variant, config: ProductConfig) {
   return caratButton;
 }
 
-// export async function applyVariant(variantId: number, metals: Record<string, Alloy[]>, stones: any[], model: string, id: any, caratButton?: any) {
+
 export async function applyVariant(
   variant: Variant,
   config: ProductConfig,
@@ -56,7 +57,7 @@ export async function applyVariant(
   window.webgiViewer.renderEnabled = false;
 
   await window.webgiViewer.load(API_DATA.PROXY_URL + variant.model_link);
-  // window.webgiViewer.scene.activeCamera.fromJSON(camera);
+
 
   await ((window as any).materialPresetsPlugin as MaterialPresetPlugin).apply(
     variant.alloys[0].layer,
@@ -78,6 +79,7 @@ export async function applyVariant(
       );
     }
   }
+  
   window.webgiViewer.renderEnabled = true;
 
   API_DATA.FIT_TO_VIEW && (await window.webgiViewer.fitToView());
@@ -193,7 +195,7 @@ if (slider) {
     if (!isDown) return;
     e.preventDefault();
     const x = e.pageX - slider.offsetLeft;
-    const walk = x - startX; // The number 3 will determine the scroll speed
+    const walk = x - startX; 
     slider.scrollLeft = scrollLeft - walk;
   });
 }
