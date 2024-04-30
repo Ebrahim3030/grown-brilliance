@@ -23,7 +23,6 @@ export default function Products(variant: Variant, config: ProductConfig) {
   caratButton.innerText = variant.name;
 
   caratButton.addEventListener("click", async (): Promise<any> => {
-    window.selectedDivs.caratDiv=caratButton
     document.getElementById("checkout-variant")!.innerHTML = variant.name;
     await applyVariant(variant, config, caratButton);
     determinePrice(config.id, variant.id);

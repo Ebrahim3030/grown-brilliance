@@ -50,12 +50,7 @@ window.selecetedStoneKind="Natural"
 window.selectedProducts.options.size=""
 
 
-window.selectedDivs={
-  caratDiv:null,
-  alloyDiv:null,
-  kindDiv:null,
-  stoneDiv:null,
-}
+
 export function renderDiamonds() {
   const DiamondsContainer = document.getElementById("diamond")!;
   DiamondsContainer.addEventListener("click", () => {
@@ -124,12 +119,7 @@ export default async function show3d(config: ProductConfig) {
     document.getElementById("ProductOptions")!.style.display = "flex";
     config.variants.forEach((element) => {
       const products = Products(element, config);
-      console.log(products)
-      console.log(window.selectedDivs.caratDiv)
       document.getElementById("ProductOptions")?.appendChild(products!);
-      if (window.selectedDivs.caratDiv && products === window.selectedDivs.caratDiv) {
-        products.style.fontSize="large"  
-      }
     });
     document.getElementById("ProductOptions")?.appendChild(Close());
   };
