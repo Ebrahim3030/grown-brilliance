@@ -152,7 +152,7 @@
         "id": 23,
         "name": "Round",
         "image": "shape.png",
-        "model_link": "Heads/Head-03/GF-Config-Head-03-RD150 - Render.glb"
+        "model_link": "Heads/Head-03/GF-Config-Head-03-EL CU150 - Render.glb"
       },
       {
         "id": 24,
@@ -164,7 +164,7 @@
         "id": 56,
         "name": "EL-Cushion",
         "image": "shape.png",
-        "model_link": "Heads/Head-03/GF-Config-Head-03-EL CU150 - Render.glb"
+        "model_link": "Heads/Head-03/GF-Config-Head-03-RD150 - Render.glb"
       },
       {
         "id": 25,

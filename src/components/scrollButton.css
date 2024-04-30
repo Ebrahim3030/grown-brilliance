@@ -5,7 +5,7 @@
   left: -40px;
   cursor: pointer;
   background-color: transparent;
-  top: 50%;
+  top: 70%;
   translate: 0 -50%;
   transition: 0.3s;
   
@@ -16,7 +16,7 @@
   border: none;
   cursor: pointer;
   right: -40px;
-  top: 50%;
+  top: 70%;
   cursor: pointer;
   background-color: transparent;
   translate: 0 -50%;

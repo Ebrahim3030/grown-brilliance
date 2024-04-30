@@ -55,9 +55,6 @@ export async function styleButtonClicked(data:any) {
     updateHead();
     applyMaterial("Metal 02", getMaterialUrl(window.selected.metal.color));
     applyMaterial("Metal 01", getMaterialUrl(window.selected.metal.color));
-    applyMaterial("/Silver-f0e1bef8-7480-40bb-a4aa-0a15c0518902", "/metal/diamond-white-1.dmat");
-    applyMaterial("WhiteMetal", "/metal/diamond-white-1.dmat");
-    applyMaterial("Gem 03", "/metal/diamond-white-1.dmat");
     applyMaterial("Gem 01", "/metal/diamond-white-1.dmat");
     applyMaterial("Gem 02", "/metal/diamond-white-1.dmat");
 }
@@ -85,19 +82,23 @@ export async function shapeButtonClicked(button: any, data: any) {
 
     window.categoryInstances = window.categoryInstances.filter((c) => c.category !== "setting");
     window.categoryInstances.push(new Category(datas.setting, "setting", true));
-
+    console.log(data.model_link)
     const model = await loadMpdel(data.model_link);
     if (lastShapeTime !== time) {
-        model._modelObject.removeFromParent();
+        if (model && model._modelObject) {
+            model._modelObject.removeFromParent();
+        }
         return;
     }
-
-    const prevShapeModel = window.selected.shape.model;
-    const prevSettingModel = window.selected.setting.model;
-    window.webgiViewer.scene.modelRoot.remove(prevShapeModel?._modelObject);
-    prevSettingModel?._modelObject.removeFromParent();
-
+    if (!model) {
+        return;
+    }
+    if (window.selected.shape.model && window.selected.shape.model._modelObject) {
+        window.selected.shape.model._modelObject.removeFromParent();
+    }
     window.selected.shape.model = model;
+
+
     applyMaterial("Metal 01", getMaterialUrl(window.selected.metal.color));
     applyMaterial("Metal 02", getMaterialUrl(window.selected.metal.color));
     applyMaterial("Gem 01", "/metal/diamond-white-1.dmat");
@@ -135,16 +136,20 @@ export async function settingButtonClicked(data: any) {
 
     const model = await loadMpdel(data.model_link);
     if (lastSettingTime !== time) {
-        model._modelObject.removeFromParent();
+        if (model && model._modelObject) {
+            model._modelObject.removeFromParent();
+        }
         return;
     }
-
-    const prevSettingModel = window.selected.setting.model;
-    const prevShapeModel = window.selected.shape.model;
-    prevSettingModel?._modelObject.removeFromParent();
-    prevShapeModel?._modelObject.removeFromParent();
-
+    if (!model) {
+        return;
+    }
+    if (window.selected.setting.model && window.selected.setting.model._modelObject) {
+        window.selected.setting.model._modelObject.removeFromParent();
+    }
     window.selected.setting.model = model;
+
+    
     applyMaterial("Metal 01", getMaterialUrl(window.selected.metal.color));
     applyMaterial("Metal 02", getMaterialUrl(window.selected.metal.color));
     applyMaterial("Gem 01", "/metal/diamond-white-1.dmat");

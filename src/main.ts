@@ -44,7 +44,7 @@ window.categoryInstances = [];
         new Category(data.type, "type", undefined, true),
         new Category(data.type[0].style, "style", true, true),
         new Category(data.shape, "shape", true, true),
-        new Category(data.carat, "carat", true, true),
+        new Category(data.carat, "carat", false, true),
         new Category(data.setting, "setting", true, true),
         new Category(data.metal, "metal", true, true)
     );
@@ -56,8 +56,8 @@ window.categoryInstances = [];
     await setupViewer();
     
     window.webgiViewer.enabled = false;
-    window.selected.style.model = await loadMpdel(data.type[0].style[0].model_link);
-    window.selected.shape.model = await loadMpdel(data.shape[0].model_link);
+    window.selected.style = {...window.selected.style , model : await loadMpdel(data.type[0].style[0].model_link)}
+    window.selected.shape = {...window.selected.shape , model : await loadMpdel(data.shape[0].model_link)}
 
     let sourceMaterial = await window.webgiViewer.getManager()!.importer!.importSinglePath("/assets/center-diamond-material.dmat");
 
@@ -84,3 +84,37 @@ export function refreshCategories() {
         c.update();
     });
 }
+document.addEventListener("DOMContentLoaded", () => {
+    const rootDiv = document.getElementById('container') as HTMLDivElement;
+   
+
+    function applyParentRect(rect: DOMRect): void {
+        rootDiv.style.setProperty('--p-vh', `${rect.height * 0.01}px`);
+        rootDiv.style.setProperty('--p-vw', `${rect.width * 0.01}px`);
+     
+        if (rect.width < rect.height) {
+            console.log("sauykukds")
+            // Portrait Mode
+            rootDiv.className = 'container-mob';
+         
+        } else {
+            console.log("sads")
+            // Landscape Mode
+            rootDiv.className = 'container-height container-width';
+
+        }
+    }
+    
+    let resizeObserver = new ResizeObserver(entries => {
+        for (let entry of entries) {
+
+            if (entry.target === rootDiv.parentElement) {
+                applyParentRect(entry.contentRect);
+            }
+        }
+    });
+    const root = document.getElementById('main-section') as HTMLDivElement;
+    resizeObserver.observe(root); 
+    
+
+});
