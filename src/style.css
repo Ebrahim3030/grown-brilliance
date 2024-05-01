@@ -284,14 +284,14 @@ height: 3px;
     margin: 0 12px;
     display: none;
 }
-#ring-size{
+.ring-size{
+    background-color: transparent;
     display: flex;
     color:#52807E ;
     font-family: 'Neue Haas Grotesk Display Pro', sans-serif !important;
     justify-content: space-between;
     align-items: center;
     cursor: pointer;
-    /* border: 1px solid #52807E; */
     font-size: 30px;
     padding: 3px 5px;
     border: none;
@@ -920,9 +920,10 @@ height: 3px;
     margin-bottom: 0;
     padding-bottom: 0.5rem;
 }
-#stones-detailes1,#stones-detailes2{
+#stones-details-container{
     color: #52807E;
     font-family: 'Neue Haas Grotesk Display Pro', sans-serif;
+    /* width: fit-content; */
 }
 
 .commission-number {
@@ -961,7 +962,8 @@ height: 3px;
     flex-direction: column;
     justify-content: flex-start;
     flex: 1;
-    min-width: 300px;
+    /* min-width: 300px; */
+    width: fit-content;
 }
 
 .product-details-container {
@@ -977,7 +979,7 @@ height: 3px;
 }
 
 .product-details-values div {
-    font-size: 15px;
+    /* font-size: 15px; */
     padding: 0;
     color: #52807E;
     font-family: 'Neue Haas Grotesk Display Pro', sans-serif;

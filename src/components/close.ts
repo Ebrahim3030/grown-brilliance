@@ -6,6 +6,7 @@ export function Close() {
         document.getElementById("ProductOptions")!.style.display = "none";
         document.getElementById("details")!.style.display = "none";
         document.getElementById("ProductOptions")!.innerHTML = ""
+ 
     });
     return closeButton;
 }

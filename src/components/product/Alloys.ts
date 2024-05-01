@@ -2,21 +2,9 @@ import { clickedButtonAddStyle, clickedButtonRemoveStyle, getMaterialUrl, getMet
 import { determinePrice } from "./Price";
 import { Alloy } from "../../api";
 
-const labelImageMap = {
-  "Yellow Gold": "yellowgold.png",
-  "White Gold": "whitegold.png",
-  "Rose Gold": "rosegold.png",
-};
+const allAlloyButtons: HTMLDivElement[] = []; // Array to store all alloy buttons
 
-export default function Alloys(
-  alloy: Alloy,
-
-) {
-  const firstAlloyButton = document.querySelector(".alloy") as HTMLElement;
-  if (firstAlloyButton) {
-    clickedButtonAddStyle(firstAlloyButton,".alloy-image");
-  }
-
+export default function Alloys(alloy: Alloy) {
   const image = getMetalMaterialImage(alloy.name) || "whitegold.png";
 
   const AlloysButton = document.createElement("div");
@@ -30,29 +18,30 @@ export default function Alloys(
   AlloysButton.addEventListener("click", () => {
     document.getElementById("checkout-alloy")!.innerHTML = alloy.name;
     determinePrice(undefined, undefined, [alloy]);
+   
     handleClickAlloy(AlloysButton, alloy.layer, alloy.name);
-    clickedButtonRemoveStyle(firstAlloyButton,".alloy-image");
   });
 
+  allAlloyButtons.push(AlloysButton);
   return AlloysButton;
 }
-
-let currentSelectedAlloys: HTMLElement | null = null;
 
 function handleClickAlloy(
   clickedAlloy: HTMLElement,
   categoryName: string,
   name: string
 ) {
-  if (currentSelectedAlloys) {
-    clickedButtonRemoveStyle(currentSelectedAlloys,".alloy-image");
-  }
+  // Remove styles from all buttons before adding to the clicked one
+  allAlloyButtons.forEach(button => {
+    clickedButtonRemoveStyle(button, ".alloy-image");
+  });
+
   (window as any).materialPresetsPlugin.apply(
     categoryName,
     getMaterialUrl(name)
   );
-  clickedButtonAddStyle(clickedAlloy,".alloy-image");
 
-  currentSelectedAlloys = clickedAlloy;
+  clickedButtonAddStyle(clickedAlloy, ".alloy-image");
+
+
 }
-

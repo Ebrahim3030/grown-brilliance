@@ -1,6 +1,7 @@
 import Alloys from "./Alloys";
 import { Close } from "../close";
 import { ProductConfig, Variant } from "../../api";
+import { clickedButtonAddStyle, clickedButtonRemoveStyle } from "../viewer/Shared";
 
 export default function Variants(product: ProductConfig, variant: Variant) {
   let temp = document.createElement("template");
@@ -25,10 +26,13 @@ export default function Variants(product: ProductConfig, variant: Variant) {
   function renderAlloys() {
     const alloyContainer = document.getElementById("ProductOptions")!;
     alloyContainer.innerHTML = "";
-
     variant.alloys.forEach((alloy) => {
       const alloyElement = Alloys(alloy);
+      if(window.selectedProducts.alloys[0]==alloy.name){
+        clickedButtonAddStyle(alloyElement,".alloy-image")
+      }
       alloyContainer.appendChild(alloyElement);
+      
     });
 
     alloyContainer.appendChild(Close());

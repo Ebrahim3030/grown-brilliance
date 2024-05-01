@@ -1,6 +1,6 @@
 import {Alloy} from '../../api'
 
-export async function determinePrice(product?: number, variant?: number, alloys?: Alloy[], stones?: {id: number, position: string}[]) {
+export async function determinePrice(product?: number, variant?: number, alloys?: Alloy[], stones?: {id: number, position: string , name: string}[]) {
     window.selectedProducts.productId = product ?? window.selectedProducts.productId
     window.selectedProducts.variantId = variant ?? window.selectedProducts.variantId
     window.selectedProducts.alloys = alloys?.map(a=>a.name) ?? window.selectedProducts.alloys

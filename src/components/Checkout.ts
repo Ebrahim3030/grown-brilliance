@@ -1,16 +1,11 @@
+import {ProductConfig, Stone, Variant} from '../api'
 
-import {Stone, Variant} from '../api'
-
-
-
-const stoneDetails = ["type", "color", "clarity", "cut", "polish", "symmetry","kind"]
-
-export async function Checkout( ) {
+export async function Checkout() {
     const variantId = window.selectedProducts.variantId;
     const config = await window.tapi.getProductConfig(window.selectedProducts.productId);
     const variant = config.variants.find((variant) => variant.id === variantId) as Variant;
-    
-    //get stones 
+
+    // Get stones
     const selectedStones = window.selectedProducts.stones;
     const stones : Stone[] = []
     if(selectedStones.length > 0) {
@@ -28,53 +23,50 @@ export async function Checkout( ) {
             }
         }
     }
-    const dateDaiv = document.getElementById("checkout-date") as any
+
+    updateDate();
+    updateProductDetails(config, variant);
+    displayStones(stones, variant);
+}
+
+function updateDate() {
+    const dateDiv = document.getElementById("checkout-date")!;
     const today = new Date();
-    const year = today.getFullYear();
-    const month = String(today.getMonth() + 1).padStart(2, '0');
-    const day = String(today.getDate()).padStart(2, '0');
+    dateDiv.innerHTML = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+}
 
-    dateDaiv.innerHTML = `${year}-${month}-${day}`;
-    const productTypeDiv = document.getElementById("checkout-product-type") as HTMLElement
-    const artNoDiv = document.getElementById("checkout-article-no") as HTMLElement
-    const alloyDiv = document.getElementById("checkout-alloy") as HTMLElement
-    const stonesDiv1 = document.getElementById("stones-detailes1") as HTMLElement
-    const stonesDiv2 = document.getElementById("stones-detailes2") as HTMLElement
+function updateProductDetails(config: ProductConfig, variant: Variant) {
+    document.getElementById("checkout-product-type")!.innerHTML = config.type;
+    document.getElementById("checkout-article-no")!.innerHTML = variant.name;
+    document.getElementById("checkout-alloy")!.innerHTML = variant.alloys[0].label;
+}
 
+function displayStones(stones: any[], variant: Variant) {
+    const stonesDetailsContainer = document.getElementById("stones-details-container");
+    stonesDetailsContainer!.innerHTML = ''; // Clear previous contents
 
-
-    productTypeDiv.innerHTML=config.type
-    artNoDiv.innerHTML=variant.art_no
-
-    alloyDiv.innerHTML = variant.alloys[0].label
-   // Check if the required elements and properties exist before setting innerHTML for stonesDiv1
-if (variant.stoneconfigs && variant.stoneconfigs[0] && stones && stones[0]) {
-    stonesDiv1.innerHTML = `. ${variant.stoneconfigs[0].position}: ${stones[0].type}, (${stones[0].kind}), ${variant.name}, Color ${stones[0].color}, Clarity ${stones[0].clarity}, Polish ${stones[0].polish}, Symmetry ${stones[0].symmetry}`;
-  } else {
-    stonesDiv1.innerHTML = "Information not available."; // Or any other placeholder text or action
-  }
-  
-  // Check if the required elements and properties exist before setting innerHTML for stonesDiv2
-  if (variant.stoneconfigs && variant.stoneconfigs.length > 1 && stones && stones.length > 1) {
-    stonesDiv2.innerHTML = `. ${variant.stoneconfigs[1].position}: ${stones[1].type}, (${stones[1].kind}), ${variant.name}, Color ${stones[1].color}, Clarity ${stones[1].clarity}, Polish ${stones[1].polish}, Symmetry ${stones[1].symmetry}`;
-  } else {
-    stonesDiv2.innerHTML = "Information not available."; // Or any other placeholder text or action
-  }
-
-
-
-
-
-        
+    if (stones.length === 0) {
+        document.getElementById("stones-details-header")!.style.display = "none";
+    } else {
+        document.getElementById("stones-details-header")!.style.display = "block";
+        stones.forEach((stone, index) => {
+            const stoneDetailDiv = document.createElement('div');
+            stoneDetailDiv.innerHTML = `● ${variant.stoneconfigs[index].position}: ${stone.type}, (${stone.kind}), ${variant.name} ${formatAttribute("Color", stone.color)} ${formatAttribute("Clarity", stone.clarity)} ${formatAttribute("Polish", stone.polish)} ${formatAttribute("Symmetry", stone.symmetry)}`;
+            stonesDetailsContainer!.appendChild(stoneDetailDiv);
+        });
     }
+}
 
-
+function formatAttribute(label: string, value: string) {
+    return (value && value !== '' && value !== "0") ? `, ${label} ${value}` : '';
+}
 
 
 
 export function showCheckout() {
     const sf = document.getElementById("cart") as HTMLElement
     sf.addEventListener("click", async () => {
+        Checkout()
         const config = await window.tapi.getProductConfig(window.selectedProducts.productId);
         const sizeDaiv = document.getElementById("checkout-size") as HTMLElement
         sizeDaiv.innerHTML=window.selectedProducts.options.size

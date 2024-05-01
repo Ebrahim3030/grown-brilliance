@@ -1,8 +1,8 @@
-let currentlySelected: any = null;
+let allSizeElements:HTMLElement[]=[]
 export default function RingSize(size: string) {
     let temp = document.createElement("template");
     const html = /*html*/ `
-         <button id="ring-size">
+         <button id="ring-size" class="ring-size">
          ${size}
          </button>
           `;
@@ -12,19 +12,15 @@ export default function RingSize(size: string) {
 
     ringSize.addEventListener("click", () => {
 
-        document.getElementById("ring-size")!.style.color = "#52807E"
-        document.getElementById("ring-size")!.style.textDecoration = "none"
         window.selectedProducts.options.size = size
-        if (currentlySelected) {
-            currentlySelected.style.color = "#52807E"
-            currentlySelected.style.textDecoration = "none"
-        }
-
-        currentlySelected = ringSize
+        allSizeElements.forEach(button=>{
+            button.style.color="#52807E"
+            button.style.textDecoration="none"
+        })
         ringSize.style.color = "#6A6A6A";
         ringSize.style.textDecoration = "underline"
     })
 
-
+   allSizeElements.push(ringSize)
     return ringSize
 }

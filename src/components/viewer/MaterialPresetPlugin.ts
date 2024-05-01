@@ -61,7 +61,7 @@ export class MaterialPresetPlugin extends AViewerPlugin<""> {
   async apply(name: string, materialURL: string) {
     if(!this._viewer) return;
     const renderEnabled = this._viewer.renderEnabled;
-    this._viewer.renderEnabled = false
+    // this._viewer.renderEnabled = false
 
     const manager = this._viewer?.getManager();
 
@@ -75,7 +75,7 @@ export class MaterialPresetPlugin extends AViewerPlugin<""> {
     // sourceMaterial = Object.create(sourceMaterial as any);
 
     if (!sourceMaterial) {
-      this._viewer.renderEnabled = renderEnabled
+      // this._viewer.renderEnabled = renderEnabled
       return "Unable to load material";
     }
     sourceMaterial.userData.__isVariation = true;

@@ -1,4 +1,4 @@
-import Products, { applyVariant } from "./product/Products";
+import Products, { applyVariant} from "./product/Products";
 import { setupViewer } from "./viewer/Viewer";
 import { ViewerApp } from "webgi";
 import Diamond from "./product/Diamond";
@@ -15,7 +15,7 @@ declare global {
       productId: number;
       variantId: number;
       alloys: string[];
-      stones: { id: number; position: string }[];
+      stones: { id: number; position: string , name:string }[];
       options:{
         size: string,
         commissionNo: any,
@@ -23,12 +23,7 @@ declare global {
       }
 
     };
-    selectedDivs:{
-      caratDiv:any;
-      alloyDiv:any;
-      kindDiv:any;
-      stoneDiv:any;
-    };
+   
     UI_STRINGS: {
       [key: string]: any;
     };
@@ -46,9 +41,8 @@ window.selectedProducts = {
   }
 
 };
-window.selecetedStoneKind="Natural"
-window.selectedProducts.options.size=""
-
+window.selecetedStoneKind="Natural";
+window.selectedProducts.options.size="";
 
 
 export function renderDiamonds() {
@@ -110,22 +104,31 @@ export default async function show3d(config: ProductConfig) {
   window.webgiViewer.scene.activeCamera.targetUpdated();
 
   const showCarat = document.getElementById("carat") as any;
-  if (showCarat["eventListenerAdded"]) {
-    showCarat.removeEventListener("click", showCarat["eventHandler"]);
-  }
-  const caratHandler = () => {
+  // if (showCarat["eventListenerAdded"]) {
+  //   showCarat.removeEventListener("click", showCarat["eventHandler"]);
+  // }
+  showCarat.addEventListener("click",()=>{
+    
     document.getElementById("details")!.style.display = "none";
     document.getElementById("ProductOptions")!.innerHTML = "";
     document.getElementById("ProductOptions")!.style.display = "flex";
     config.variants.forEach((element) => {
+   
       const products = Products(element, config);
+      if(window.selectedProducts.variantId==element.id){
+        products.classList.add("selected-carat")
+
+      }
+     
+      
       document.getElementById("ProductOptions")?.appendChild(products!);
     });
     document.getElementById("ProductOptions")?.appendChild(Close());
-  };
-  showCarat.addEventListener("click", caratHandler);
-  showCarat["eventListenerAdded"] = true;
-  showCarat["eventHandler"] = caratHandler;
+  }) 
+  
+  // showCarat.addEventListener("click", caratHandler);
+  // showCarat["eventListenerAdded"] = true;
+  // showCarat["eventHandler"] = caratHandler;
 
   return show3dComponent;
 }

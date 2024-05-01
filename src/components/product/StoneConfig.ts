@@ -1,6 +1,7 @@
 import StonesOptions from "./StonesOptions";
 import {Close} from '../close'
 import {Alloy, Stone} from '../../api'
+import { clickedButtonAddStyle } from "../viewer/Shared";
 
 const imagePositionMap = {
   'center': 'stone_center.svg',
@@ -31,15 +32,22 @@ export default function StoneConfig(name: string, stonesOptions: Stone[], positi
 
     const a: Record<string, Stone[]> = {};
     stonesOptions.forEach(stone => {
+      
       if (!a[stone.type]) a[stone.type] = [];
       a[stone.type].push(stone);
     });
 
-    // console.log(a, stonesOptions)
+
     Object.entries(a).forEach(([key, values]) => {
       const selectedKinds = values.filter(value=>value.kind==window.selecetedStoneKind)
       if(selectedKinds.length==0) return;
-      alloyContainer.appendChild(StonesOptions(name, key as any, selectedKinds, position));
+      const stoneElement=StonesOptions(name, key as any, selectedKinds, position)
+      alloyContainer.appendChild(stoneElement);
+      let selected = window.selectedProducts.stones.find((s)=> s.name === key)
+      if(selected){
+        clickedButtonAddStyle(stoneElement,".stones-option-image")
+      }
+    
     })
 
 

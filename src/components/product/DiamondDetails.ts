@@ -11,7 +11,8 @@ export default function DiamondDetails(
   symmetry: string,
   image: string,
   id: number,
-  position: string
+  position: string,
+  name : string
 ) {
   let diamondDetails = document.createElement("div");
   diamondDetails.id = "diamond-details";
@@ -64,7 +65,7 @@ export default function DiamondDetails(
     
 
     let stones = window.selectedProducts.stones.filter((stone) => stone.position !== position);
-    stones.push({ id: id, position: position });
+    stones.push({ id: id, position: position , name });
 
 
 

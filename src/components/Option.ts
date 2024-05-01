@@ -44,13 +44,16 @@ export default function Option(option: Product) {
           if (!productDetails) return;
           for (let i = 47; i <= 60; i++) {
             const ringSizeElement = RingSize(i.toString());
+            if (ringSizeElement.innerHTML.trim()==window.selectedProducts.options.size){
+              ringSizeElement.style.color = "#6A6A6A";
+              ringSizeElement.style.textDecoration = "underline";
+            }
             productDetails.appendChild(ringSizeElement);
           }
           productDetails.style.display = "flex";
           productDetails.appendChild(Close());
         
-        document.getElementById("ring-size")!.style.color = "#6A6A6A";
-        document.getElementById("ring-size")!.style.textDecoration = "underline";
+       
       });
     }
     else{
@@ -59,8 +62,7 @@ export default function Option(option: Product) {
     }
 
     const variant = config.variants[0];
-    const stones = [];
-    const stones1 = [];
+
 
     if (variant.stoneconfigs) {
       if (variant.stoneconfigs.length === 0) {
@@ -68,23 +70,7 @@ export default function Option(option: Product) {
       }
     }
 
-    if (variant.stoneconfigs) {
-      for (let i = 0; i < variant.stoneconfigs.length; i++) {
-        const hash = variant.stoneconfigs[i].hash;
-        const position = variant.stoneconfigs[i].position;
-        const data2 = await window.tapi.getStones(hash);
-        const stoneId = data2[0]?.id;
-        if (!stoneId) {
-          continue;
-        }
-        stones1.push({ id: stoneId, position: position });
-        stones.push(data2[0]);
-      }
-    }
 
-    determinePrice(option.id, variant.id, [variant.alloys[0]], stones1);
-
-    Checkout(); // todo call this when stone change also...
     showCheckout();
 
     show3d(config);
