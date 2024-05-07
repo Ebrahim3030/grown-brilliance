@@ -5,6 +5,7 @@ import { handleTotalPrice } from "./utils/handleTotalPrice";
 import { getMaterialUrl } from "./components/viewer/Shared";
 import { Category } from "./components/Category";
 import { Carat, Metal, Setting, Shape, Style, Type } from "./api";
+import { updateContainerDimensions } from "./utils/updateContainerDimensions";
 
 declare global {
     interface Window {
@@ -41,12 +42,12 @@ window.categoryInstances = [];
     };
 
     window.categoryInstances.push(
-        new Category(data.type, "type", undefined, true),
+        // new Category(data.type, "type", undefined, true),
         new Category(data.type[0].style, "style", true, true),
         new Category(data.shape, "shape", true, true),
         new Category(data.carat, "carat", false, true),
-        new Category(data.setting, "setting", true, true),
-        new Category(data.metal, "metal", true, true)
+        new Category(data.setting, "setting", false, true),
+        new Category(data.metal, "metal", false, true)
     );
 
     document.getElementById("ring-customization")!.style.visibility = "visible";
@@ -71,10 +72,9 @@ window.categoryInstances = [];
 
     applyMaterial("Metal 01", getMaterialUrl(window.selected.metal.color));
     applyMaterial("Metal 02", getMaterialUrl(window.selected.metal.color));
-    // applyMaterial("Gem 01", "/metal/diamond-white-1.dmat");
-    // applyMaterial("Gem 02", "/metal/diamond-white-1.dmat");
 
-    updateHead();
+
+    updateHead(window.selected.shape.model);
     window.webgiViewer.enabled = true;
     
 })();
@@ -84,37 +84,4 @@ export function refreshCategories() {
         c.update();
     });
 }
-document.addEventListener("DOMContentLoaded", () => {
-    const rootDiv = document.getElementById('container') as HTMLDivElement;
-   
-
-    function applyParentRect(rect: DOMRect): void {
-        rootDiv.style.setProperty('--p-vh', `${rect.height * 0.01}px`);
-        rootDiv.style.setProperty('--p-vw', `${rect.width * 0.01}px`);
-     
-        if (rect.width < rect.height) {
-            console.log("sauykukds")
-            // Portrait Mode
-            rootDiv.className = 'container-mob';
-         
-        } else {
-            console.log("sads")
-            // Landscape Mode
-            rootDiv.className = 'container-height container-width';
-
-        }
-    }
-    
-    let resizeObserver = new ResizeObserver(entries => {
-        for (let entry of entries) {
-
-            if (entry.target === rootDiv.parentElement) {
-                applyParentRect(entry.contentRect);
-            }
-        }
-    });
-    const root = document.getElementById('main-section') as HTMLDivElement;
-    resizeObserver.observe(root); 
-    
-
-});
+updateContainerDimensions()

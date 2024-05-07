@@ -27,10 +27,11 @@
 }
 
 .scroll-right-button img, .scroll-left-button img{
-    width: 20px;
+
+    height: 22px;
 }
 
-@media all and (max-width: 600px) {
+@media all and (max-width: 450px) {
     .scroll-left-button, .scroll-right-button{
         display: none;
       }

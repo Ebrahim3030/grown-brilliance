@@ -22,19 +22,6 @@ async function setupViewer() {
   window.webgiViewer = viewer;
 
 
-
-  // window.addEventListener("resize", () => {
-  //   viewer.renderer.displayCanvasScaling = window.devicePixelRatio
-  // })
-  // viewer.renderer.displayCanvasScaling = window.devicePixelRatio
-  // const loadingScreenDiv=new LoadingScreenPlugin(document.getElementById("canvas-container") as HTMLElement)
-  // const loadingScreen = await viewer.addPlugin(loadingScreenDiv);
-  // loadingScreen.minimizeOnSceneObjectLoad = false
-  // loadingScreen.showOnFilesLoading = false
-  // loadingScreen.logoImage = ""
-  // loadingScreen.showFileNames = false
-
-
   await addBasePlugins(viewer); 
   
 
@@ -86,8 +73,8 @@ export async function applyMaterial(name: string, materialURL: string) {
   });
 }
 
-export function updateHead() {
-
+export function updateHead(head:any) {
+  
   const rootScaleFactor = 1;
   let viewer = window.webgiViewer;
   const metalHeadInsert = getObjectByMaterialName("ShankBase");
@@ -96,8 +83,8 @@ export function updateHead() {
     return;
   }
 
-
-  const metalHead = window.selected.shape.model._modelObject
+  
+  const metalHead = head._modelObject
   if(!metalHead){
     
   }
@@ -105,12 +92,12 @@ export function updateHead() {
   const bounds = viewer.scene.getBounds(false, true); 
 
   const height =
-    bounds.setFromObject(metalHead).getSize(bounds.min.clone()).y /
+  bounds.setFromObject(metalHead).getSize(bounds.min.clone()).y /
     rootScaleFactor;
   bounds
-    .setFromObject(metalHeadInsert)
-    .getCenter(metalHead!.position)
-    // .multiplyScalar(1 / rootScaleFactor);
+  .setFromObject(metalHeadInsert)
+  .getCenter(metalHead!.position)
+  // .multiplyScalar(1 / rootScaleFactor);
   // metalHead.position.y += height / 2;
 }
 function getObjectByMaterialName(name: string) {
@@ -124,33 +111,6 @@ function getObjectByMaterialName(name: string) {
     }
   });
   return result;
-}
-export function updateSettingHead() {
-
-  const rootScaleFactor = 1;
-  let viewer = window.webgiViewer;
-  const metalHeadInsert = getObjectByMaterialName("ShankBase");
-  if (!metalHeadInsert) {
-    console.log("not found");
-    return;
-  }
-
-
-  const metalHead = window.selected.setting.model._modelObject
-  if(!metalHead){
-    
-  }
-
-  const bounds = viewer.scene.getBounds(false, true); 
-
-  const height =
-    bounds.setFromObject(metalHead).getSize(bounds.min.clone()).y /
-    rootScaleFactor;
-  bounds
-    .setFromObject(metalHeadInsert)
-    .getCenter(metalHead!.position)
-    // .multiplyScalar(1 / rootScaleFactor);
-  // metalHead.position.y += height / 2;
 }
 
 

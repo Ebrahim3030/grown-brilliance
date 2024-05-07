@@ -5,7 +5,7 @@ import {
   settingButtonClicked,
   shapeButtonClicked,
   styleButtonClicked,
-  typeButtonClicked,
+  // typeButtonClicked,
 } from "../utils/handleClickButton";
 import { refreshCategories } from "../main";
 
@@ -25,19 +25,19 @@ export class Button {
   update() {
     //@ts-ignore
     if (this.isSelected()) {
-        if (this.buttonDOM.classList.contains("type-option")) {
-          this.buttonDOM.classList.add("selected-type-option");
-          this.buttonDOM.querySelector(".type-name")!.classList.add("selected-type-name");
-        } else {
+        // if (this.buttonDOM.classList.contains("type-option")) {
+        //   this.buttonDOM.classList.add("selected-type-option");
+        //   this.buttonDOM.querySelector(".type-name")!.classList.add("selected-type-name");
+        // } else {
             this.buttonDOM.classList.add("selected-button")
-        }
+        // }
       } else {
-        if (this.buttonDOM.classList.contains("type-option")) {
-          this.buttonDOM.classList.remove("selected-type-option");
-          this.buttonDOM.querySelector(".type-name")!.classList.remove("selected-type-name");
-        } else {
+        // if (this.buttonDOM.classList.contains("type-option")) {
+        //   this.buttonDOM.classList.remove("selected-type-option");
+        //   this.buttonDOM.querySelector(".type-name")!.classList.remove("selected-type-name");
+        // } else {
             this.buttonDOM.classList.remove("selected-button")
-        }
+        // }
       }
 
   
@@ -140,9 +140,9 @@ export class Button {
     refreshCategories();
 
     switch (this.category) {
-      case "type":
-        typeButtonClicked(this.data);
-        break;
+      // case "type":
+      //   typeButtonClicked(this.data);
+      //   break;
       case "style":
         styleButtonClicked(this.data);
         break;

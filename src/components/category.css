@@ -2,23 +2,25 @@
 
 .category{
   display: flex;
-  column-gap: 1.2rem;
+  column-gap: 1rem;
   align-items: center;
+  overflow-x: scroll; 
+  overflow-y: hidden;
+  flex-wrap: nowrap;
+
   
 }
 
 
 .type-div{
     margin:1.2rem 0 ;
+    overflow-x:hidden
   }
 
-  .style-div,.shape-div,.setting-div,.carat-div,.metal-div{
-    overflow-x: scroll; 
-    overflow-y: hidden;
-    flex-wrap: nowrap;
+  /* .style-div,.shape-div,.setting-div,.carat-div,.metal-div{
 
 
-  }
+  } */
 
 
   .style-div::-webkit-scrollbar,.shape-div::-webkit-scrollbar,

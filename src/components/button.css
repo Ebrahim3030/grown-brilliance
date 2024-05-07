@@ -1,16 +1,3 @@
-@font-face {
-  font-family: "PPFragment-SansRegular";
-  src: url("../../public/fonts/PPFragment-SansRegular.otf") format("opentype");
-}
-
-:root {
-  --small-font-size: 0.8rem;
-  --medium-font-size: 1rem;
-  --large-font-size: 1.5rem;
-  --button-background: white;
-  --font-color: #521400;
-  --font-family: "PPFragment-SansRegular", sans-serif;
-}
 
 @keyframes fadeInUp {
   to {
@@ -20,7 +7,7 @@
 
 @keyframes fadeInHalf {
   to {
-    opacity: 0.5;
+    opacity: 0.3;
   }
 }
 
@@ -41,35 +28,47 @@
   animation: fadeInUp 1s ease-out forwards;
   animation-delay: 0.5s;
   cursor: pointer;
-  border-radius: 5px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
+  justify-content: center;
   flex-direction: column;
   cursor: pointer;
   background-color: var(--button-background);
-  padding: 0.5rem 0.6rem;
   flex-shrink: 0;
-  position: relative;
+  height: 42px;
+  width: 42px;
+
 }
 
-.button:hover {
-  border: 1px solid #521400;
-}
 .selected-button {
   transition-duration: 0.2s;
-  border: 1px solid var(--font-color);
+  border: 1px solid var(--border-color) !important;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .img {
-  height: 4rem;
+  height: 35px;
+  width: 35px;
 }
 .name {
-  color: var(--font-color);
+  color: var(--background);
   font-family: var(--font-family);
+  position: absolute;
+  bottom: 42px;
+  background-color: black;
+  padding: 10px 5px;
+  border-radius: 10px;
+  white-space: nowrap;
+  display: none;
+}
+.button:hover .name {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-.type-option {
+/* .type-option {
   border: none;
   background-color: transparent;
   padding: 0;
@@ -109,17 +108,38 @@
 .type-name:hover {
   opacity: 1;
   scale: 1.1;
-}
+} */
 
-.metal-option {
-  flex-direction: row;
-  column-gap: 0.5rem;
+
+.style-option{
+  height: 3rem;
+  width: 6rem;
+  border-radius: 20%;
 }
-.metal-img {
-  height: 1.5rem;
-  width: 1.5rem;
+.style-img {
+  height: 100%;
+  width: 100%;
   border-radius: 1.5rem;
 }
+.style-name {
+bottom: 50px;
+}
+.carat-option{
+  border: 1px solid #dee2e6;
+}
+.carat-name{
+  display: block;
+  background-color: transparent;
+  color: var(--secondery-color);
+  bottom: 3px;
+}
+.metal-img {
+  height: 28px;
+  width: 28px;
+  border-radius: 1.5rem;
+}
+
+
 
 .activate-button {
   pointer-events: auto;
@@ -128,25 +148,4 @@
   pointer-events: none;
   animation: fadeInHalf 1s ease-out forwards;
   animation-delay: 0.5s;
-}
-
-@media all and (max-width: 600px) {
-  .type-name {
-    font-size: var(--small-font-size);
-  }
-}
-
-@media all and (min-width: 850px) and (max-width:950px){
-
-  .metal-option{
-    font-size: var(--small-font-size);
-    column-gap: 0.2rem;
-    padding: 0.5rem 0.5rem;
-  }
-  .metal-img{
-    height: 1rem;
-    width: 1rem;
-    border-radius: 1rem;
-  }
-
 }

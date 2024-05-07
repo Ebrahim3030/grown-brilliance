@@ -11,7 +11,7 @@ export class ScrollButton {
     let scrollButton = document.createElement("button");
     scrollButton.classList.add(`scroll-${direction==-1?"left":"right"}-button`);
     let arrowImg = document.createElement("img");
-    arrowImg.src = direction == -1 ? "left_arrow.svg" : "right_arrow.svg"; 
+    arrowImg.src = direction == -1 ? "/images/left-arrow.png" : "/images/right-arrow.png"; 
     scrollButton.appendChild(arrowImg);
     scrollButton.addEventListener("click", () => {
         this.handleScroll(140)
