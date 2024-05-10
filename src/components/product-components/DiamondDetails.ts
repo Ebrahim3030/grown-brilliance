@@ -1,5 +1,5 @@
-import { Checkout } from "../Checkout";
-import { determinePrice } from "./Price";
+import { Checkout } from "../utils/Checkout";
+import { determinePrice } from "../utils/Price";
 let currentlySelected: any = null;
 export default function DiamondDetails(
   weight: number,
@@ -42,10 +42,10 @@ export default function DiamondDetails(
         </div>
         `;
 
-  if (image !== null) {
-    diamondDetails.style.height = "210px";
+  if (image == null) {
+
     diamondDetails.innerHTML += /*html*/ `
-              <h4 id="pic" style="text-decoration:underline; color:rgb(0, 56, 30); cursor:pointer">Show picture</h4>
+              <h4 id="pic" style="text-decoration:underline; color:rgb(0, 56, 30); cursor:pointer; margin:0; position:absolute; bottom:10px; ">Show picture</h4>
           `;
   }
 
@@ -87,7 +87,7 @@ export default function DiamondDetails(
       showPictureLink.addEventListener("click", () => {
         diamondDetails.innerHTML = `<div class="showPicture" style="display: block;">
                   <img class="CloseDetails"  src="./images/close_button.svg"/>
-                  <img src="./${image}" class="detailsImage">
+                  <img src="/images/Emerald.png" class="detailsImage">
               </div>`;
 
         const closeDetails = diamondDetails.querySelector(".CloseDetails") as HTMLElement;

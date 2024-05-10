@@ -1,6 +1,6 @@
-import {Close} from '../close'
+import { Close } from "../utils/close";
 
-export default function Diamond() {
+export default function DiamondKind() {
   let temp = document.createElement("template");
   const html = /*html*/ `<div style="display:flex; column-gap:30px;color:#52807E;
     font-family: 'Neue Haas Grotesk Display Pro', sans-serif;  justify-content: center;

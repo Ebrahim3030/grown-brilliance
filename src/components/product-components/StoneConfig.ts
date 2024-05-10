@@ -1,5 +1,5 @@
 import StonesOptions from "./StonesOptions";
-import {Close} from '../close'
+import {Close} from '../utils/close'
 import {Alloy, Stone} from '../../api'
 import { clickedButtonAddStyle } from "../viewer/Shared";
 

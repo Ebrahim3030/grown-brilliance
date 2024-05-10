@@ -7,8 +7,8 @@ import {
 } from "../viewer/Shared";
 import DiamondDetails from "./DiamondDetails";
 import { Stone } from "../../api";
-import { determinePrice } from "./Price";
-import { Checkout } from "../Checkout";
+import { determinePrice } from "../utils/Price";
+import { Checkout } from "../utils/Checkout";
 
 const allStonesOptionsButtons: HTMLButtonElement[] = [];
 const nameImageMap = {
@@ -52,6 +52,7 @@ export default function StonesOptions(
     Checkout();
     handleStonesOptionsClick(StonesOptions, categoryName, name);
     renderStoneDetails(details, position , name);
+    console.log()
   });
   allStonesOptionsButtons.push(StonesOptions);
   return StonesOptions;
@@ -94,5 +95,6 @@ function renderStoneDetails(details: Stone[], position: string , name:string) {
       name
     );
     detailsContainer.appendChild(detailElement);
+    console.log(element.image_link)
   });
 }

@@ -1,4 +1,4 @@
-import {ProductConfig, Stone, Variant} from '../api'
+import {ProductConfig, Stone, Variant} from '../../api'
 
 export async function Checkout() {
     const variantId = window.selectedProducts.variantId;

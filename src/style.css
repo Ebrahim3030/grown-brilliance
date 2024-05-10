@@ -113,7 +113,7 @@ body {
 }
 
 
-#diamond,
+#diamond-kind,
 #ProductConfig,
 .variant img,
 #stones,
@@ -264,22 +264,17 @@ height: 3px;
 }
 
 
-/* #diamond-details.bordered {
-  border: 1px solid #000;
-} */
-
-
 #alloys {
     display: flex;
     column-gap: 10px;
 
 }
 
-#diamond {
+#diamond-kind {
     cursor: pointer;
     margin: 0 12px
 }
-#model-type{
+#ring-size{
     cursor: pointer;
     margin: 0 12px;
     display: none;
@@ -306,12 +301,12 @@ height: 3px;
 #diamond-details {
     cursor: pointer;
     width: 170px;
-    height: 180px;
+    height: 200px;
     border-radius: 20px;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    padding-left: 18px;
+    padding:10px;
     border-style: solid;
     border-width: 2px;
     border-color: #52807E;
@@ -402,7 +397,7 @@ height: 3px;
 
 .CloseDetails {
     position: absolute;
-    left: 130px;
+    left: 110px;
     top: 8px;
     height: 20px;
     cursor: pointer;
@@ -411,8 +406,8 @@ height: 3px;
 
 .detailsImage {
     position: absolute;
-    top: 40px;
-    left: 0;
+    top: 30px;
+    left: -12px;
     height: 140px;
 
 }
@@ -424,9 +419,9 @@ height: 3px;
     font-size: 1rem;
     bottom: 1rem;
     display: flex;
-    column-gap: 10px;
-   
+    column-gap: 10px; 
 }
+
 #product-name{
     position: absolute;
     left: 1rem;
@@ -502,8 +497,8 @@ height: 3px;
         margin-bottom: 30px;
         background-color: #ffffffdc;
         position: relative;
-
         font-size: 9px;
+        
 
     }
 
@@ -514,7 +509,7 @@ height: 3px;
 
     .CloseDetails {
         position: absolute;
-        left: 60px;
+        left: 50px;
         top: 6px;
         height: 15px;
         cursor: pointer;
@@ -523,10 +518,17 @@ height: 3px;
 
     .detailsImage {
         position: absolute;
-        top: 20px;
-        left: -21px;
+        top: 15px;
+        left: -26px;
         height: 100px;
 
+    }
+    #kind-button{
+        margin-bottom: 5px;
+        font-size: 10px;
+    }
+    #stone-weight{
+        margin-top: -40px;
     }
 }
 

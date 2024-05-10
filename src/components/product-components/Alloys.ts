@@ -1,5 +1,5 @@
 import { clickedButtonAddStyle, clickedButtonRemoveStyle, getMaterialUrl, getMetalMaterialImage } from "../viewer/Shared";
-import { determinePrice } from "./Price";
+import { determinePrice } from "../utils/Price";
 import { Alloy } from "../../api";
 
 const allAlloyButtons: HTMLDivElement[] = []; // Array to store all alloy buttons

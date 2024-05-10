@@ -1,6 +1,7 @@
-import Collections from "./components/collections";
+import Collections from "./components/main-page/collections";
 import { TraumwerkAPI } from "./api";
-import { updateAllUI } from "./handleMultiLanguage";
+import { updateAllUI } from "./components/utils/handleMultiLanguage";
+
 
 async function fetchData() {
   const api = new TraumwerkAPI();
@@ -31,5 +32,6 @@ fetchData();
 
 //update the UI strings
 document.addEventListener("DOMContentLoaded", function () {
-  updateAllUI();
+ updateAllUI()
 });
+

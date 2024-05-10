@@ -3,10 +3,11 @@ import { setupViewer } from "../viewer/Viewer";
 import StoneConfig from "./StoneConfig";
 import { getDiamondUrl, getMaterialUrl } from "../viewer/Shared";
 import { MaterialPresetPlugin } from "../viewer/MaterialPresetPlugin";
-import { determinePrice } from "./Price";
+import { determinePrice } from "../utils/Price";
 import { API_DATA } from "../../API_DATA";
 import { ProductConfig, Variant } from "../../api";
-import { Checkout } from "../Checkout";
+import { Checkout } from "../utils/Checkout";
+import { clearScene } from "../utils/ClearScene";
 
 let allCaratButtones: HTMLButtonElement[] = [];
 export function handleClickCarat(clickedCarat: HTMLElement) {
@@ -44,8 +45,8 @@ export async function applyVariant(
       let j =0;
       while(j < data2.length && data2[j]?.kind !== "Natural") j++;
       const stoneId = data2[j]?.id;
-      const name = data2[j].type
-      if (!stoneId) {
+      const name = data2[j]?.type
+      if (!stoneId || !data2[j].type) {
         continue;
       }
       stones1.push({ id: stoneId, position: position , name });
@@ -97,26 +98,6 @@ export async function applyVariant(
   renderStones(config, variant);
 }
 
-const clearScene = () => {
-  const viewer = window.webgiViewer;
-
-  viewer!.scene.modelRoot.children.forEach((model: any) => {
-    // @ts-ignore
-    model?.dispose?.();
-  });
-  viewer?.scene.disposeSceneModels();
-
-  //materials
-  // const manager = viewer?.getManager();
-  // if (!manager) return;
-  // for (const material of manager!.materials!.getAllMaterials()) {
-  //   if ((material as any).isDiamondMaterial) {
-  //     material.dispose();
-  //   }
-  // }
-
-  // viewer?.getPluginByType<any>("Diamond")?.disposeAllCacheMaps();
-};
 
 function renderMetals(product: ProductConfig, variant: any) {
   const variantsContainer = document.getElementById("variant")!;
@@ -154,47 +135,14 @@ function renderStones(product: ProductConfig, variant: any) {
       if (!hasNaturalAndLab) {
         if (window.stoneKind.includes("Natural")) {
           window.selecetedStoneKind = "Natural";
-          document.getElementById("diamond")!.style.display = "none";
+          document.getElementById("diamond-kind")!.style.display = "none";
         } else {
           window.selecetedStoneKind = "Lab";
-          document.getElementById("diamond")!.style.display = "none";
+          document.getElementById("diamond-kind")!.style.display = "none";
         }
       } else {
-        document.getElementById("diamond")!.style.display = "flex";
+        document.getElementById("diamond-kind")!.style.display = "flex";
       }
     });
   }
-}
-
-const slider: HTMLElement | null = document.querySelector("#ProductOptions");
-
-if (slider) {
-  let isDown: boolean = false;
-  let startX: number;
-  let scrollLeft: number;
-
-  slider.addEventListener("mousedown", (e: MouseEvent) => {
-    isDown = true;
-    slider.style.cursor = "grabbing";
-    startX = e.pageX - slider.offsetLeft;
-    scrollLeft = slider.scrollLeft;
-  });
-
-  slider.addEventListener("mouseleave", () => {
-    isDown = false;
-    slider.style.cursor = "grab";
-  });
-
-  slider.addEventListener("mouseup", () => {
-    isDown = false;
-    slider.style.cursor = "grab";
-  });
-
-  slider.addEventListener("mousemove", (e: MouseEvent) => {
-    if (!isDown) return;
-    e.preventDefault();
-    const x = e.pageX - slider.offsetLeft;
-    const walk = x - startX;
-    slider.scrollLeft = scrollLeft - walk;
-  });
 }

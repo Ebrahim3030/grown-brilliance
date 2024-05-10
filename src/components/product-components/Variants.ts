@@ -1,5 +1,5 @@
 import Alloys from "./Alloys";
-import { Close } from "../close";
+import { Close } from "../utils/close";
 import { ProductConfig, Variant } from "../../api";
 import { clickedButtonAddStyle, clickedButtonRemoveStyle } from "../viewer/Shared";
 

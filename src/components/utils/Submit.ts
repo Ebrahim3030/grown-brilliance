@@ -28,36 +28,43 @@ export function placeOrder() {
     });
 }
 
+
 export function inputSubmit() {
+const submit = document.getElementById("submit") as HTMLElement;
+submit.addEventListener("click", () => {
   const commissionNumberInput = document.querySelector(
     ".commission-number"
   ) as HTMLInputElement;
   const commentInput = document.querySelector(
     ".comment-input"
   ) as HTMLInputElement;
-
+  
   window.selectedProducts.options.commissionNo = commissionNumberInput.value.trim();
   window.selectedProducts.options.comment = commentInput.value.trim();
-
+  
   // if (window.selectedProducts.options.commissionNo === "" || window.selectedProducts.options.comment === "") {
   //   alert("Please fill in all the input fields.");
   //   return;
   // }
-
-
+  
+  
   commissionNumberInput.value = "";
   commentInput.value = "";
-
-
+  
+  
   placeOrder();
-
+  
   document.getElementById("checkout-layer")!.style.display = "none";
   const submissionIndicator = document.getElementById(
     "submission-indicator"
   ) as HTMLElement;
   submissionIndicator.style.display = "block";
-
+  
   setTimeout(() => {
     submissionIndicator.style.display = "none";
   }, 3000);
+  
+});
 }
+
+

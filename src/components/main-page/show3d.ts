@@ -1,9 +1,11 @@
-import Products, { applyVariant} from "./product/Products";
-import { setupViewer } from "./viewer/Viewer";
+import Products, { applyVariant} from "../product-components/Products";
+import { setupViewer } from "../viewer/Viewer";
 import { ViewerApp } from "webgi";
-import Diamond from "./product/Diamond";
-import { Close } from "./close";
-import { ProductConfig, TraumwerkAPI } from "../api";
+import { ProductConfig, TraumwerkAPI } from "../../api";
+import RingSize from "../product-components/RingSize";
+import DiamondKind from "../product-components/DiamondKind";
+import { clearScene } from "../utils/ClearScene";
+import { Close } from "../utils/close";
 
 declare global {
   interface Window {
@@ -45,26 +47,54 @@ window.selecetedStoneKind="Natural";
 window.selectedProducts.options.size="";
 
 
-export function renderDiamonds() {
-  const DiamondsContainer = document.getElementById("diamond")!;
+export function renderDiamondKind() {
+  const DiamondsContainer = document.getElementById("diamond-kind")!;
   DiamondsContainer.addEventListener("click", () => {
     document.getElementById("details")!.style.display = "none";
     const productOptions = document.getElementById("ProductOptions")!;
     productOptions.style.display = "flex";
     productOptions.innerHTML = "";
-    const diamondDiv = Diamond();
+    const diamondDiv = DiamondKind();
     productOptions.appendChild(diamondDiv);
   });
 }
 
-function clearScene() {
-  const viewer = (window as any).webgiViewer;
-  viewer!.scene.modelRoot.children.forEach((model: any) => {
-    // @ts-ignore
-    model?.dispose?.();
-  });
-  viewer?.scene.disposeSceneModels();
+export function renderDiamondSize(type:string){
+  const ringSizeDiv = document.getElementById("ring-size")! as HTMLElement;
+  if (type == "ring") {
+    window.selectedProducts.options.size="47"
+    ringSizeDiv!.style.display = "block";
+    ringSizeDiv.addEventListener("click", () => {
+        document.getElementById("details")!.style.display = "none";
+        const productDetails = document.getElementById("ProductOptions");
+        if (!productDetails) return;
+        productDetails.innerHTML=""
+        for (let i = 47; i <= 60; i++) {
+          const ringSizeElement = RingSize(i.toString());
+          if (ringSizeElement.innerHTML.trim()==window.selectedProducts.options.size){
+            ringSizeElement.style.color = "#6A6A6A";
+            ringSizeElement.style.textDecoration = "underline";
+          }
+          productDetails.appendChild(ringSizeElement);
+        }
+        productDetails.style.display = "flex";
+        productDetails.appendChild(Close());
+      
+     
+    });
+  }
+  else{
+    ringSizeDiv!.style.display = "none";
+    window.selectedProducts.options.size=""
+  }
+}
 
+
+export function renderProductDescription(config:any){
+  const productName=document.getElementById("product-name")
+  const productDescription=document.getElementById("product-description")
+  productName!.innerHTML=config.name;
+  productDescription!.innerHTML=config.description;
 }
 
 function closeButtonOnClick() {
@@ -104,9 +134,6 @@ export default async function show3d(config: ProductConfig) {
   window.webgiViewer.scene.activeCamera.targetUpdated();
 
   const showCarat = document.getElementById("carat") as any;
-  // if (showCarat["eventListenerAdded"]) {
-  //   showCarat.removeEventListener("click", showCarat["eventHandler"]);
-  // }
   showCarat.addEventListener("click",()=>{
     
     document.getElementById("details")!.style.display = "none";
@@ -125,10 +152,6 @@ export default async function show3d(config: ProductConfig) {
     });
     document.getElementById("ProductOptions")?.appendChild(Close());
   }) 
-  
-  // showCarat.addEventListener("click", caratHandler);
-  // showCarat["eventListenerAdded"] = true;
-  // showCarat["eventHandler"] = caratHandler;
 
   return show3dComponent;
 }
