@@ -1,9 +1,9 @@
-import Alloys from "./Alloys";
+import Alloys from "./AlloysOptions";
 import { Close } from "../utils/close";
 import { ProductConfig, Variant } from "../../api";
-import { clickedButtonAddStyle, clickedButtonRemoveStyle } from "../viewer/Shared";
+import { clickedButtonAddStyle} from "../viewer/Shared";
 
-export default function Variants(product: ProductConfig, variant: Variant) {
+export default function AlloyIcon(product: ProductConfig, variant: Variant) {
   let temp = document.createElement("template");
   const html = /*html*/ `
     <div style="cursor:pointer; margin:0 12px">

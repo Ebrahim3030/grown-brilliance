@@ -16,7 +16,7 @@ export default function DiamondDetails(
 ) {
   let diamondDetails = document.createElement("div");
   diamondDetails.id = "diamond-details";
-
+  diamondDetails.className="diamond-details"
   diamondDetails.innerHTML = /*html*/ `
         <h2 id="stone-weight">
             ${weight}
@@ -42,7 +42,7 @@ export default function DiamondDetails(
         </div>
         `;
 
-  if (image == null) {
+  if (image !== null) {
 
     diamondDetails.innerHTML += /*html*/ `
               <h4 id="pic" style="text-decoration:underline; color:rgb(0, 56, 30); cursor:pointer; margin:0; position:absolute; bottom:10px; ">Show picture</h4>
@@ -85,13 +85,15 @@ export default function DiamondDetails(
     const showPictureLink = diamondDetails.querySelector("#pic") as HTMLElement;
     if (showPictureLink) {
       showPictureLink.addEventListener("click", () => {
-        diamondDetails.innerHTML = `<div class="showPicture" style="display: block;">
-                  <img class="CloseDetails"  src="./images/close_button.svg"/>
-                  <img src="/images/Emerald.png" class="detailsImage">
+        diamondDetails.classList.add("diamond-details-picture")
+        diamondDetails.innerHTML = `<div class="showPicture">
+                  <img class="close-diamond-picture"  src="./images/close_button.svg"/>
+                  <img src="${image}" class="detailsImage">
               </div>`;
 
-        const closeDetails = diamondDetails.querySelector(".CloseDetails") as HTMLElement;
+        const closeDetails = diamondDetails.querySelector(".close-diamond-picture") as HTMLElement;
         closeDetails.addEventListener("click", () => {
+          diamondDetails.classList.remove("diamond-details-picture")
           diamondDetails.innerHTML = originalContent;
           setupEventListeners();
         });

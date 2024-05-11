@@ -2,7 +2,7 @@ let allSizeElements:HTMLElement[]=[]
 export default function RingSize(size: string) {
     let temp = document.createElement("template");
     const html = /*html*/ `
-         <button id="ring-size" class="ring-size">
+         <button id="ring-size-option" class="ring-size-option">
          ${size}
          </button>
           `;

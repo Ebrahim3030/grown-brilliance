@@ -45,7 +45,7 @@ window.selectedProducts = {
 };
 window.selecetedStoneKind="Natural";
 window.selectedProducts.options.size="";
-
+console.log
 
 export function renderDiamondKind() {
   const DiamondsContainer = document.getElementById("diamond-kind")!;

@@ -18,11 +18,9 @@ export class TraumwerkAPI{
     }
 
     /**
-     * Collections with products
+     * Collections with productsnloooooooo""""""""""""""""""""""""""""""''""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""444444444444444444444444444444444444444444444444444444                                                          "
      */
     async getCollections(): Promise<Collection[]> {
-        const cache = this.getCache('collections', 'all')
-        if(cache) return cache
         const response = await fetch(API_DATA.BASE_URL + API_DATA.GET_PRODUCTS);
         let res = (await response.json())?.data as Collection[] || [sampleCollection]
         this.saveCache('collections', 'all', res)
@@ -33,8 +31,8 @@ export class TraumwerkAPI{
      * Get the client data
      */
     async getClientData(): Promise<ClientData> {
-        const cache = this.getCache('clientData', 'all')
-        if(cache) return cache
+        // const cache = this.getCache('clientData', 'all')
+        // if(cache) return cache
 
         const response = await fetch(API_DATA.BASE_URL + API_DATA.GET_CLIENT_DATA);
         let res = (await response.json())?.data as ClientData || sampleClientData

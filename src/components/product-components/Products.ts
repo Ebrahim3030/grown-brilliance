@@ -1,6 +1,5 @@
-import Variants from "./Variants";
+
 import { setupViewer } from "../viewer/Viewer";
-import StoneConfig from "./StoneConfig";
 import { getDiamondUrl, getMaterialUrl } from "../viewer/Shared";
 import { MaterialPresetPlugin } from "../viewer/MaterialPresetPlugin";
 import { determinePrice } from "../utils/Price";
@@ -8,6 +7,8 @@ import { API_DATA } from "../../API_DATA";
 import { ProductConfig, Variant } from "../../api";
 import { Checkout } from "../utils/Checkout";
 import { clearScene } from "../utils/ClearScene";
+import AlloyIcon from "./AlloyIcon";
+import StoneIcon from "./StoneIcon";
 
 let allCaratButtones: HTMLButtonElement[] = [];
 export function handleClickCarat(clickedCarat: HTMLElement) {
@@ -103,7 +104,7 @@ function renderMetals(product: ProductConfig, variant: any) {
   const variantsContainer = document.getElementById("variant")!;
   variantsContainer.innerHTML = "";
 
-  const variantElement = Variants(product, variant);
+  const variantElement = AlloyIcon(product, variant);
   variantsContainer.appendChild(variantElement);
 }
 function renderStones(product: ProductConfig, variant: any) {
@@ -112,7 +113,7 @@ function renderStones(product: ProductConfig, variant: any) {
   if (variant.stoneconfigs) {
     variant.stoneconfigs.forEach(async (stone: any) => {
       const stones = await window.tapi.getStones(stone.hash);
-      const stonesElement = StoneConfig(stone.layer, stones, stone.position);
+      const stonesElement = StoneIcon(stone.layer, stones, stone.position);
       stonesContainer.appendChild(stonesElement);
 
       function getUniqueKinds(stones: any) {

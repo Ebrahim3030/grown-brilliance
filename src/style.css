@@ -51,7 +51,7 @@ body {
     }
 
     #collections::-webkit-scrollbar-thumb {
-        width: 2px; /* Adjust this property to control the width of the scrollbar */
+        width: 2px; 
         background-color: #8a2424;
         border-radius: 5px;
     }
@@ -105,6 +105,25 @@ body {
     flex-direction: column;
     justify-content: space-between;
 }
+.font-nanum-myeongjo-regular {
+    font-family: "Nanum Myeongjo", serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.font-nanum-myeongjo-bold {
+    font-family: "Nanum Myeongjo", serif;
+    font-weight: 700;
+    font-style: normal;
+}
+
+.font-Neue {
+    font-family: 'Neue Haas Grotesk Display Pro', sans-serif !important;
+}
+
+.logo {
+    height: 10rem;
+}
 
 #content {
     position: absolute;
@@ -116,8 +135,6 @@ body {
 #diamond-kind,
 #ProductConfig,
 .variant img,
-#stones,
-#alloys,
 #diamond-details,
 details {
     pointer-events: auto;
@@ -138,26 +155,21 @@ details {
     display: flex;
     align-items: center;
     justify-content: start;
-
     border-radius: 40px;
     padding: 5px 30px;
-
-    border-style: solid;
-    border-width: 1px;
-    border-color: rgb(6, 67, 117);
+    border:solid 1px rgb(6, 67, 117);
     display: none;
     margin-bottom: 10px;
     font-size: 1rem;
     gap: 1rem;
     pointer-events: auto;
-
     flex-wrap: nowrap;
     flex-direction: row;
     overflow-x: scroll;
     overflow-y: hidden;
     cursor: grab;
-
 }
+
 #ProductOptions:active {
     cursor: grabbing;
 }
@@ -170,9 +182,6 @@ height: 3px;
     border-radius: 5px;
 }
 
-/* #ProductOptions::-webkit-scrollbar-track {
-    background-color: #9c9c9c;
-} */
 #carat {
     cursor: pointer;
 }
@@ -194,10 +203,8 @@ height: 3px;
 }
 
 .caratName.selected-carat {
-    /*background-color: #52807E;*/
     outline: 2px solid #52807E;
     color: black;
-    /*color: white;*/
 }
 
 .alloy, .stones-options {
@@ -225,6 +232,10 @@ height: 3px;
     width: 36px;
     height: 36px;
 }
+#stones{
+    display: flex;
+    column-gap: 15px;
+}
 
 .stones-options {
     border-radius: 20px;
@@ -241,45 +252,26 @@ height: 3px;
     display: flex;
     align-items: center;
     justify-content: center;
-    column-gap: 10px;
+    column-gap:15px;
     flex-wrap: wrap;
     margin-bottom: 10px;
     position: relative;
 }
 
-#variant {
-    display: flex;
-    column-gap: 10px;
-    margin-left: 10px;
-}
-
-#variant img {
-    background-color: transparent;
-}
-
-#stones {
-    display: flex;
-    column-gap: 10px;
-
-}
-
-
-#alloys {
-    display: flex;
-    column-gap: 10px;
-
-}
 
 #diamond-kind {
     cursor: pointer;
-    margin: 0 12px
 }
+.diamond-option {
+    cursor: pointer;
+    font-size: 1.25rem;
+}
+
 #ring-size{
     cursor: pointer;
-    margin: 0 12px;
-    display: none;
+  
 }
-.ring-size{
+.ring-size-option{
     background-color: transparent;
     display: flex;
     color:#52807E ;
@@ -290,15 +282,39 @@ height: 3px;
     font-size: 30px;
     padding: 3px 5px;
     border: none;
+    margin: 0 12px;
 
 }
-#stone-weight{
-    color:#52807E ;
-    margin-bottom: 0;
-    margin-top: 8px;
+
+#details {
+    display: flex;
+    flex-wrap: wrap;
+    overflow-x: hidden;
+    overflow-y: auto;
+    width: 55%;
+    column-gap: 5px;
+    row-gap: 5px;
+    padding: 10px 5px;
+    height: 200px;
+    justify-content: center;
+}
+#details::-webkit-scrollbar {
+    width: 5px;
+    
 }
 
-#diamond-details {
+#details::-webkit-scrollbar-thumb {
+
+    background-color: #581515;
+    border-radius: 5px;
+}
+
+#details::-webkit-scrollbar-track {
+    background-color: #9c9c9c;
+}
+
+
+.diamond-details {
     cursor: pointer;
     width: 170px;
     height: 200px;
@@ -313,91 +329,35 @@ height: 3px;
     background-color: #ffffffc2;
     position: relative;
     box-sizing: border-box;
-
-
 }
-
-#details {
-
-    display: flex;
-    flex-wrap: wrap;
-    overflow-x: hidden;
-    overflow-y: auto;
-    width: 55%;
-    column-gap: 5px;
-    row-gap: 5px;
-    padding: 10px 5px;
-
-    height: 200px;
-
+.diamond-details-picture{
     justify-content: center;
-
+    align-items: center;
 }
 
-#details::-webkit-scrollbar {
-    width: 5px;
-
+#stone-weight{
+    color:#52807E ;
+   margin: 0;
+   margin-bottom: 5px;
 }
+
 #kind-button{
- background-color: transparent;
- border: none;
- width: fit-content;
- color: white;
- font-family:'Neue Haas Grotesk Display Pro', sans-serif !important;
- font-size: small;
- border-radius: 8px;
- margin-left: -5px;
- background-color: rgb(120, 120, 120);
- margin-bottom: 10px;
- font-weight:500;
-
-
+    margin-bottom: 8px;
+    background-color: transparent;
+    border: none;
+    width: fit-content;
+    color: white;
+    font-family:'Neue Haas Grotesk Display Pro', sans-serif !important;
+    font-size: small;
+    border-radius: 8px;
+    background-color: rgb(120, 120, 120);
+    font-weight:500;
 }
+   
 
-
-#details::-webkit-scrollbar-thumb {
-
-    background-color: #581515;
-    border-radius: 5px;
-}
-
-#details::-webkit-scrollbar-track {
-    background-color: #9c9c9c;
-}
-.selected-details{
-    border-style: solid;
-    border-width: 4px;
-    border-color: #010101;
-}
-
-#contain {
-    display: flex;
-
-}
-
-#CloseProduct {
-    color: brown;
-    height: 20px;
-    width: 20px;
-    border-radius: 2px;
-    font-size: 20px;
-    cursor: pointer;
-    pointer-events: auto;
-
-}
-
-.showPicture {
+.close-diamond-picture {
     position: absolute;
-    top: 0;
-    left: 25px;
-    background-color: #473a3a;
-    display: none;
-
-}
-
-.CloseDetails {
-    position: absolute;
-    left: 110px;
+    left: 135px;
     top: 8px;
     height: 20px;
     cursor: pointer;
@@ -405,12 +365,24 @@ height: 3px;
 }
 
 .detailsImage {
-    position: absolute;
-    top: 30px;
-    left: -12px;
     height: 140px;
+}
+
+#contain {
+    display: flex;
 
 }
+
+#close-product {
+    color: rgb(252, 27, 27);
+    height: 20px;
+    width: 20px;
+    border-radius: 2px;
+    font-size: 20px;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
 #description{
     position: absolute;
     left: 1rem;
@@ -427,15 +399,11 @@ height: 3px;
     left: 1rem;
     border-radius: 10px;
     color: #52807E;
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     bottom: 2rem;
     margin-bottom: 0.5rem;
 }
 
-/* .checkout-stones{
-    margin-top: 20px;
-    color: #010101;
-} */
 #price {
     position: absolute;
     right: 5rem;
@@ -469,6 +437,12 @@ height: 3px;
         right: 1rem;
 
     }
+    #product-name{
+        font-size: medium;
+    }
+    #description{
+        font-size: small;
+    }
 
     .alloy {
         display: flex;
@@ -482,75 +456,48 @@ height: 3px;
         width: 90px;
     }
 
-
+    #details {
+        width: 80%;
+        padding-bottom: 10px;
+        height: 150px;
+    }
     #diamond-details {
         width: 100px;
         height: 125px;
         border-radius: 20px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        padding-left: 8px;
-        border-style: solid;
-        border-width: 2px;
-        border-color: #52807E;
-        margin-bottom: 30px;
-        background-color: #ffffffdc;
+        padding:10px;
         position: relative;
         font-size: 9px;
-        
-
     }
 
-    #details {
-        width: 80%;
-        padding-bottom: 10px;
+    #stone-weight{
+       margin-bottom: 3px;
+    }
+    #kind-button{
+        margin-bottom: 3px;
+        font-size: 10px;
+        padding: 1px 4px;
+        font-size: 10px;
     }
 
-    .CloseDetails {
+    .close-diamond-picture {
         position: absolute;
-        left: 50px;
-        top: 6px;
+        left: 70px;
+        top: 8px;
         height: 15px;
         cursor: pointer;
 
     }
 
     .detailsImage {
-        position: absolute;
-        top: 15px;
-        left: -26px;
-        height: 100px;
-
+        height: 80px;
+        width: 80px;
     }
-    #kind-button{
-        margin-bottom: 5px;
-        font-size: 10px;
-    }
-    #stone-weight{
-        margin-top: -40px;
-    }
+
+
 }
 
-.font-nanum-myeongjo-regular {
-    font-family: "Nanum Myeongjo", serif;
-    font-weight: 400;
-    font-style: normal;
-}
 
-.font-nanum-myeongjo-bold {
-    font-family: "Nanum Myeongjo", serif;
-    font-weight: 700;
-    font-style: normal;
-}
-
-.font-Neue {
-    font-family: 'Neue Haas Grotesk Display Pro', sans-serif !important;
-}
-
-.logo {
-    height: 10rem;
-}
 
 .page-path {
     width: max-content;
@@ -573,7 +520,7 @@ height: 3px;
     top: 2rem;
     font-size: 2rem;
     font-weight: 200;
-    /*font-style: italic;*/
+
 }
 
 @media all and (max-width: 600px) {
@@ -842,11 +789,6 @@ height: 3px;
     display: none;
 }
 
-.diamond-option {
-    cursor: pointer;
-    font-size: 1.25rem;
-}
-
 .checkout-layer {
 
     position: absolute;
@@ -964,7 +906,6 @@ height: 3px;
     flex-direction: column;
     justify-content: flex-start;
     flex: 1;
-    /* min-width: 300px; */
     width: fit-content;
 }
 

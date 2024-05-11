@@ -1,9 +1,8 @@
 import { API_DATA } from "../../API_DATA";
 
-// Modified placeOrder to accept additional parameters
+
 export function placeOrder() {
   const url = API_DATA.BASE_URL + API_DATA.PLACE_ORDER;
-  // Updated payload to include commissionNumber and comment
   const payload =window.selectedProducts
 
 
@@ -41,11 +40,6 @@ submit.addEventListener("click", () => {
   
   window.selectedProducts.options.commissionNo = commissionNumberInput.value.trim();
   window.selectedProducts.options.comment = commentInput.value.trim();
-  
-  // if (window.selectedProducts.options.commissionNo === "" || window.selectedProducts.options.comment === "") {
-  //   alert("Please fill in all the input fields.");
-  //   return;
-  // }
   
   
   commissionNumberInput.value = "";

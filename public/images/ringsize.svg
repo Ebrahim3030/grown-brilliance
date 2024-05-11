@@ -1,1 +1,4 @@
-<svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">    <circle cx="15" cy="15" r="13.8" stroke="#52807E" stroke-width="2.4"/>    <path fill-rule="evenodd" clip-rule="evenodd" d="M7 9V14H9V10.4142L19.5858 21H16V23H21H21.999H22.001H23V22.001V21.999V21V16H21V19.5858L10.4142 9L14 9V7H9H8.00017H7.99983H7V7.99983V8.00017V9Z" fill="#52807E"/></svg>
+<svg width="54" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="15" cy="15" r="13.8" stroke="#52807E" stroke-width="2.4"/>
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M7 9V14H9V10.4142L19.5858 21H16V23H21H21.999H22.001H23V22.001V21.999V21V16H21V19.5858L10.4142 9L14 9V7H9H8.00017H7.99983H7V7.99983V8.00017V9Z" fill="#52807E"/>
+</svg>

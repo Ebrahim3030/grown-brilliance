@@ -15,6 +15,7 @@ export default function Collections(collection: Collection) {
     allCollectionElements.forEach((element) => {
       element.classList.remove("clicked");
     });
+    console.log(collection.products)
     renderOptions(collection.products);
     collectionElement.classList.add("clicked");
   });
