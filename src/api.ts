@@ -8,7 +8,7 @@ export class TraumwerkAPI{
         value = JSON.stringify(value)
         id = type + '-' + id
         this.cache[id] = value
-        this.localstorge?.setItem(id, value)
+        this.localstorge?.setItem(id, value) // todo clear this everyday.
     }
 
     getCache(type: string, id: string|number){
