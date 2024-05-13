@@ -7,8 +7,11 @@
   overflow-x: scroll; 
   overflow-y: hidden;
   flex-wrap: nowrap;
-
-  
+  position: relative;
+  padding-top: 30px;
+  padding-bottom: 2px;
+  padding-left: 25px;
+  padding-right: 25px;
 }
 
 
@@ -17,31 +20,11 @@
     overflow-x:hidden
   }
 
-  /* .style-div,.shape-div,.setting-div,.carat-div,.metal-div{
-
-
-  } */
-
 
   .style-div::-webkit-scrollbar,.shape-div::-webkit-scrollbar,
   .carat-div::-webkit-scrollbar,.setting-div::-webkit-scrollbar,
   .metal-div::-webkit-scrollbar {
     height: 0;
   }
-
-  @media all and (max-width: 600px) {
-    .type-div{
-        width: 85%;
-    }
-
-}
-
-@media all and (min-width: 850px) and (max-width:950px){
-
-  .metal-div{
-    column-gap: 0.3rem;
-  }
-
-}
 
   

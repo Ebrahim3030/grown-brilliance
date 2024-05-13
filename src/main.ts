@@ -85,3 +85,24 @@ export function refreshCategories() {
     });
 }
 updateContainerDimensions()
+
+
+function setupResizeListener() {
+    const shapeScrollButton = document.getElementById("shape");
+    if (!shapeScrollButton) return; 
+
+    const leftScroll = shapeScrollButton.querySelector(".scroll-left-button") as HTMLElement;
+    const rightScroll = shapeScrollButton.querySelector(".scroll-right-button")as HTMLElement;
+    if (!leftScroll || !rightScroll) return;
+
+    const updateScrollButtons = () => {
+        const displayStyle = window.innerWidth >= 1150 ? "none" : "block";
+        leftScroll.style.display = displayStyle;
+        rightScroll.style.display = displayStyle;
+    };
+
+    window.addEventListener('resize', updateScrollButtons);
+    updateScrollButtons();
+}
+
+setupResizeListener();

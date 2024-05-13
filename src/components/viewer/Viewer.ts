@@ -29,7 +29,7 @@ async function setupViewer() {
 
   viewer.renderer.refreshPipeline()
 
-  await viewer.load("assets/sceneSettings.vjson")
+  await viewer.load("assets/GF_Image.vjson")
   // viewer.setEnvironmentMap("/assets/env-gem-1.hdr");
 
 

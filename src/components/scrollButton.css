@@ -2,33 +2,37 @@
   position: absolute;
   border: none;
   cursor: pointer;
-  left: -40px;
+  left:0;
   cursor: pointer;
   background-color: transparent;
-  top: 70%;
-  translate: 0 -50%;
+  top: 40%;
+  height: 70%;
   transition: 0.3s;
-  
-
+  padding: 0 0.5rem;
+  background-color: white;
 }
 .scroll-right-button{
   position: absolute;
   border: none;
   cursor: pointer;
-  right: -40px;
-  top: 70%;
+  right: 0;
+  top: 40%;
+  height: 70%;
   cursor: pointer;
   background-color: transparent;
-  translate: 0 -50%;
   transition: 0.3s;
+  padding: 0 0.5rem;
+  background-color: white;
 }
 .scroll-right-button:hover,.scroll-left-button:hover{
-    scale: 1.2;
+    scale: 1.1;
 }
 
 .scroll-right-button img, .scroll-left-button img{
 
     height: 22px;
+    width: 22px;
+
 }
 
 @media all and (max-width: 450px) {

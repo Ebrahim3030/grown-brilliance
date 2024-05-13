@@ -23,7 +23,6 @@
 
 .button {
   opacity: 0;
-  transition: 0.5s;
   border: 1px solid transparent;
   animation: fadeInUp 1s ease-out forwards;
   animation-delay: 0.5s;
@@ -38,13 +37,15 @@
   flex-shrink: 0;
   height: 42px;
   width: 42px;
-
+  position: relative;
+  overflow-y: visible;
+  overflow-x: visible;
 }
 
 .selected-button {
-  transition-duration: 0.2s;
-  border: 1px solid var(--border-color) !important;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition-duration: 0.13s;
+  border: 2px solid var(--border-color) !important;
+
 }
 
 .img {
@@ -55,10 +56,10 @@
   color: var(--background);
   font-family: var(--font-family);
   position: absolute;
-  bottom: 42px;
+  bottom: 40px;
   background-color: black;
-  padding: 10px 5px;
-  border-radius: 10px;
+  padding: 5px 5px;
+  border-radius: 7px;
   white-space: nowrap;
   display: none;
 }
@@ -122,16 +123,25 @@
   border-radius: 1.5rem;
 }
 .style-name {
-bottom: 50px;
+bottom: 46px;
+
 }
-.carat-option{
-  border: 1px solid #dee2e6;
+.carat-option {
+  box-shadow: 0 0 0 1px #dee2e6;
+  box-sizing: border-box; 
+  transition: 0.13s ease;
+
 }
-.carat-name{
+
+.carat-option:hover {
+  box-shadow: none; 
+}
+
+.carat-name {
   display: block;
   background-color: transparent;
-  color: var(--secondery-color);
-  bottom: 3px;
+  color: var(--secondary-color); 
+  bottom: 5px;
 }
 .metal-img {
   height: 28px;
