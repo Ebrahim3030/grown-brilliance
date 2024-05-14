@@ -31,7 +31,7 @@ async function setupViewer() {
 
   viewer.renderer.refreshPipeline()
 
-  await viewer.load("assets/GF_Image.vjson")
+  await viewer.load("assets/GF_settings.vjson")
 
 }
 

@@ -60,7 +60,8 @@ window.categoryInstances = [];
     
     window.webgiViewer.enabled = false;
     window.selected.style = {...window.selected.style , model : await loadMpdel(data.type[0].style[0].model_link)}
-    window.selected.shape = {...window.selected.shape , model : await loadMpdel(data.shape[0].model_link)}
+    window.selected.shape = {...window.selected.shape , model : await loadMpdel(data.shape[0].model_link)};
+    // window.webgiViewer.scene.modelRoot.scale.setScalar(0.1)
     diamondMaterialConfiguration(window.selected.shape.model)
     
     applyMaterial("Metal 01", getMaterialUrl(window.selected.metal.color));
