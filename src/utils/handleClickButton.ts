@@ -8,6 +8,8 @@ import {
 import { Category } from "../components/Category";
 import datas from "../updated-data.json";
 import { now } from "webgi";
+import { diamondMaterialConfiguration } from "./handleDiamondConfiguration";
+
 
 let lastStyleTime = 0;
 let currentStyle: any = datas.type[0].style[0];
@@ -42,14 +44,16 @@ export async function styleButtonClicked(data: any) {
   updateHead(window.selected.shape.model);
   applyMaterial("Metal 02", getMaterialUrl(window.selected.metal.color));
   applyMaterial("Metal 01", getMaterialUrl(window.selected.metal.color));
-  applyMaterial(
-    "/Silver-f0e1bef8-7480-40bb-a4aa-0a15c0518902",
-    "/metal/diamond-white-1.dmat"
-  );
-  applyMaterial("WhiteMetal", "/metal/diamond-white-1.dmat");
-  applyMaterial("Gem 03", "/metal/diamond-white-1.dmat");
-  applyMaterial("Gem 01", "/metal/diamond-white-1.dmat");
-  applyMaterial("Gem 02", "/metal/diamond-white-1.dmat");
+  // applyMaterial(
+  //   "/Silver-f0e1bef8-7480-40bb-a4aa-0a15c0518902",
+  //   "/metal/diamond-white-1.dmat"
+  // );
+  // applyMaterial("WhiteMetal", "/metal/diamond-white-1.dmat");
+  // applyMaterial("Gem 03", "/metal/diamond-white-1.dmat");
+  // applyMaterial("Gem 01", "/metal/diamond-white-1.dmat");
+  // applyMaterial("Gem 02", "/metal/diamond-white-1.dmat");
+  diamondMaterialConfiguration(window.selected.style.model)
+
 }
 
 
@@ -96,9 +100,9 @@ export async function shapeButtonClicked(button: any, data: any) {
 
   applyMaterial("Metal 01", getMaterialUrl(window.selected.metal.color));
   applyMaterial("Metal 02", getMaterialUrl(window.selected.metal.color));
-  applyMaterial("Gem 01", "/metal/diamond-white-1.dmat");
-  applyMaterial("Gem 02", "/metal/diamond-white-1.dmat");
-
+  // applyMaterial("Gem 01", "/assets/diamond-material.dmat");
+  // applyMaterial("Gem 02", "/assets/diamond-material.dmat");
+  diamondMaterialConfiguration(window.selected.shape.model)
   updateHead(window.selected.shape.model);
 }
 
@@ -147,8 +151,9 @@ export async function settingButtonClicked(data: any) {
 
   applyMaterial("Metal 01", getMaterialUrl(window.selected.metal.color));
   applyMaterial("Metal 02", getMaterialUrl(window.selected.metal.color));
-  applyMaterial("Gem 01", "/metal/diamond-white-1.dmat");
-  applyMaterial("Gem 02", "/metal/diamond-white-1.dmat");
+  // applyMaterial("Gem 01", "/metal/diamond-white-1.dmat");
+  // applyMaterial("Gem 02", "/metal/diamond-white-1.dmat");
+  diamondMaterialConfiguration(window.selected.setting.model)
 
   updateHead(window.selected.setting.model);
 }

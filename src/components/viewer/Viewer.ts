@@ -11,6 +11,7 @@ import {
   // Color, // Import THREE.js internals
   // Texture, // Import THREE.js internals
 } from "webgi";
+import { updateScrollButtonVisibility } from "../../utils/handleWindowResizing";
 
 // import "./styles.css";
 
@@ -20,6 +21,7 @@ async function setupViewer() {
     canvas: document.getElementById("webgi-canvas") as HTMLCanvasElement,
   });
   window.webgiViewer = viewer;
+  document.getElementById('loading-overlay')!.style.display = 'flex'; // Show loading overlay
 
 
   await addBasePlugins(viewer); 
@@ -30,16 +32,19 @@ async function setupViewer() {
   viewer.renderer.refreshPipeline()
 
   await viewer.load("assets/GF_Image.vjson")
-  // viewer.setEnvironmentMap("/assets/env-gem-1.hdr");
-
 
 }
+
 export async function loadMpdel(model: string) {
   return await window.webgiViewer.load(model, {
     autoCenter: false,
     autoScale: false,
+  }).finally(()=>{
+    document.getElementById('loading-overlay')!.style.display = 'none';
   });
+  
 }
+
 // window.webgiViewer.scene.modelRoot.scale.set(0.1,0.1,0.1)
 export async function applyMaterial(name: string, materialURL: string) {
   let sourceMaterial = (

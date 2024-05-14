@@ -1,13 +1,13 @@
 {
   "metadata": {
-    "version": 4.5,
+    "version": 4.6,
     "type": "Material",
     "generator": "Material.toJSON"
   },
-  "uuid": "b4fd4531-29f9-4c17-a8e2-ed32e5fa2957",
+  "uuid": "19e748ba-1e58-4147-b6f6-3be637a487bd",
   "type": "MeshStandardMaterial2",
-  "name": "Metal",
-  "color": 13863755,
+  "name": "Metal 01",
+  "color": 15452797,
   "roughness": 0,
   "metalness": 1,
   "sheen": 0,
@@ -24,10 +24,13 @@
     100,
     400
   ],
+  "anisotropy": 0,
+  "anisotropyRotation": 0,
   "envMapIntensity": 1,
-  "reflectivity": 0.5,
+  "reflectivity": 0.49999999999999983,
   "transmission": 0,
   "thickness": 0,
+  "attenuationDistance": 0,
   "attenuationColor": 16777215,
   "side": 2,
   "depthFunc": 3,
@@ -42,8 +45,16 @@
   "stencilFail": 7680,
   "stencilZFail": 7680,
   "stencilZPass": 7680,
+  "fog": false,
   "userData": {
-    "uuid": "b4fd4531-29f9-4c17-a8e2-ed32e5fa2957"
+    "gltfExtensions": {},
+    "rootPath": "metal/gold-yellow-750.pmat",
+    "cloneId": "0_1_1_2_1_1_2_1_1_1_1",
+    "cloneCount": 0,
+    "Bloom": {
+      "enable": false
+    },
+    "uuid": "19e748ba-1e58-4147-b6f6-3be637a487bd"
   },
   "textures": [],
   "images": []

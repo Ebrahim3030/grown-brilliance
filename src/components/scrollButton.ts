@@ -13,11 +13,12 @@ export class ScrollButton {
     let arrowImg = document.createElement("img");
     arrowImg.src = direction == -1 ? "/images/left-arrow.png" : "/images/right-arrow.png"; 
     scrollButton.appendChild(arrowImg);
+   
     scrollButton.addEventListener("click", () => {
       const a=target.children as any;
       // console.log(a[0].getBoundingClientRect().width)
 
-      
+
       //adding the 1rem gap to the option total length
         this.handleScroll(a[0].getBoundingClientRect().width + 16)
     });

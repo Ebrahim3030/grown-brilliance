@@ -1,11 +1,11 @@
 export function getMaterialUrl(name: string) {
     switch (name) {
       case "White Gold":
-        return "/metal/white.pmat";
+        return "/metal/White.pmat";
       case "Yellow Gold":
-        return "/metal/yellow.pmat";
+        return "/metal/Yellow.pmat";
       case "Rose Gold":
-        return "/metal/rose.pmat";
+        return "/metal/Rose.pmat";
     }
   
     return "";
