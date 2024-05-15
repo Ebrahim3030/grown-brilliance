@@ -35,7 +35,7 @@ async function setupViewer() {
   viewer.renderer.refreshPipeline()
   viewer.scene.modelRoot.scale.setScalar(rootScale)
 
-  await viewer.load("./public/assets/GF_settings1.vjson")
+  await viewer.load("/assets/GF_settings1.vjson")
 
 }
 
