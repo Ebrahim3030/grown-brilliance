@@ -7,6 +7,8 @@ import {
 
   LoadingScreenPlugin,
   CameraUiPlugin,
+  Box3B,
+  Vector3,
 
   // Color, // Import THREE.js internals
   // Texture, // Import THREE.js internals
@@ -14,6 +16,7 @@ import {
 import { updateScrollButtonVisibility } from "../../utils/handleWindowResizing";
 
 // import "./styles.css";
+const rootScale = 0.1
 
 async function setupViewer() {
   // Initialize the viewer
@@ -30,12 +33,13 @@ async function setupViewer() {
   await viewer.addPlugin(CameraUiPlugin)
 
   viewer.renderer.refreshPipeline()
+  viewer.scene.modelRoot.scale.setScalar(rootScale)
 
-  await viewer.load("assets/GF_settings.vjson")
+  await viewer.load("./public/assets/GF_settings1.vjson")
 
 }
 
-export async function loadMpdel(model: string) {
+export async function loadModel(model: string) {
   return await window.webgiViewer.load(model, {
     autoCenter: false,
     autoScale: false,
@@ -80,31 +84,24 @@ export async function applyMaterial(name: string, materialURL: string) {
 
 export function updateHead(head:any) {
   
-  const rootScaleFactor = 1;
-  let viewer = window.webgiViewer;
-  const metalHeadInsert = getObjectByMaterialName("ShankBase");
+  const metalHeadInsert: any = getObjectByMaterialName("ShankBase");
   if (!metalHeadInsert) {
-    console.log("not found");
+    console.log("ShankBase not found");
     return;
   }
 
-  
+  const bounds = new Box3B()
+  const centre = new Vector3()
+  bounds.setFromObject(metalHeadInsert).getCenter(centre)
+
+  centre.x /= rootScale
+  centre.y /= rootScale
+  centre.z /= rootScale
+
   const metalHead = head._modelObject
-  if(!metalHead){
-    
-  }
-
-  const bounds = viewer.scene.getBounds(false, true); 
-
-  const height =
-  bounds.setFromObject(metalHead).getSize(bounds.min.clone()).y /
-    rootScaleFactor;
-  bounds
-  .setFromObject(metalHeadInsert)
-  .getCenter(metalHead!.position)
-  // .multiplyScalar(1 / rootScaleFactor);
-  // metalHead.position.y += height / 2;
+  metalHead!.position.copy(centre)
 }
+
 function getObjectByMaterialName(name: string) {
   let viewer = window.webgiViewer;
   let result;

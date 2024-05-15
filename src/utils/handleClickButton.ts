@@ -2,7 +2,7 @@ import { handleTotalPrice } from "./handleTotalPrice";
 import { getMaterialUrl } from "../components/viewer/Shared";
 import {
   applyMaterial,
-  loadMpdel,
+  loadModel,
   updateHead,
 } from "../components/viewer/Viewer";
 import { Category } from "../components/Category";
@@ -26,7 +26,7 @@ export async function styleButtonClicked(data: any) {
   const time = now();
   lastStyleTime = time;
 
-  const model = await loadMpdel(data.model_link);
+  const model = await loadModel(data.model_link);
   if (lastStyleTime !== time) {
     if (model && model._modelObject) {
       model._modelObject.removeFromParent();
@@ -83,7 +83,7 @@ export async function shapeButtonClicked(button: any, data: any) {
   if (window.selected.setting.model) {
     window.selected.setting.model._modelObject.removeFromParent();
   }
-  const model = await loadMpdel(data.model_link);
+  const model = await loadModel(data.model_link);
   if (lastShapeTime !== time) {
     if (model && model._modelObject) {
       model._modelObject.removeFromParent();
@@ -131,7 +131,7 @@ export async function settingButtonClicked(data: any) {
   if (window.selected.shape.model) {
     window.selected.shape.model._modelObject.removeFromParent();
   }
-  const model = await loadMpdel(data.model_link);
+  const model = await loadModel(data.model_link);
   if (lastSettingTime !== time) {
     if (model && model._modelObject) {
       model._modelObject.removeFromParent();

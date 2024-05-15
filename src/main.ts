@@ -1,5 +1,5 @@
 import {ViewerApp } from "webgi";
-import { applyMaterial, loadMpdel, setupViewer, updateHead } from "./components/viewer/Viewer";
+import { applyMaterial, loadModel, setupViewer, updateHead } from "./components/viewer/Viewer";
 import data from './updated-data.json';
 import { handleTotalPrice } from "./utils/handleTotalPrice";
 import { getMaterialUrl } from "./components/viewer/Shared";
@@ -59,9 +59,9 @@ window.categoryInstances = [];
     await setupViewer();
     
     window.webgiViewer.enabled = false;
-    window.selected.style = {...window.selected.style , model : await loadMpdel(data.type[0].style[0].model_link)}
-    window.selected.shape = {...window.selected.shape , model : await loadMpdel(data.shape[0].model_link)};
-    // window.webgiViewer.scene.modelRoot.scale.setScalar(0.1)
+
+    window.selected.style = {...window.selected.style , model : await loadModel(data.type[0].style[0].model_link)}
+    window.selected.shape = {...window.selected.shape , model : await loadModel(data.shape[0].model_link)};
     diamondMaterialConfiguration(window.selected.shape.model)
     
     applyMaterial("Metal 01", getMaterialUrl(window.selected.metal.color));
@@ -69,6 +69,8 @@ window.categoryInstances = [];
     
     
     updateHead(window.selected.shape.model);
+    // window.webgiViewer.scene.modelRoot.scale.setScalar(0.1)
+
     window.webgiViewer.enabled = true; 
     
 })();
