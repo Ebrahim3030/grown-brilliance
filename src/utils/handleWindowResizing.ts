@@ -16,7 +16,7 @@ export function updateContainerDimensions(){
 
 
 
-//A function handling hiding scroll button if not needed 
+
 export async function updateScrollButtonVisibility() {
     const shapeScrollButton = document.getElementById("shape");
     const leftScroll = shapeScrollButton!.querySelector(".scroll-left-button") as HTMLElement;
@@ -57,9 +57,9 @@ export async function updateScrollButtonVisibility() {
             totalWidth += child.getBoundingClientRect().width + 16;  // Include margin
         });
         const containerWidth = document.querySelector(".ring-customization")!.getBoundingClientRect().width;
-        if (totalWidth >= containerWidth * (80 / 100)) {
-            leftScroll.style.display = "block";
-            rightScroll.style.display = "block";
+        if (totalWidth >= containerWidth * (80 / 100) && window.innerWidth>=450 ) {
+            leftScroll.style.display = "flex";
+            rightScroll.style.display = "flex";
         } else {
             leftScroll.style.display = "none";
             rightScroll.style.display = "none";

@@ -8,10 +8,8 @@
   overflow-y: hidden;
   flex-wrap: nowrap;
   position: relative;
-  padding-top: 30px;
-  padding-bottom: 2px;
-  padding-left: 25px;
-  padding-right: 25px;
+  padding: 35px 25px 0 25px;
+
 }
 
 

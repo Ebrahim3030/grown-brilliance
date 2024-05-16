@@ -23,7 +23,7 @@
 
 .button {
   opacity: 0;
-  border: 1px solid transparent;
+  border: 2px solid transparent;
   animation: fadeInUp 1s ease-out forwards;
   animation-delay: 0.5s;
   cursor: pointer;
@@ -43,31 +43,45 @@
 }
 
 .selected-button {
-  transition-duration: 0.13s;
+  transition-duration: 0.2s;
   border: 2px solid var(--border-color) !important;
-
 }
 
 .img {
   height: 35px;
   width: 35px;
 }
+
 .name {
   color: var(--background);
   font-family: var(--font-family);
   position: absolute;
-  bottom: 40px;
+  bottom: 45px;
   background-color: black;
   padding: 5px 5px;
   border-radius: 7px;
   white-space: nowrap;
   display: none;
+  text-align: center;
 }
+
+.name::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: black transparent transparent transparent;
+}
+
 .button:hover .name {
   display: flex;
   justify-content: center;
   align-items: center;
 }
+
 
 /* .type-option {
   border: none;
@@ -123,18 +137,17 @@
   border-radius: 1.5rem;
 }
 .style-name {
-bottom: 46px;
+bottom: 50px;
 
 }
+
 .carat-option {
-  box-shadow: 0 0 0 1px #dee2e6;
-  box-sizing: border-box; 
-  transition: 0.13s ease;
+border: solid 2px #dee2e6;
 
 }
 
 .carat-option:hover {
-  box-shadow: none; 
+  border: solid 2px white; 
 }
 
 .carat-name {
@@ -143,6 +156,11 @@ bottom: 46px;
   color: var(--secondary-color); 
   bottom: 5px;
 }
+
+.carat-name::after {
+  border-style: none;
+}
+
 .metal-img {
   height: 28px;
   width: 28px;
