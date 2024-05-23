@@ -1,94 +1,36 @@
 import "./button.css";
-import {
-  caratButtonClicked,
-  metalButtonClicked,
-  settingButtonClicked,
-  shapeButtonClicked,
-  styleButtonClicked,
-  // typeButtonClicked,
-} from "../utils/handleClickButton";
-import { refreshCategories } from "../main";
+import { diamondMaterialConfiguration, getMaterialUrl } from "../viewer/Shared";
+import { applyMaterial, loadModel, updateHead } from "../viewer/Viewer";
+import { Category } from "../components/Category";
+import data from "../updated-data.json";
+import { now } from "webgi";
+import { refreshCategories } from "../utils/utulitiesFunctions";
+
+let currentStyle: any = data.type[0].style[0];
+let lastStyleTime = 0;
+
+let currentShape: any = data.shape[0];
+let lastShapeTime = 0;
+
+let currentSetting: any = data.setting[0];
+let lastSettingTime = 0;
+
+let time = now();
 
 export class Button {
   data;
   category;
   buttonDOM;
   inco;
-  constructor(data: any, category: string, incompatiblity: any) {
-      this.inco = incompatiblity;
+
+  constructor(data: any, category: string, incompatibility: any) {
+    this.inco = incompatibility;
     this.data = data;
     this.category = category;
     this.buttonDOM = this.createButton();
     this.addButtonToDOM();
-    this.update()
-  }
-  update() {
-    //@ts-ignore
-    if (this.isSelected()) {
-        // if (this.buttonDOM.classList.contains("type-option")) {
-        //   this.buttonDOM.classList.add("selected-type-option");
-        //   this.buttonDOM.querySelector(".type-name")!.classList.add("selected-type-name");
-        // } else {
-            this.buttonDOM.classList.add("selected-button")
-        // }
-      } else {
-        // if (this.buttonDOM.classList.contains("type-option")) {
-        //   this.buttonDOM.classList.remove("selected-type-option");
-        //   this.buttonDOM.querySelector(".type-name")!.classList.remove("selected-type-name");
-        // } else {
-            this.buttonDOM.classList.remove("selected-button")
-        // }
-      }
-
-  
-
-    if (this.isIncompatible()) {
-      this.buttonDOM.classList.remove("activate-button");
-      this.buttonDOM.classList.add("deactivate-button");
-    } else {
-      this.buttonDOM.classList.add("activate-button");
-      this.buttonDOM.classList.remove("deactivate-button");
-    }
-  }
-  exit(){
-    this.buttonDOM.style.animation="fadeOut 0.5s "
-    this.buttonDOM.addEventListener("animationend",()=>{
-        
-        this.buttonDOM.remove()
-    })
-  }
-  isIncompatible() {
-    let result = false;
-
-    if (!this.inco) return false;
-
-    Object.entries(window.selected).forEach(([key, value]) => {
-      if (result) return;
-
-      let a: any[] = this.inco[key as keyof typeof this.inco];
-
-      if (a) {
-        result = a.includes((value as any).name);
-        if (result) return;
-      }
-
-      let b = (value as any).inco;
-      if (b) {
-        if (b[this.category]) {
-          result = b[this.category].includes(this.data.name);
-        }
-      }
-    });
-    return result;
-  }
-
-  isSelected() {
-    //@ts-ignore
-    let currentSelected = window.selected[this.category]?.id;
-    if (!currentSelected) {
-      return;
-    }
-    return currentSelected === this.data.id;
+    this.updateSelectedButtonStyleAndIncompatibility();
+    this.updatePrice();
   }
 
   createButton() {
@@ -134,32 +76,197 @@ export class Button {
     }
   }
 
-  handleClick() {
+  isSelected() {
     //@ts-ignore
-    window.selected[this.category] = {...window.selected[this.category],...this.data,inco: this.inco};
+    let currentSelected = window.selected[this.category]?.id;
+    if (!currentSelected) {
+      return;
+    }
+    return currentSelected === this.data.id;
+  }
+  isIncompatible() {
+    let result = false;
+
+    if (!this.inco) return false;
+
+    Object.entries(window.selected).forEach(([key, value]) => {
+      if (result) return;
+
+      let a: any[] = this.inco[key as keyof typeof this.inco];
+
+      if (a) {
+        result = a.includes((value as any).name);
+        if (result) return;
+      }
+
+      let b = (value as any).inco;
+      if (b) {
+        if (b[this.category]) {
+          result = b[this.category].includes(this.data.name);
+        }
+      }
+    });
+    return result;
+  }
+
+  updateSelectedButtonStyleAndIncompatibility() {
+    if (this.isSelected()) {
+      this.buttonDOM.classList.add("selected-button");
+    } else {
+      this.buttonDOM.classList.remove("selected-button");
+    }
+
+    if (this.isIncompatible()) {
+      this.buttonDOM.classList.remove("activate-button");
+      this.buttonDOM.classList.add("deactivate-button");
+    } else {
+      this.buttonDOM.classList.add("activate-button");
+      this.buttonDOM.classList.remove("deactivate-button");
+    }
+  }
+
+  updatePrice() {
+    let total =
+      window.selected.style.price +
+      window.selected.carat.price +
+      window.selected.setting.price +
+      window.selected.metal.price;
+    const formattedTotal = total.toLocaleString();
+    document.getElementById("total")!.innerHTML = ` $${formattedTotal} `;
+  }
+
+  exit() {
+    this.buttonDOM.style.animation = "fadeOut 0.5s ";
+    this.buttonDOM.addEventListener("animationend", () => {
+      this.buttonDOM.remove();
+    });
+  }
+
+  async handleClick() {
+    //@ts-ignore
+    window.selected[this.category] = {...window.selected[this.category],...this.data,inco: this.inco,};
     refreshCategories();
 
-    switch (this.category) {
-      // case "type":
-      //   typeButtonClicked(this.data);
-      //   break;
-      case "style":
-        styleButtonClicked(this.data);
-        break;
-      case "shape":
-        shapeButtonClicked(this.buttonDOM, this.data);
-        break;
-      case "setting":
-        settingButtonClicked(this.data);
-        break;
-      case "carat":
-        caratButtonClicked(this.data);
-        break;
-      case "metal":
-        metalButtonClicked(this.data);
-        break;
-      default:
-        break;
+    if (
+      this.category === "style" ||
+      this.category === "shape" ||
+      this.category === "setting"
+    ) {
+      await this.updateModel();
     }
+
+    if (this.category === "metal") {
+      window.selected.metal.color = this.data.color;
+      applyMaterial("Metal 01", getMaterialUrl(window.selected.metal.color));
+      applyMaterial("Metal 02", getMaterialUrl(window.selected.metal.color));
+    }
+
+    this.updatePrice();
+  }
+
+  async updateModel() {
+    const time = now();
+    if (this.category === "style") {
+      if (currentStyle === this.data) {
+        return;
+      }
+      currentStyle = this.data;
+
+      lastStyleTime = time;
+      window.selected.style.price = this.data.price;
+      const model = await loadModel(this.data.model_link);
+      if (lastStyleTime !== time) {
+        if (model && model._modelObject) {
+          model._modelObject.removeFromParent();
+        }
+        return;
+      }
+      if (!model) {
+        return;
+      }
+
+      if (
+        window.selected.style.model &&
+        window.selected.style.model._modelObject
+      ) {
+        window.selected.style.model._modelObject.removeFromParent();
+      }
+      window.selected.style.model = model;
+      updateHead(window.selected.shape.model);
+    } else if (this.category === "shape") {
+      const settingCategory = window.categoryInstances.find(
+        (c) => c.category == "setting"
+      );
+      settingCategory?.buttons.forEach((button) => button.exit());
+      window.categoryInstances = window.categoryInstances.filter(
+        (c) => c.category !== "setting"
+      );
+      window.categoryInstances.push(
+        new Category(data.setting, "setting", false, true)
+      );
+
+      if (currentShape === this.data) {
+        return;
+      }
+      currentShape = this.data;
+
+      lastShapeTime = time;
+      if (window.selected.setting.model) {
+        window.selected.setting.model._modelObject.removeFromParent();
+      }
+      const model = await loadModel(this.data.model_link);
+      if (lastShapeTime !== time) {
+        if (model && model._modelObject) {
+          model._modelObject.removeFromParent();
+        }
+        return;
+      }
+      if (!model) {
+        return;
+      }
+      if (
+        window.selected.shape.model &&
+        window.selected.shape.model._modelObject
+      ) {
+        window.selected.shape.model._modelObject.removeFromParent();
+      }
+      window.selected.shape.model = model;
+      updateHead(window.selected.shape.model);
+    } else if (this.category === "setting") {
+      if (currentSetting === this.data) {
+        return;
+      }
+
+      currentSetting = this.data;
+
+      lastSettingTime = time;
+
+      if (window.selected.shape.model) {
+        window.selected.shape.model._modelObject.removeFromParent();
+      }
+      const model = await loadModel(this.data.model_link);
+      if (lastSettingTime !== time) {
+        if (model && model._modelObject) {
+          model._modelObject.removeFromParent();
+        }
+        return;
+      }
+      if (!model) {
+        return;
+      }
+      if (
+        window.selected.setting.model &&
+        window.selected.setting.model._modelObject
+      ) {
+        window.selected.setting.model._modelObject.removeFromParent();
+      }
+      window.selected.setting.model = model;
+      updateHead(window.selected.setting.model);
+    }
+
+    applyMaterial("Metal 01", getMaterialUrl(window.selected.metal.color));
+    applyMaterial("Metal 02", getMaterialUrl(window.selected.metal.color));
+    //@ts-ignore
+    diamondMaterialConfiguration(window.selected[this.category].model);
   }
 }

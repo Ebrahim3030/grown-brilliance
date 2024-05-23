@@ -13,9 +13,8 @@ import {
   // Color, // Import THREE.js internals
   // Texture, // Import THREE.js internals
 } from "webgi";
-import { updateScrollButtonVisibility } from "../../utils/handleWindowResizing";
 
-// import "./styles.css";
+
 const rootScale = 0.1
 
 async function setupViewer() {

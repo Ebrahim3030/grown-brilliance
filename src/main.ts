@@ -1,12 +1,12 @@
 import {ViewerApp } from "webgi";
-import { applyMaterial, loadModel, setupViewer, updateHead } from "./components/viewer/Viewer";
+import { applyMaterial, loadModel, setupViewer, updateHead } from "./viewer/Viewer";
 import data from './updated-data.json';
-import { handleTotalPrice } from "./utils/handleTotalPrice";
-import { getMaterialUrl } from "./components/viewer/Shared";
+import { diamondMaterialConfiguration, getMaterialUrl } from "./viewer/Shared";
 import { Category } from "./components/Category";
 import { Carat, Metal, Setting, Shape, Style, Type } from "./api";
-import { updateContainerDimensions, updateScrollButtonVisibility} from "./utils/handleWindowResizing";
-import { diamondMaterialConfiguration } from "./utils/handleDiamondConfiguration";
+import { updateContainerDimensions } from "./utils/utulitiesFunctions";
+
+
 
 declare global {
     interface Window {
@@ -55,7 +55,8 @@ window.categoryInstances = [];
 
     document.getElementById("ring-customization")!.style.visibility = "visible";
 
-    handleTotalPrice();
+
+    
     await setupViewer();
     
     window.webgiViewer.enabled = false;
@@ -69,21 +70,15 @@ window.categoryInstances = [];
     
     
     updateHead(window.selected.shape.model);
-    // window.webgiViewer.scene.modelRoot.scale.setScalar(0.1)
-
     window.webgiViewer.enabled = true; 
     
 })();
 
-export function refreshCategories() {
-    window.categoryInstances.forEach((c) => {
-        c.update();
-    });
-}
 
 
 updateContainerDimensions()
-updateScrollButtonVisibility();
+window.addEventListener('resize', updateContainerDimensions);
+
 
 
 

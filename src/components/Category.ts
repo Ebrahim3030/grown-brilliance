@@ -4,7 +4,9 @@ import { Button } from "./Button";
 import incompaltibilityData from "../incompatibility.json";
 import { ScrollButton } from "./scrollButton";
 import { timeout } from "webgi";
-import { refreshCategories } from "../main";
+import { refreshCategories } from "../utils/utulitiesFunctions";
+
+
 
 
 export class Category {
@@ -32,14 +34,14 @@ export class Category {
       new ScrollButton(categoryDiv, 1);
     }
 
-    this.update();
   }
   
   update() {
     this.buttons.forEach((button) => {
-      button.update();
+      button.updateSelectedButtonStyleAndIncompatibility();
     });
   }
+
   async renderButtons() {
     const categoryDiv = document.getElementById(this.category + "-div");
     if (!categoryDiv) return;
@@ -57,11 +59,10 @@ export class Category {
       button.addButtonToDOM();
       this.buttons.push(button);
       await timeout(70);
-
     }
+    
     if(this.selectFirst){
-
-       //@ts-ignore
+            //@ts-ignore
       window.selected[this.category].inco = this.buttons[0].inco;
     
       refreshCategories()
