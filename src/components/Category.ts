@@ -6,25 +6,22 @@ import { ScrollButton } from "./scrollButton";
 import { timeout } from "webgi";
 import { refreshCategories } from "../utils/utulitiesFunctions";
 
-
-
-
 export class Category {
   data;
   category;
   buttons: Button[];
-  selectFirst:boolean;
+  selectFirst: boolean;
 
   constructor(
     data: Type[] | Style[] | Shape[] | Setting[] | Carat[] | Metal[],
     category: string,
     allowScroll?: boolean,
-    selectFirst?:boolean
-    ) {
+    selectFirst?: boolean
+  ) {
     this.data = data;
     this.category = category;
     this.buttons = [];
-    this.selectFirst=selectFirst ?? false
+    this.selectFirst = selectFirst ?? false;
 
     this.renderButtons();
 
@@ -33,9 +30,8 @@ export class Category {
       new ScrollButton(categoryDiv, -1);
       new ScrollButton(categoryDiv, 1);
     }
-
   }
-  
+
   update() {
     this.buttons.forEach((button) => {
       button.updateSelectedButtonStyleAndIncompatibility();
@@ -46,7 +42,7 @@ export class Category {
     const categoryDiv = document.getElementById(this.category + "-div");
     if (!categoryDiv) return;
     let btnInco: any;
-    
+
     for (let element of this.data) {
       if (
         incompaltibilityData[this.category as keyof typeof incompaltibilityData]
@@ -60,14 +56,12 @@ export class Category {
       this.buttons.push(button);
       await timeout(70);
     }
-    
-    if(this.selectFirst){
-            //@ts-ignore
+
+    if (this.selectFirst) {
+      //@ts-ignore
       window.selected[this.category].inco = this.buttons[0].inco;
-    
-      refreshCategories()
-    
-    
+
+      refreshCategories();
     }
   }
 }
