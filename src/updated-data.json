@@ -7,142 +7,107 @@
           {
             "id": 2,
             "name": "Traditional Solitaire",
-            "image": "./images/Shanks/design.png",
+            "image": "./images/icons/shanks/GF-Config-Shank-01 ShankBase - Render3D.png",
             "price": 235,
-            "model_link": "Models/Shanks/GF-Config-Shank-01 ShankBase - Render.3dm"
+            "model_link": "models/shanks/S1227-Shank-01 ShankBase - Render.glb"
           },
           {
             "id": 3,
             "name": "Split shank",
-            "image": "./images/Shanks/design.png",
+            "image": "./images/icons/shanks/GF-Config-Shank-02 ShankBase - Render3D.png",
             "price": 856,
-            "model_link": "Models/Shanks/GF-Config-Shank-02 ShankBase - Render.3dm"
+            "model_link": "models/shanks/S1228-Shank-02 ShankBase - Render.glb"
           },
           {
             "id": 4,
             "name": "Double Twist",
-            "image": "./images/Shanks/design.png",
+            "image": "./images/icons/shanks/GF-Config-Shank-03 ShankBase - Render3D.png",
             "price": 3463,
-            "model_link": "Models/Shanks/GF-Config-Shank-03 ShankBase - Render.3dm"
+            "model_link": "models/shanks/S1229-Shank-03 ShankBase - Render.glb"
           },
           {
             "id": 5,
             "name": "Split shank",
-            "image": "./images/Shanks/design.png",
+            "image": "./images/icons/shanks/GF-Config-Shank-04 ShankBase - Render3D.png",
             "price": 6798,
-            "model_link": "Models/Shanks/GF-Config-Shank-04 ShankBase - Render.3dm"
+            "model_link": "models/shanks/S1230-Shank-04 ShankBase - Render.glb"
           },
           {
             "id": 6,
             "name": "Traditional Solitaire",
-            "image": "./images/Shanks/design.png",
+            "image": "./images/icons/shanks/GF-Config-Shank-05 ShankBase - Render3D.png",
             "price": 374,
-            "model_link": "Models/Shanks/GF-Config-Shank-05 ShankBase - Render.3dm"
+            "model_link": "models/shanks/S1231-Shank-05 ShankBase - Render.glb"
           },
           {
             "id": 7,
             "name": "Double Twist",
-            "image": "./images/Shanks/design.png",
+            "image": "./images/icons/shanks/GF-Config-Shank-06 ShankBase - Render3D.png",
             "price": 374,
-            "model_link": "Models/Shanks/GF-Config-Shank-06 ShankBase - Render.3dm"
+            "model_link": "models/shanks/S1232-Shank-06 ShankBase - Render.glb"
           },
           {
             "id": 8,
             "name": "Split shank",
-            "image": "./images/Shanks/design.png",
+            "image": "./images/icons/shanks/GF-Config-Shank-07 ShankBase - Render3D.png",
             "price": 374,
-            "model_link": "Models/Shanks/GF-Config-Shank-07 ShankBase - Render.3dm"
+            "model_link": "models/shanks/S1233-Shank-07 ShankBase - Render.glb"
           },
           {
             "id": 9,
             "name": "Traditional Solitaire",
-            "image": "./images/Shanks/design.png",
+            "image": "./images/icons/shanks/GF-Config-Shank-08 ShankBase - Render3D.png",
             "price": 374,
-            "model_link": "Models/Shanks/GF-Config-Shank-08 ShankBase - Render.3dm"
+            "model_link": "models/shanks/S1234-Shank-08 ShankBase - Render.glb"
           },
           {
             "id": 11,
             "name": "Split shank",
-            "image": "./images/Shanks/design.png",
+            "image": "./images/icons/shanks/GF-Config-Shank-09 ShankBase - Render3D.png",
             "price": 236,
-            "model_link": "Models/Shanks/GF-Config-Shank-09 ShankBase - Render.3dm"
+            "model_link": "models/shanks/S1235-Shank-09 ShankBase - Render.glb"
           },
           {
             "id": 12,
             "name": "Double Twist",
-            "image": "./images/Shanks/design.png",
+            "image": "./images/icons/shanks/GF-Config-Shank-10 ShankBase - Render3D.png",
             "price": 568,
-            "model_link": "Models/Shanks/GF-Config-Shank-10 ShankBase - Render.3dm"
+            "model_link": "models/shanks/S1236-Shank-10 ShankBase - Render.glb"
           },
           {
             "id": 13,
             "name": "Twist",
-            "image": "./images/Shanks/design.png",
+            "image": "./images/icons/shanks/GF-Config-Shank-11 ShankBase - Render3D.png",
             "price": 236,
-            "model_link": "Models/Shanks/GF-Config-Shank-11 ShankBase - Render.3dm"
+            "model_link": "models/shanks/S1237-Shank-11 ShankBase - Render.glb"
           },
           {
             "id": 14,
             "name": "Traditional Solitaire",
-            "image": "./images/Shanks/design.png",
+            "image": "./images/icons/shanks/GF-Config-Shank-12 ShankBase - Render3D.png",
             "price": 374,
-            "model_link": "Models/Shanks/GF-Config-Shank-12 ShankBase - Render.3dm"
+            "model_link": "models/shanks/S1238-Shank-12 ShankBase - Render.glb"
           },
           {
             "id": 15,
             "name": "Double Twist",
-            "image": "./images/Shanks/design.png",
+            "image": "./images/icons/shanks/GF-Config-Shank-13 ShankBase - Render3D.png",
             "price": 374,
-            "model_link": "Models/Shanks/GF-Config-Shank-13 ShankBase - Render.3dm"
+            "model_link": "models/shanks/S1239-Shank-13 ShankBase - Render.glb"
           },
           {
             "id": 16,
             "name": "Traditional Solitaire",
-            "image": "./images/Shanks/design.png",
+            "image": "./images/icons/shanks/GF-Config-Shank-14 ShankBase - Render3D.png",
             "price": 374,
-            "model_link": "Models/Shanks/GF-Config-Shank-14 ShankBase - Render.3dm"
+            "model_link": "models/shanks/S1240-Shank-14 ShankBase - Render.glb"
           },
           {
             "id": 17,
             "name": "Double Twist",
-            "image": "./images/Shanks/design.png",
+            "image": "./images/icons/shanks/GF-Config-Shank-15 ShankBase - Render3D.png",
             "price": 374,
-            "model_link": "Models/Shanks/GF-Config-Shank-15 ShankBase - Render.3dm"
-          },
-          {
-            "id": 18,
-            "name": "Double Twist",
-            "image": "./images/Shanks/design.png",
-            "price": 374,
-            "model_link": "Models/Shanks/GF-Config-Shank-16 ShankBase - Render.3dm"
-          },
-          {
-            "id": 19,
-            "name": "Split shank",
-            "image": "./images/Shanks/design.png",
-            "price": 374,
-            "model_link": "Models/Shanks/GF-Config-Shank-17 ShankBase - Render.3dm"
-          },
-          {
-            "id": 20,
-            "name": "Double Twist",
-            "image": "./images/Shanks/design.png",
-            "price": 374,
-            "model_link": "Models/Shanks/GF-Config-Shank-18 ShankBase - Render.3dm"
-          },
-          {
-            "id": 21,
-            "name": "Traditional Solitaire",
-            "image": "./images/Shanks/design.png",
-            "price": 374,
-            "model_link": "Models/Shanks/GF-Config-Shank-19 ShankBase - Render.3dm"
-          },
-          {
-            "id": 22,
-            "name": "Double Twist",
-            "image": "./images/Shanks/design.png",
-            "price": 374,
-            "model_link": "Models/Shanks/GF-Config-Shank-20 ShankBase - Render.3dm"
+            "model_link": "models/shanks/S1241-Shank-15 ShankBase - Render.glb"
           }
         ]
       }
@@ -151,132 +116,313 @@
       {
         "id": 23,
         "name": "Round",
-        "image": "/images/Shapes/round.png",
-        "model_link": "Models/Heads/Head-03/GF-Config-Head-03-RD150 - Render.glb"
+        "image": "/images/icons/shapes/Rd.png"
       },
       {
         "id": 24,
         "name": "Cushion",
-        "image": "/images/Shapes/cushion.png",
-        "model_link": "Models/Heads/Head-03/GF-Config-Head-03-CU150 - Render.glb"
+        "image": "/images/icons/shapes/Cu.png"
       },
       {
-        "id": 56,
+        "id": 58,
         "name": "Long Cushion",
-        "image": "/images/Shapes/princess.png",
-        "model_link": "Models/Heads/Head-03/GF-Config-Head-03-EL CU150 - Render.glb"
+        "image": "/images/icons/shapes/El.png"
       },
       {
         "id": 25,
         "name": "Emerald",
-        "image": "/images/Shapes/emerald.png",
-        "model_link": "Models/Heads/Head-03/GF-Config-Head-03-EM150 - Render.glb"
+        "image": "/images/icons/shapes/Em.png"
       },
       {
         "id": 26,
         "name": "Pear",
-        "image": "/images/Shapes/pear.png",
-        "model_link": "Models/Heads/Head-03/GF-Config-Head-03-PS150 - Render.glb"
+        "image": "/images/icons/shapes/Pr.png"
       },
       {
         "id": 27,
         "name": "Radiant",
-        "image": "/images/Shapes/radiant.png",
-        "model_link": "Models/Heads/Head-03/GF-Config-Head-03-RT150 - Render.glb"
+        "image": "/images/icons/shapes/Rt.png"
       },
       {
         "id": 28,
         "name": "Marquise",
-        "image": "/images/Shapes/marquise.png",
-        "model_link": "Models/Heads/Head-03/GF-Config-Head-03-MQ150 - Render.glb"
+        "image": "/images/icons/shapes/Mq.png"
       },
       {
         "id": 29,
         "name": "Oval",
-        "image": "/images/Shapes/oval.png",
-        "model_link": "Models/Heads/Head-03/GF-Config-Head-03-OV150 - Render.glb"
+        "image": "/images/icons/shapes/Ov.png"
+      },
+      {
+        "id": 30,
+        "name": "Asscher",
+        "image": "/images/icons/shapes/Asc.png"
+      },
+      {
+        "id": 31,
+        "name": "Princess",
+        "image": "/images/icons/shapes/Ps.png"
       }
     ],
     "setting": [
       {
-        "id": 43,
-        "name": "Classic Prong",
+        "id": 42,
+        "name": "Head-01",
         "images": {
-          "Round": "/images/Shapes/round.png",
-          "Oval": "/images/Shapes/oval.png",
-          "Cushion": "/images/Shapes/cushion.png",
-          "Emerald":"/images/Shapes/emerald.png",
-          "Long Cushion": "/images/Shapes/princess.png",
-          "Pear":"/images/Shapes/pear.png",
-          "Radiant":"/images/Shapes/radiant.png",
-          "Marquise":"/images/Shapes/marquise.png"
+          "Round": "/images/icons/heads/GF-Config-Head-01.png",
+          "Oval": "/images/icons/heads/GF-Config-Head-02.png",
+          "Cushion": "/images/icons/heads/GF-Config-Head-03.png",
+          "Emerald":"/images/icons/heads/GF-Config-Head-04.png",
+          "Long Cushion": "/images/icons/heads/GF-Config-Head-05.png",
+          "Pear":"/images/icons/heads/GF-Config-Head-06.png",
+          "Radiant":"/images/icons/heads/GF-Config-Head-07.png",
+          "Marquise":"/images/icons/heads/GF-Config-Head-08.png",
+          "Princess":"/images/icons/heads/GF-Config-Head-08.png",
+          "Asscher":"/images/icons/heads/GF-Config-Head-08.png"
         },
         "price": 144,
-        "model_link": "Models/Heads/Head-01/GF-Config-Head-01-RD150 - Render.glb"
+        "model_links":{
+          "Round": "/models/heads/Head-01/H1217-Head-01-RD150 - Render.glb",
+          "Oval": "/models/heads/Head-01/H1217-Head-01-OV150 - Render.glb",
+          "Cushion": "/models/heads/Head-01/H1217-Head-01-CU150 - Render.glb",
+          "Emerald":"/models/heads/Head-01/H1217-Head-01-EM150 - Render.glb",
+          "Long Cushion": "/models/heads/Head-01/H1217-Head-01-ELCU150 - Render.glb",
+          "Pear":"/models/heads/Head-01/H1217-Head-01-PS150 - Render.glb",
+          "Radiant":"/models/heads/Head-01/H1217-Head-01-RT150 - Render.glb",
+          "Marquise":"/models/heads/Head-01/H1217-Head-01-MQ150 - Render.glb",
+          "Princess":"/models/heads/Head-01/H1217-Head-01-PR150 - Render.glb",
+          "Asscher":"/models/heads/Head-01/H1217-Head-01-AS150 - Render.glb"
+        }
+      },
+      {
+        "id": 43,
+        "name": "Head-02",
+        "images": {
+          "Round": "/images/icons/heads/GF-Config-Head-01.png",
+          "Oval": "/images/icons/heads/GF-Config-Head-02.png",
+          "Cushion": "/images/icons/heads/GF-Config-Head-03.png",
+          "Emerald":"/images/icons/heads/GF-Config-Head-04.png",
+          "Long Cushion": "/images/icons/heads/GF-Config-Head-05.png",
+          "Pear":"/images/icons/heads/GF-Config-Head-06.png",
+          "Radiant":"/images/icons/heads/GF-Config-Head-07.png",
+          "Marquise":"/images/icons/heads/GF-Config-Head-08.png",
+          "Princess":"/images/icons/heads/GF-Config-Head-08.png",
+          "Asscher":"/images/icons/heads/GF-Config-Head-08.png"
+        },
+        "price": 144,
+        "model_links":{
+          "Round": "/models/heads/Head-02/H1218-Head-02-RD150 - Render.glb",
+          "Oval": "/models/heads/Head-02/H1218-Head-02-OV150 - Render.glb",
+          "Cushion": "/models/heads/Head-02/H1218-Head-02-CU150 - Render.glb",
+          "Emerald":"/models/heads/Head-02/H1218-Head-02-EM150 - Render.glb",
+          "Long Cushion": "/models/heads/Head-02/H1218-Head-02-ELCU150 - Render.glb",
+          "Pear":"/models/heads/Head-02/H1218-Head-02-PS150 - Render.glb",
+          "Radiant":"/models/heads/Head-02/H1218-Head-02-RT150 - Render.glb",
+          "Marquise":"/models/heads/Head-02/H1218-Head-02-MQ150 - Render.glb",
+          "Princess":"/models/heads/Head-02/H1218-Head-02-PR150 - Render.glb",
+          "Asscher":"/models/heads/Head-02/H1218-Head-02-AS150 - Render.glb"
+        }
       },
       {
         "id": 44,
-        "name": "Classic 6 Prong",
+        "name": "Head-03",
         "images": {
-          "Round": "/images/Shapes/round.png",
-          "Oval": "/images/Shapes/oval.png",
-          "Cushion": "/images/Shapes/cushion.png",
-          "Emerald":"/images/Shapes/emerald.png",
-          "Long Cushion": "/images/Shapes/princess.png",
-          "Pear":"/images/Shapes/pear.png",
-          "Radiant":"/images/Shapes/radiant.png",
-          "Marquise":"/images/Shapes/marquise.png"
+          "Round": "/images/icons/heads/GF-Config-Head-01.png",
+          "Oval": "/images/icons/heads/GF-Config-Head-02.png",
+          "Cushion": "/images/icons/heads/GF-Config-Head-03.png",
+          "Emerald":"/images/icons/heads/GF-Config-Head-04.png",
+          "Long Cushion": "/images/icons/heads/GF-Config-Head-05.png",
+          "Pear":"/images/icons/heads/GF-Config-Head-06.png",
+          "Radiant":"/images/icons/heads/GF-Config-Head-07.png",
+          "Marquise":"/images/icons/heads/GF-Config-Head-08.png",
+          "Princess":"/images/icons/heads/GF-Config-Head-08.png",
+          "Asscher":"/images/icons/heads/GF-Config-Head-08.png"
         },
         "price": 643,
-        "model_link": "Models/Heads/Head-02/GF-Config-Head-02-RD150 - Render.glb"
+        "model_links":{
+          "Round": "/models/heads/Head-03/H1219-Head-03-RD150 - Render.glb",
+          "Oval": "/models/heads/Head-03/H1219-Head-03-OV150 - Render.glb",
+          "Cushion": "/models/heads/Head-03/H1219-Head-03-CU150 - Render.glb",
+          "Emerald":"/models/heads/Head-03/H1219-Head-03-EM150 - Render.glb",
+          "Long Cushion": "/models/heads/Head-03/H1219-Head-03-ELCU150 - Render.glb",
+          "Pear":"/models/heads/Head-03/H1219-Head-03-PS150 - Render.glb",
+          "Radiant":"/models/heads/Head-03/H1219-Head-03-RT150 - Render.glb",
+          "Marquise":"/models/heads/Head-03/H1219-Head-03-MQ150 - Render.glb",
+          "Asscher":"/models/heads/Head-03/H1219-Head-03-AS150 - Render.glb"
+        }
       },
       {
         "id": 45,
-        "name": "Single Halo",
+        "name": "Head-04",
         "images": {
-          "Round": "/images/Shapes/round.png",
-          "Oval": "/images/Shapes/oval.png",
-          "Cushion": "/images/Shapes/cushion.png",
-          "Emerald":"/images/Shapes/emerald.png",
-          "Long Cushion": "/images/Shapes/princess.png",
-          "Pear":"/images/Shapes/pear.png",
-          "Radiant":"/images/Shapes/radiant.png",
-          "Marquise":"/images/Shapes/marquise.png"
+          "Round": "/images/icons/heads/GF-Config-Head-01.png",
+          "Oval": "/images/icons/heads/GF-Config-Head-02.png",
+          "Cushion": "/images/icons/heads/GF-Config-Head-03.png",
+          "Emerald":"/images/icons/heads/GF-Config-Head-04.png",
+          "Long Cushion": "/images/icons/heads/GF-Config-Head-05.png",
+          "Pear":"/images/icons/heads/GF-Config-Head-06.png",
+          "Radiant":"/images/icons/heads/GF-Config-Head-07.png",
+          "Marquise":"/images/icons/heads/GF-Config-Head-08.png",
+          "Princess":"/images/icons/heads/GF-Config-Head-08.png",
+          "Asscher":"/images/icons/heads/GF-Config-Head-08.png"
         },
         "price": 745,
-        "model_link": "Models/Heads/Head-04/GF-Config-Head-04-RD150 - Render.glb"
+        "model_links":{
+          "Round": "/models/heads/Head-04/H1220-Head-04-RD150 - Render.glb",
+          "Oval": "/models/heads/Head-04/H1220-Head-04-OV150 - Render.glb",
+          "Cushion": "/models/heads/Head-04/H1220-Head-04-CU150 - Render.glb",
+          "Emerald":"/models/heads/Head-04/H1220-Head-04-EM150 - Render.glb",
+          "Long Cushion": "/models/heads/Head-04/H1220-Head-04-ELCU150 - Render.glb",
+          "Pear":"/models/heads/Head-04/H1220-Head-04-PS150 - Render.glb",
+          "Radiant":"/models/heads/Head-04/H1220-Head-04-RT150 - Render.glb",
+          "Marquise":"/models/heads/Head-04/H1220-Head-04-MQ150 - Render.glb",
+          "Princess":"/models/heads/Head-04/H1220-Head-04-PR150 - Render.glb",
+          "Asscher":"/models/heads/Head-04/H1220-Head-04-AS150 - Render.glb"
+        }
       },
       {
         "id": 46,
-        "name": "Hidden Halo",
+        "name": "Head-05",
         "images": {
-          "Round": "/images/Shapes/round.png",
-          "Oval": "/images/Shapes/oval.png",
-          "Cushion": "/images/Shapes/cushion.png",
-          "Emerald":"/images/Shapes/emerald.png",
-          "Long Cushion": "/images/Shapes/princess.png",
-          "Pear":"/images/Shapes/pear.png",
-          "Radiant":"/images/Shapes/radiant.png",
-          "Marquise":"/images/Shapes/marquise.png"
+          "Round": "/images/icons/heads/GF-Config-Head-01.png",
+          "Oval": "/images/icons/heads/GF-Config-Head-02.png",
+          "Cushion": "/images/icons/heads/GF-Config-Head-03.png",
+          "Emerald":"/images/icons/heads/GF-Config-Head-04.png",
+          "Long Cushion": "/images/icons/heads/GF-Config-Head-05.png",
+          "Pear":"/images/icons/heads/GF-Config-Head-06.png",
+          "Radiant":"/images/icons/heads/GF-Config-Head-07.png",
+          "Marquise":"/images/icons/heads/GF-Config-Head-08.png",
+          "Princess":"/images/icons/heads/GF-Config-Head-08.png",
+          "Asscher":"/images/icons/heads/GF-Config-Head-08.png"
         },
         "price": 3436,
-        "model_link": "Models/Heads/Head-05/GF-Config-Head-05-RD150 - Render.glb"
+        "model_links":{
+          "Round": "/models/heads/Head-05/H1221-Head-05-RD150 - Render.glb",
+          "Oval": "/models/heads/Head-05/H1221-Head-05-OV150 - Render.glb",
+          "Cushion": "/models/heads/Head-05/H1221-Head-05-CU150 - Render.glb",
+          "Emerald":"/models/heads/Head-05/H1221-Head-05-EM150 - Render.glb",
+          "Long Cushion": "/models/heads/Head-05/H1221-Head-05-ELCU150 - Render.glb",
+          "Pear":"/models/heads/Head-05/H1221-Head-05-PS150 - Render.glb",
+          "Marquise":"/models/heads/Head-05/H1221-Head-05-MQ150 - Render.glb",
+          "Princess":"/models/heads/Head-05/H1221-Head-05-PR150 - Render.glb",
+          "Asscher":"/models/heads/Head-05/H1221-Head-05-AS150 - Render.glb"
+        }
       },
       {
         "id": 47,
-        "name": "Double Halo",
+        "name": "Head-06",
         "images": {
-          "Round": "/images/Shapes/round.png",
-          "Oval": "/images/Shapes/oval.png",
-          "Cushion": "/images/Shapes/cushion.png",
-          "Emerald":"/images/Shapes/emerald.png",
-          "Long Cushion": "/images/Shapes/princess.png",
-          "Pear":"/images/Shapes/pear.png",
-          "Radiant":"/images/Shapes/radiant.png",
-          "Marquise":"/images/Shapes/marquise.png"
+          "Round": "/images/icons/heads/GF-Config-Head-01.png",
+          "Oval": "/images/icons/heads/GF-Config-Head-02.png",
+          "Cushion": "/images/icons/heads/GF-Config-Head-03.png",
+          "Emerald":"/images/icons/heads/GF-Config-Head-04.png",
+          "Long Cushion": "/images/icons/heads/GF-Config-Head-05.png",
+          "Pear":"/images/icons/heads/GF-Config-Head-06.png",
+          "Radiant":"/images/icons/heads/GF-Config-Head-07.png",
+          "Marquise":"/images/icons/heads/GF-Config-Head-08.png",
+          "Princess":"/images/icons/heads/GF-Config-Head-08.png",
+          "Asscher":"/images/icons/heads/GF-Config-Head-08.png"
         },
         "price": 458,
-        "model_link": "Models/Heads/Head-06/GF-Config-Head-06-RD150 - Render.glb"
+        "model_links":{
+          "Round": "/models/heads/Head-06/H1222-Head-06-RD150 - Render.glb",
+          "Oval": "/models/heads/Head-06/H1222-Head-06-OV150 - Render.glb",
+          "Cushion": "/models/heads/Head-06/H1222-Head-06-CU150 - Render.glb",
+          "Emerald":"/models/heads/Head-06/H1222-Head-06-EM150 - Render.glb",
+          "Long Cushion": "/models/heads/Head-06/H1222-Head-06-ELCU150 - Render.glb",
+          "Pear":"/models/heads/Head-06/H1222-Head-06-PS150 - Render.glb",
+          "Radiant":"/models/heads/Head-06/H1222-Head-06-RT150 - Render.glb",
+          "Marquise":"/models/heads/Head-06/H1222-Head-06-MQ150 - Render.glb",
+          "Princess":"/models/heads/Head-06/H1222-Head-06-PR150 - Render.glb",
+          "Asscher":"/models/heads/Head-06/H1222-Head-06-AS150 - Render.glb"
+        }
+      },
+      {
+        "id": 56,
+        "name": "Head-07",
+        "images": {
+          "Round": "/images/icons/heads/GF-Config-Head-01.png",
+          "Oval": "/images/icons/heads/GF-Config-Head-02.png",
+          "Cushion": "/images/icons/heads/GF-Config-Head-03.png",
+          "Emerald":"/images/icons/heads/GF-Config-Head-04.png",
+          "Long Cushion": "/images/icons/heads/GF-Config-Head-05.png",
+          "Pear":"/images/icons/heads/GF-Config-Head-06.png",
+          "Radiant":"/images/icons/heads/GF-Config-Head-07.png",
+          "Marquise":"/images/icons/heads/GF-Config-Head-08.png",
+          "Princess":"/images/icons/heads/GF-Config-Head-08.png",
+          "Asscher":"/images/icons/heads/GF-Config-Head-08.png"
+        },
+        "price": 3436,
+        "model_links":{
+          "Round": "/models/heads/Head-07/H1223-Head-07-RD150 - Render.glb",
+          "Oval": "/models/heads/Head-07/H1223-Head-07-OV150 - Render.glb",
+          "Cushion": "/models/heads/Head-07/H1223-Head-07-CU150 - Render.glb",
+          "Emerald":"/models/heads/Head-07/H1223-Head-07-EM150 - Render.glb",
+          "Long Cushion": "/models/heads/Head-07/H1223-Head-07-ELCU150 - Render.glb",
+          "Pear":"/models/heads/Head-07/H1223-Head-07-PS150 - Render.glb",
+          "Radiant":"/models/heads/Head-07/H1223-Head-07-RT150 - Render.glb",
+          "Marquise":"/models/heads/Head-07/H1223-Head-07-MQ150 - Render.glb",
+          "Princess":"/models/heads/Head-07/H1223-Head-07-PR150 - Render.glb",
+          "Asscher":"/models/heads/Head-07/H1223-Head-07-AS150 - Render.glb"
+        }
+      },
+      {
+        "id": 57,
+        "name": "Head-09",
+        "images": {
+          "Round": "/images/icons/heads/GF-Config-Head-01.png",
+          "Oval": "/images/icons/heads/GF-Config-Head-02.png",
+          "Cushion": "/images/icons/heads/GF-Config-Head-03.png",
+          "Emerald":"/images/icons/heads/GF-Config-Head-04.png",
+          "Long Cushion": "/images/icons/heads/GF-Config-Head-05.png",
+          "Pear":"/images/icons/heads/GF-Config-Head-06.png",
+          "Radiant":"/images/icons/heads/GF-Config-Head-07.png",
+          "Marquise":"/images/icons/heads/GF-Config-Head-08.png",
+          "Princess":"/images/icons/heads/GF-Config-Head-08.png",
+          "Asscher":"/images/icons/heads/GF-Config-Head-08.png"
+        },
+        "price": 3436,
+        "model_links":{
+          "Round": "/models/heads/Head-09/H1225-Head-09-RD150 - Render.glb",
+          "Oval": "/models/heads/Head-09/H1225-Head-09-OV150 - Render.glb",
+          "Cushion": "/models/heads/Head-09/H1225-Head-09-CU150 - Render.glb",
+          "Emerald":"/models/heads/Head-09/H1225-Head-09-EM150 - Render.glb",
+          "Long Cushion": "/models/heads/Head-09/H1225-Head-09-ELCU150 - Render.glb",
+          "Pear":"/models/heads/Head-09/H1225-Head-09-PS150 - Render.glb",
+          "Radiant":"/models/heads/Head-09/H1225-Head-09-RT150 - Render.glb",
+          "Marquise":"/models/heads/Head-09/H1225-Head-09-MQ150 - Render.glb",
+          "Princess":"/models/heads/Head-09/H1225-Head-09-PR150 - Render.glb",
+          "Asscher":"/models/heads/Head-09/H1225-Head-09-AS150 - Render.glb"
+        }
+      },
+      {
+        "id": 59,
+        "name": "Head-10",
+        "images": {
+          "Round": "/images/icons/heads/GF-Config-Head-01.png",
+          "Oval": "/images/icons/heads/GF-Config-Head-02.png",
+          "Cushion": "/images/icons/heads/GF-Config-Head-03.png",
+          "Emerald":"/images/icons/heads/GF-Config-Head-04.png",
+          "Long Cushion": "/images/icons/heads/GF-Config-Head-05.png",
+          "Pear":"/images/icons/heads/GF-Config-Head-06.png",
+          "Radiant":"/images/icons/heads/GF-Config-Head-07.png",
+          "Marquise":"/images/icons/heads/GF-Config-Head-08.png",
+          "Princess":"/images/icons/heads/GF-Config-Head-08.png",
+          "Asscher":"/images/icons/heads/GF-Config-Head-08.png"
+        },
+        "price": 3436,
+        "model_links":{
+          "Round": "/models/heads/Head-10/H1226-Head-10-RD150 - Render.glb",
+          "Oval": "/models/heads/Head-10/H1226-Head-10-OV150 - Render.glb",
+          "Cushion": "/models/heads/Head-10/H1226-Head-10-CU150 - Render.glb",
+          "Emerald":"/models/heads/Head-10/H1226-Head-10-EM150 - Render.glb",
+          "Long Cushion": "/models/heads/Head-10/H1226-Head-10-ELCU150 - Render.glb",
+          "Pear":"/models/heads/Head-10/H1226-Head-10-PS150 - Render.glb",
+          "Radiant":"/models/heads/Head-10/H1226-Head-10-RT150 - Render.glb",
+          "Marquise":"/models/heads/Head-10/H1226-Head-10-MQ150 - Render.glb",
+          "Princess":"/models/heads/Head-10/H1226-Head-10-PR150 - Render.glb",
+          "Asscher":"/models/heads/Head-10/H1226-Head-10-AS150 - Render.glb"
+        }
       }
     ],
     "carat": [
@@ -311,20 +457,20 @@
         "id": 53,
         "name": "White Gold",
         "color": "White Gold",
-        "image": "/images/Metals/White Gold.png",
+        "image": "/images/icons/metals/White Gold.png",
         "price": 7457
       },
       {
         "id": 54,
         "name": "Yellow Gold",
-        "image": "/images/Metals/Yellow Gold.png",
+        "image": "/images/icons/metals/Yellow Gold.png",
         "price": 3500,
         "color": "Yellow Gold"
       },
       {
         "id": 55,
         "name": "Rose Gold",
-        "image": "/images/Metals/Rose Gold.png",
+        "image": "/images/icons/metals/Rose Gold.png",
         "price": 8468,
         "color": "Rose Gold"
       }
