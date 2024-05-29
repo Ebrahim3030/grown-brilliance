@@ -18,61 +18,61 @@
             {
                 "id":4,
                 "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
+                    "setting": [""]
                 }
             },
             {
                 "id":5,
                 "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
+                    "setting": [""]
                 }
             },
             {
                 "id":6,
                 "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
+                    "setting": [""]
                 }
             },
             {
                 "id":7,
                 "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
+                    "setting": [""]
                 }
             },
             {
                 "id":8,
                 "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
+                    "setting": [""]
                 }
             },
             {
                 "id":9,
                 "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
+                    "setting": [""]
                 }
             },
             {
                 "id":10,
                 "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
+                    "setting": [""]
                 }
             },
             {
                 "id":11,
                 "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
+                    "setting": [""]
                 }
             },
             {
                 "id":12,
                 "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
+                    "setting": [""]
                 }
             },
             {
                 "id":13,
                 "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
+                    "setting": [""]
                 }
             }
             
@@ -80,82 +80,29 @@
         ],
         "shape":[
             {
-                "id":23,
-                "incompatible":{
-                    "setting": ["Double Halo"]
-                }
-            },
-            {
-                "id":24,
-                "incompatible":{
-                    "setting": [""]
-                }
-            },
-            {
-                "id":25,
-                "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
-                }
-            },
-            {
-                "id":26,
-                "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
-                }
-            },
-            {
                 "id":27,
                 "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
+                    "setting": ["Head-05"]
                 }
             },
             {
-                "id":28,
+                "id":31,
                 "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
-                }
-            },
-            {
-                "id":29,
-                "incompatible":{
-                    "setting": ["Classic 6 Prong","Double Halo"]
+                    "setting": ["Head-03"]
                 }
             }
         ],
         "setting":[
             {
-                "id":43,
-                "incompatible": {
-                    "style": [""],
-                    "shape": [""]
-                  }
-            },
-            {
                 "id":44,
                 "incompatible": {
-                    "shape": [""],
-                    "style": [""]
-                  }
-            },
-            {
-                "id":45,
-                "incompatible": {
-                    "shape": [""],
-                    "style": [""]
+                    "shape": ["Princess"]
                   }
             },
             {
                 "id":46,
                 "incompatible": {
-                    "shape": [""],
-                    "style": [""]
-                  }
-            },
-            {
-                "id":47,
-                "incompatible": {
-                    "shape": [""],
-                    "style": [""]
+                    "shape": ["Radiant"]
                   }
             }
         ]
