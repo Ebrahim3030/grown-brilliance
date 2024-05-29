@@ -15,7 +15,7 @@ declare global {
         selected: {
             type: Type;
             style: Style & { model: any };
-            shape: Shape & { model: any };
+            shape: Shape;
             carat: Carat;
             setting: Setting & { model: any };
             metal: Metal;
@@ -32,12 +32,12 @@ window.categoryInstances = [];
     const firstCarat = data.carat[0];
     const firstSetting = data.setting[0];
     const firstMetal = data.metal[0];
-    const firstShape = data.shape[0];
+    const firstShape = {...data.shape[0]};
 
     window.selected = {
         type: firstType,
         style: firstStyle as Style & { model: any },
-        shape: firstShape as Shape & { model: any },
+        shape: firstShape as Shape,
         carat: firstCarat,
         setting: firstSetting as any & { model: any },
         metal: firstMetal
@@ -49,7 +49,7 @@ window.categoryInstances = [];
         new Category(data.type[0].style, "style", true, true),
         new Category(data.shape, "shape", true, true),
         new Category(data.carat, "carat", false, true),
-        new Category(data.setting, "setting", false, true),
+        new Category(data.setting, "setting", true, true),
         new Category(data.metal, "metal", false, true)
     );
 
@@ -62,14 +62,14 @@ window.categoryInstances = [];
     window.webgiViewer.enabled = false;
 
     window.selected.style = {...window.selected.style , model : await loadModel(data.type[0].style[0].model_link)}
-    window.selected.shape = {...window.selected.shape , model : await loadModel(data.shape[0].model_link)};
-    diamondMaterialConfiguration(window.selected.shape.model)
+    window.selected.setting = {...window.selected.setting , model : await loadModel(firstSetting.model_links.Round)};
+    diamondMaterialConfiguration(window.selected.setting.model)
     
-    applyMaterial("Metal 01", getMaterialUrl(window.selected.metal.color));
+    applyMaterial("Head 01", getMaterialUrl(window.selected.metal.color));
     applyMaterial("Metal 02", getMaterialUrl(window.selected.metal.color));
     
     
-    updateHead(window.selected.shape.model);
+    updateHead(window.selected.setting.model);
     window.webgiViewer.enabled = true; 
     
 })();

@@ -15,8 +15,6 @@ let lastShapeTime = 0;
 let currentSetting: any = data.setting[0];
 let lastSettingTime = 0;
 
-let time = now();
-
 export class Button {
   data;
   category;
@@ -145,6 +143,7 @@ export class Button {
   async handleClick() {
     //@ts-ignore
     window.selected[this.category] = {...window.selected[this.category],...this.data,inco: this.inco,};
+
     refreshCategories();
 
     if (
@@ -157,6 +156,7 @@ export class Button {
 
     if (this.category === "metal") {
       window.selected.metal.color = this.data.color;
+      applyMaterial("Head 01", getMaterialUrl(window.selected.metal.color));
       applyMaterial("Metal 01", getMaterialUrl(window.selected.metal.color));
       applyMaterial("Metal 02", getMaterialUrl(window.selected.metal.color));
     }
@@ -192,7 +192,8 @@ export class Button {
         window.selected.style.model._modelObject.removeFromParent();
       }
       window.selected.style.model = model;
-      updateHead(window.selected.shape.model);
+      updateHead(window.selected.setting.model);
+
     } else if (this.category === "shape") {
       const settingCategory = window.categoryInstances.find(
         (c) => c.category == "setting"
@@ -211,27 +212,28 @@ export class Button {
       currentShape = this.data;
 
       lastShapeTime = time;
+      const model = await loadModel(window.selected.setting.model_links[this.data.name]);
       if (window.selected.setting.model) {
         window.selected.setting.model._modelObject.removeFromParent();
       }
-      const model = await loadModel(this.data.model_link);
       if (lastShapeTime !== time) {
         if (model && model._modelObject) {
           model._modelObject.removeFromParent();
         }
         return;
       }
+      window.selected.setting.model = model;
       if (!model) {
         return;
       }
-      if (
-        window.selected.shape.model &&
-        window.selected.shape.model._modelObject
-      ) {
-        window.selected.shape.model._modelObject.removeFromParent();
-      }
-      window.selected.shape.model = model;
-      updateHead(window.selected.shape.model);
+      // if (
+      //   window.selected.shape.model &&
+      //   window.selected.shape.model._modelObject
+      // ) {
+      //   window.selected.shape.model._modelObject.removeFromParent();
+      // }
+      // window.selected.shape.model = model;
+      updateHead(window.selected.setting.model);
     } else if (this.category === "setting") {
       if (currentSetting === this.data) {
         return;
@@ -241,10 +243,10 @@ export class Button {
 
       lastSettingTime = time;
 
-      if (window.selected.shape.model) {
-        window.selected.shape.model._modelObject.removeFromParent();
+      const model = await loadModel(this.data.model_links[window.selected.shape.name]);
+      if (window.selected.setting.model) {
+        window.selected.setting.model._modelObject.removeFromParent();
       }
-      const model = await loadModel(this.data.model_link);
       if (lastSettingTime !== time) {
         if (model && model._modelObject) {
           model._modelObject.removeFromParent();
@@ -264,9 +266,14 @@ export class Button {
       updateHead(window.selected.setting.model);
     }
 
+    applyMaterial("Head 01", getMaterialUrl(window.selected.metal.color));
     applyMaterial("Metal 01", getMaterialUrl(window.selected.metal.color));
     applyMaterial("Metal 02", getMaterialUrl(window.selected.metal.color));
-    //@ts-ignore
-    diamondMaterialConfiguration(window.selected[this.category].model);
+    if(this.category === "shape"){
+      diamondMaterialConfiguration(window.selected.setting.model);
+    }else{
+      //@ts-ignore
+      diamondMaterialConfiguration(window.selected[this.category].model);
+    }
   }
 }

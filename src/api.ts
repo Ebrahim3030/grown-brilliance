@@ -18,11 +18,11 @@ interface Option{
       setting: string[];
     };
     image: string;
-    model_link: string;
   }
   
   export interface Setting extends Option{
     images: { [key: string]: string };
+    model_links : { [key: string]: string };
     price: number;
   }
   
@@ -63,7 +63,6 @@ const sampleShape: Shape = {
     "id": 1,
     "name": "Round",
     "image": "shape.png",
-    "model_link": "Head/30141-Shank-Cathedral-2mm-4Prong-Basket - Claw Prong HEAD.glb"
 };
   
 
@@ -71,6 +70,7 @@ const sampleShape: Shape = {
     "id": 1,
     "name": "Classic Prong",
     "images": { "Round": "r.png", "Oval": "shape.png" },
+    "model_links" : {"Round" : "link"},
     "price": 144
 };
   
