@@ -142,138 +142,103 @@ export class Button {
 
   async handleClick() {
     //@ts-ignore
-    window.selected[this.category] = {...window.selected[this.category],...this.data,inco: this.inco,};
-
+    window.selected[this.category] = { ...window.selected[this.category], ...this.data, inco: this.inco };
+  
     refreshCategories();
-
-    if (
-      this.category === "style" ||
-      this.category === "shape" ||
-      this.category === "setting"
-    ) {
-      await this.updateModel();
+  
+    switch (this.category) {
+      case "style":
+        await this.updateStyle();
+        break;
+      case "shape":
+        await this.updateShape();
+        break;
+      case "setting":
+        await this.updateSetting();
+        break;
+      case "metal":
+        this.updateMetal();
+        break;
+      default:
+        break;
     }
-
-    if (this.category === "metal") {
-      window.selected.metal.color = this.data.color;
-      applyMaterial("Head 01", getMaterialUrl(window.selected.metal.color));
-      applyMaterial("Metal 01", getMaterialUrl(window.selected.metal.color));
-      applyMaterial("Metal 02", getMaterialUrl(window.selected.metal.color));
-    }
-
+  
     this.updatePrice();
   }
-
-  async updateModel() {
+  
+  async updateStyle() {
     const time = now();
-    if (this.category === "style") {
-      if (currentStyle === this.data) {
-        return;
-      }
-      currentStyle = this.data;
-
-      lastStyleTime = time;
-      window.selected.style.price = this.data.price;
-      const model = await loadModel(this.data.model_link);
-      if (lastStyleTime !== time) {
-        if (model && model._modelObject) {
-          model._modelObject.removeFromParent();
-        }
-        return;
-      }
-      if (!model) {
-        return;
-      }
-
-      if (
-        window.selected.style.model &&
-        window.selected.style.model._modelObject
-      ) {
-        window.selected.style.model._modelObject.removeFromParent();
-      }
-      window.selected.style.model = model;
-      updateHead(window.selected.setting.model);
-
-    } else if (this.category === "shape") {
-      const settingCategory = window.categoryInstances.find(
-        (c) => c.category == "setting"
-      );
-      settingCategory?.buttons.forEach((button) => button.exit());
-      window.categoryInstances = window.categoryInstances.filter(
-        (c) => c.category !== "setting"
-      );
-      window.categoryInstances.push(
-        new Category(data.setting, "setting", false, true)
-      );
-
-      if (currentShape === this.data) {
-        return;
-      }
-      currentShape = this.data;
-
-      lastShapeTime = time;
-      const model = await loadModel(window.selected.setting.model_links[this.data.name]);
-      if (window.selected.setting.model) {
-        window.selected.setting.model._modelObject.removeFromParent();
-      }
-      if (lastShapeTime !== time) {
-        if (model && model._modelObject) {
-          model._modelObject.removeFromParent();
-        }
-        return;
-      }
-      window.selected.setting.model = model;
-      if (!model) {
-        return;
-      }
-      // if (
-      //   window.selected.shape.model &&
-      //   window.selected.shape.model._modelObject
-      // ) {
-      //   window.selected.shape.model._modelObject.removeFromParent();
-      // }
-      // window.selected.shape.model = model;
-      updateHead(window.selected.setting.model);
-    } else if (this.category === "setting") {
-      if (currentSetting === this.data) {
-        return;
-      }
-
-      currentSetting = this.data;
-
-      lastSettingTime = time;
-
-      const model = await loadModel(this.data.model_links[window.selected.shape.name]);
-      if (window.selected.setting.model) {
-        window.selected.setting.model._modelObject.removeFromParent();
-      }
-      if (lastSettingTime !== time) {
-        if (model && model._modelObject) {
-          model._modelObject.removeFromParent();
-        }
-        return;
-      }
-      if (!model) {
-        return;
-      }
-      if (
-        window.selected.setting.model &&
-        window.selected.setting.model._modelObject
-      ) {
-        window.selected.setting.model._modelObject.removeFromParent();
-      }
-      window.selected.setting.model = model;
-      updateHead(window.selected.setting.model);
+    if (currentStyle === this.data) return;
+    currentStyle = this.data;
+    lastStyleTime = time;
+    window.selected.style.price = this.data.price;
+    const model = await loadModel(this.data.model_link);
+    if (lastStyleTime !== time) {
+      if (model && model._modelObject) model._modelObject.removeFromParent();
+      return;
     }
-
+    if (window.selected.style.model && window.selected.style.model._modelObject) {
+      window.selected.style.model._modelObject.removeFromParent();
+    }
+    window.selected.style.model = model;
+    updateHead(window.selected.setting.model);
+    this.applyMaterialChanges();
+  }
+  
+  async updateShape() {
+    const time = now();
+    const settingCategory = window.categoryInstances.find((c) => c.category == "setting");
+    settingCategory?.buttons.forEach((button) => button.exit());
+    window.categoryInstances = window.categoryInstances.filter((c) => c.category !== "setting");
+    window.categoryInstances.push(new Category(data.setting, "setting", false, true));
+  
+    if (currentShape === this.data) return;
+    currentShape = this.data;
+    lastShapeTime = time;
+    const model = await loadModel(window.selected.setting.model_links[this.data.name]);
+    if (lastShapeTime !== time) {
+      if (model && model._modelObject) model._modelObject.removeFromParent();
+      return;
+    }
+    if (window.selected.setting.model) window.selected.setting.model._modelObject.removeFromParent();
+    window.selected.setting.model = model;
+    updateHead(window.selected.setting.model);
+    this.applyMaterialChanges();
+  }
+  
+  async updateSetting() {
+    const time = now();
+    if (currentSetting === this.data) return;
+    currentSetting = this.data;
+    lastSettingTime = time;
+    const model = await loadModel(this.data.model_links[window.selected.shape.name]);
+    if (lastSettingTime !== time) {
+      if (model && model._modelObject) model._modelObject.removeFromParent();
+      return;
+    }
+    if (window.selected.setting.model) window.selected.setting.model._modelObject.removeFromParent();
+    window.selected.setting.model = model;
+    updateHead(window.selected.setting.model);
+    this.applyMaterialChanges();
+  }
+  
+  updateMetal() {
+    window.selected.metal.color = this.data.color;
     applyMaterial("Head 01", getMaterialUrl(window.selected.metal.color));
     applyMaterial("Metal 01", getMaterialUrl(window.selected.metal.color));
     applyMaterial("Metal 02", getMaterialUrl(window.selected.metal.color));
-    if(this.category === "shape"){
+  }
+  
+  applyMaterialChanges() {
+    applyMaterial("Head 01", getMaterialUrl(window.selected.metal.color));
+    applyMaterial("Metal 01", getMaterialUrl(window.selected.metal.color));
+    applyMaterial("Metal 02", getMaterialUrl(window.selected.metal.color));
+    if (this.category === "shape") {
       diamondMaterialConfiguration(window.selected.setting.model);
-    }else{
+    } else {
       //@ts-ignore
       diamondMaterialConfiguration(window.selected[this.category].model);
     }
   }
+  
 }
