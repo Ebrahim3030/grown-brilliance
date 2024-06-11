@@ -1,28 +1,7 @@
 import {
   ViewerApp,
-  AssetManagerPlugin,
-  GBufferPlugin,
-  timeout,
-  ProgressivePlugin,
-  TonemapPlugin,
-  SSRPlugin,
-  SSAOPlugin,
-  DiamondPlugin,
-  FrameFadePlugin,
-  GLTFAnimationPlugin,
-  GroundPlugin,
-  BloomPlugin,
-  TemporalAAPlugin,
-  AnisotropyPlugin,
-  GammaCorrectionPlugin,
   addBasePlugins,
-  ITexture,
-  TweakpaneUiPlugin,
-  AssetManagerBasicPopupPlugin,
-  CanvasSnipperPlugin,
-  IViewerPlugin,
-  FileTransferPlugin,
-  LightsUiPlugin, LoadingScreenPlugin,
+LoadingScreenPlugin,
 } from "webgi";
 import { MaterialPresetPlugin } from "./MaterialPresetPlugin";
 
@@ -33,9 +12,6 @@ async function setupViewer(canvas: HTMLCanvasElement) {
     assetManager: true
   });
 
-  // window.addEventListener("resize", () => {
-  //   viewer.renderer.displayCanvasScaling = window.devicePixelRatio
-  // })
   viewer.renderer.displayCanvasScaling = Math.min(1.5, window.devicePixelRatio)
 
   const loadingScreen = await viewer.addPlugin(LoadingScreenPlugin);
@@ -51,27 +27,10 @@ async function setupViewer(canvas: HTMLCanvasElement) {
 
   (window as any).materialPresetsPlugin = presets;
 
-  // Add a popup(in HTML) with download progress when any asset is downloading.
-  // await viewer.addPlugin(AssetManagerBasicPopupPlugin);
-
-  // Required for downloading files from the UI
-  // await viewer.addPlugin(FileTransferPlugin);
-
-  // Add more plugins not available in base, like CanvasSnipperPlugin which has helpers to download an image of the canvas.
-  // await viewer.addPlugin(CanvasSnipperPlugin);
-  // await viewer.addPlugin(LightsUiPlugin);
-
-  // Import and add a GLB file.
 
   (window as any).webgiViewer = viewer
 
-  // Load an environment map if not set in the glb file
-  // await viewer.setEnvironmentMap("./assets/environment.hdr");
 
-  // Add some UI for tweak and testing.
-  // const uiPlugin = await viewer.addPlugin(TweakpaneUiPlugin);
-  // // Add plugins to the UI to see their settings.
-  // uiPlugin.setupPlugins<IViewerPlugin>(TonemapPlugin, CanvasSnipperPlugin, LightsUiPlugin);
 }
 
 export { setupViewer };

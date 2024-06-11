@@ -756,7 +756,7 @@ height: 3px;
 }
 
 
-.close-button {
+.exit-button {
     width: 8rem;
     cursor: pointer;
     background: rgb(243, 243, 243);
@@ -769,7 +769,7 @@ height: 3px;
     transition: background-color 0.4s, color 0.4s;
 }
 
-.close-button:hover {
+.exit-button:hover {
     background: rgb(88, 134, 119);
     color: rgb(243, 243, 243);
 }

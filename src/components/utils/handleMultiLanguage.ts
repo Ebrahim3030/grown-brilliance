@@ -1,3 +1,4 @@
+import {  updateInputSubmit } from "./Submit";
 
 const setTextContent = (selector:string, text:string) => {
   const element = document.querySelector(selector);
@@ -34,6 +35,7 @@ const updateCheckoutUI = () => {
   keys.forEach(key => {
     setTextContent(`#key-${key}`, window.UI_STRINGS.checkout[key]);
   });
+  updateInputSubmit()
 };
 
 // Main function to update all UI components

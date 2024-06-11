@@ -1,7 +1,7 @@
 import Alloys from "./AlloysOptions";
-import { Close } from "../utils/close";
-import { ProductConfig, Variant } from "../../api";
-import { clickedButtonAddStyle} from "../viewer/Shared";
+import { Close } from "../../utils/Close";
+import { ProductConfig, Variant } from "../../../api";
+import { clickedButtonAddStyle} from "../../viewer/Shared";
 
 export default function AlloyIcon(product: ProductConfig, variant: Variant) {
   let temp = document.createElement("template");

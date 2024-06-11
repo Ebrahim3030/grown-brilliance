@@ -1,14 +1,14 @@
-import { MaterialPresetPlugin } from "../viewer/MaterialPresetPlugin";
+import { MaterialPresetPlugin } from "../../viewer/MaterialPresetPlugin";
 import {
   clickedButtonAddStyle,
   clickedButtonRemoveStyle,
   getDiamondLabel,
   getDiamondUrl,
-} from "../viewer/Shared";
+} from "../../viewer/Shared";
+
+import { Stone } from "../../../api";
+import { determinePrice } from "../../utils/Price";
 import DiamondDetails from "./DiamondDetails";
-import { Stone } from "../../api";
-import { determinePrice } from "../utils/Price";
-import { Checkout } from "../utils/Checkout";
 
 const allStonesOptionsButtons: HTMLButtonElement[] = [];
 const nameImageMap = {
@@ -26,12 +26,7 @@ export default function StonesOptions(
   details: Stone[],
   position: string
 ) {
-  // const firstStoneButton = document.querySelector(
-  //     ".stones-options"
-  // ) as HTMLElement;
-  // if (firstStoneButton) {
-  //     clickedButtonAddStyle(firstStoneButton,".stones-option-image");
-  // }
+
   let image = nameImageMap[name] || "silver.png";
   let StonesOptions = document.createElement("button");
   StonesOptions.classList.add("stones-options");
@@ -49,7 +44,7 @@ export default function StonesOptions(
     stones.push({ id: details[0].id, position: position , name });
 
     determinePrice(undefined, undefined, undefined, stones);
-    Checkout();
+    // Checkout();
     handleStonesOptionsClick(StonesOptions, categoryName, name);
     renderStoneDetails(details, position , name);
     console.log()
@@ -95,6 +90,5 @@ function renderStoneDetails(details: Stone[], position: string , name:string) {
       name
     );
     detailsContainer.appendChild(detailElement);
-    console.log(element.image_link)
   });
 }

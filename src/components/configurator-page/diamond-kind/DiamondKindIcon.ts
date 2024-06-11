@@ -1,4 +1,5 @@
-import { Close } from "../utils/close";
+import { Close } from "../../utils/Close";
+
 
 export default function DiamondKind() {
   let temp = document.createElement("template");

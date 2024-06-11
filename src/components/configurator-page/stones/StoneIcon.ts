@@ -1,7 +1,8 @@
+import { Stone } from "../../../api";
+import { Close } from "../../utils/Close";
+import { clickedButtonAddStyle } from "../../viewer/Shared";
 import StonesOptions from "./StonesOptions";
-import {Close} from '../utils/close'
-import {Alloy, Stone} from '../../api'
-import { clickedButtonAddStyle } from "../viewer/Shared";
+
 
 const imagePositionMap = {
   'center': 'stone_center.svg',
@@ -9,7 +10,7 @@ const imagePositionMap = {
   'right': 'stone_right.svg',
 } as any
 
-export default function StoneConfig(name: string, stonesOptions: Stone[], position:string) {
+export default function StoneIcon(name: string, stonesOptions: Stone[], position:string) {
   let temp = document.createElement("template");
   const html = /*html*/ `<div style="cursor:pointer;margin:0 12px"  >
     <img src="./images/${imagePositionMap[position] ?? 'stone_center.svg'}"/>

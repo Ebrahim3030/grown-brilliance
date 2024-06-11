@@ -17,6 +17,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Traumwerk IJewel3D</title>
   <script>
+    window.DEFAULT_ENV = 'https://dist.pixotronics.com/webgi/assets/hdr/gem_2.hdr'
+    const fetch1 = window.fetch
+    window.fetch = (...args) => {
+      console.log(args)
+      if (typeof args[0] === 'string' && args[0].startsWith('https://demo.realvwr.com')) {
+        args[0] = args[0].replace('demo.realvwr.com', 'realvwr.ijewel3d.com/demo')
+      }
+      else if(args[0] instanceof Request && args[0].method === 'GET' && args[0].url.startsWith('https://demo.realvwr.com')){
+        args[0] = new Request(args[0].url.replace('demo.realvwr.com', 'realvwr.ijewel3d.com/demo'), args[0])
+      }
+      return fetch1(...args)
+    }
+  </script>
+  <script>
     window.API_DATA = {
       BASE_URL: "https://traumwerkdesign.de/api/",
       FIT_TO_VIEW: true,
@@ -73,7 +87,7 @@
           </div>
           <div id="collectionsHeader">Collections</div>
         </div>
-        <button class="close-button hidden">EXIT</button>
+        <button class="exit-button hidden">EXIT</button>
       </div>
     </div>
     <div class="right-container">

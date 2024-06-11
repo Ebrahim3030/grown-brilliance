@@ -1,5 +1,6 @@
-import Option from "./Option";
+
 import { Collection, Product } from "../../api";
+import ProductOption from "./Products";
 
 export default function Collections(collection: Collection) {
   let collectionElement = document.createElement("button");
@@ -15,7 +16,6 @@ export default function Collections(collection: Collection) {
     allCollectionElements.forEach((element) => {
       element.classList.remove("clicked");
     });
-    console.log(collection.products)
     renderOptions(collection.products);
     collectionElement.classList.add("clicked");
   });
@@ -27,7 +27,7 @@ function renderOptions(products: Record<string, Product>) {
   const optionsContainer = document.getElementById("options")!;
   optionsContainer.innerHTML = "";
   Object.values(products).forEach((option) => {
-    const optionElement = Option(option);
+    const optionElement = ProductOption(option);
     optionsContainer.appendChild(optionElement);
   });
 }

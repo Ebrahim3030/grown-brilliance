@@ -36,9 +36,15 @@ function updateDate() {
 }
 
 function updateProductDetails(config: ProductConfig, variant: Variant) {
-    document.getElementById("checkout-product-type")!.innerHTML = config.type;
+    console.log(config.type)
+    if(config.type){
+        document.getElementById("checkout-product-type")!.innerHTML = config.type;
+    }else{
+        console.log("nooooooooo")
+        document.getElementById("key-product-type")!.style.display = "none"
+    }
     document.getElementById("checkout-article-no")!.innerHTML = variant.name;
-    document.getElementById("checkout-alloy")!.innerHTML = variant.alloys[0].label;
+    document.getElementById("checkout-alloy")!.innerHTML = window.selectedProducts.alloys[0]
 }
 
 function displayStones(stones: any[], variant: Variant) {
@@ -64,8 +70,8 @@ function formatAttribute(label: string, value: string) {
 
 
 export function showCheckout() {
-    const sf = document.getElementById("cart") as HTMLElement
-    sf.addEventListener("click", async () => {
+    const cartIcon = document.getElementById("cart") as HTMLElement
+    cartIcon.addEventListener("click", async () => {
         Checkout()
         const config = await window.tapi.getProductConfig(window.selectedProducts.productId);
         const sizeDaiv = document.getElementById("checkout-size") as HTMLElement
@@ -78,8 +84,8 @@ export function showCheckout() {
             document.getElementById("key-size")!.style.display="flex"
         }
         document.getElementById("checkout-layer")!.style.display = "flex"
-        const anana = document.getElementById("checkout-close") as HTMLElement
-        anana.addEventListener("click", () => {
+        const checkoutClose = document.getElementById("checkout-close") as HTMLElement
+        checkoutClose.addEventListener("click", () => {
             document.getElementById("checkout-layer")!.style.display = "none"
         })
     })

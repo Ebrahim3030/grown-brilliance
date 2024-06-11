@@ -1,6 +1,6 @@
-import { clickedButtonAddStyle, clickedButtonRemoveStyle, getMaterialUrl, getMetalMaterialImage } from "../viewer/Shared";
-import { determinePrice } from "../utils/Price";
-import { Alloy } from "../../api";
+import { clickedButtonAddStyle, clickedButtonRemoveStyle, getMaterialUrl, getMetalMaterialImage } from "../../viewer/Shared";
+import { determinePrice } from "../../utils/Price";
+import { Alloy } from "../../../api";
 
 const allAlloyButtons: HTMLDivElement[] = []; // Array to store all alloy buttons
 
@@ -42,6 +42,4 @@ function handleClickAlloy(
   );
 
   clickedButtonAddStyle(clickedAlloy, ".alloy-image");
-
-
 }

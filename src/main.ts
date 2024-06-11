@@ -1,5 +1,6 @@
-import Collections from "./components/main-page/collections";
+
 import { TraumwerkAPI } from "./api";
+import Collections from "./components/main-page/Collections";
 import { updateAllUI } from "./components/utils/handleMultiLanguage";
 
 

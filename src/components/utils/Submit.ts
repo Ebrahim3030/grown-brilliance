@@ -1,6 +1,5 @@
 import { API_DATA } from "../../API_DATA";
 
-
 export function placeOrder() {
   const url = API_DATA.BASE_URL + API_DATA.PLACE_ORDER;
   const payload =window.selectedProducts
@@ -28,7 +27,7 @@ export function placeOrder() {
 }
 
 
-export function inputSubmit() {
+export function  updateInputSubmit() {
 const submit = document.getElementById("submit") as HTMLElement;
 submit.addEventListener("click", () => {
   const commissionNumberInput = document.querySelector(

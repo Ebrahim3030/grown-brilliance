@@ -1,5 +1,6 @@
-import { Checkout } from "../utils/Checkout";
-import { determinePrice } from "../utils/Price";
+
+import { determinePrice } from "../../utils/Price";
+
 let currentlySelected: any = null;
 export default function DiamondDetails(
   weight: number,
@@ -70,7 +71,7 @@ export default function DiamondDetails(
 
 
     determinePrice(undefined, undefined, undefined, stones);
-    Checkout();
+    // Checkout();
   });
 
   const firstDetails = document.querySelector("#diamond-details")! as HTMLElement;
