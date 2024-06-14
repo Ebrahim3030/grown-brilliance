@@ -1,66 +1,162 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="stylesheet" href="./src/style.css" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + TS</title>
-  </head>
-  <body>
-    <div id="app">
-      <div class="body">
-        <div class="main-section" id="main-section">
-          <div id="canvas-container" class="container landscape">
-            <canvas id="webgi-canvas" class="webgi-canvas"></canvas>
-            <div id="loading-overlay" class="loading-overlay">
-              <div class="spinner"></div>
-              Loading...
-          </div>
-          </div>
 
-          <div id="ring-customization" class="ring-customization">
-            <div class="type-div category" id="type-div"></div>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="./src/style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vite + TS</title>
+  <style>
+  </style>
+</head>
 
-            <div class="style" id="style">
+<body>
+  <div class="steps-container flex flex-wrap justify-center items-center my-5 space-x-2">
+    <div class="relative flex items-center px-6 py-4 text-lg font-semibold rounded-l-lg active-button"
+      id="settings-button">
+      <div class="flex flex-row items-start mr-20">
+        <span class="textNumber font-bold">1</span>
+        <span class="uppercase text-sm font-medium spacingUpper leading-tight ml-4">Choose<br>
+          <p class="spacingLatter font-bold">Settings</p>
+        </span>
+      </div>
+      <img src="/public/images/buttons/setting.png" alt="Settings Icon" class="ml-auto my-auto w-6 h-6" />
+    </div>
+
+    <div class="relative flex items-center px-6 py-4 text-lg font-semibold inactive-button" id="diamond-button">
+      <div class="flex flex-row items-start justify-start mr-20">
+        <span class="textNumber font-bold">2</span>
+        <span class="uppercase font-medium text-sm spacingUpper leading-tight ml-4">Choose a<br>
+          <p class="spacingLatter font-bold">Diamond</p>
+        </span>
+      </div>
+      <img src="/public/images/buttons/diamond-icon.png" alt="Diamond Icon"
+        class="ml-auto my-auto w-6 h-6 diamond-icon inactive" />
+    </div>
+
+    <div class="relative flex items-center px-6 py-4 text-lg font-semibold rounded-r-lg inactive-button"
+      id="review-button">
+      <div class="flex flex-row items-start mr-20">
+        <span class="textNumber font-bold">3</span>
+        <span class="uppercase text-sm font-medium spacingUpper leading-tight ml-4">Review<br>
+          <p class="spacingLatter font-bold">Complete Ring</p>
+        </span>
+      </div>
+      <img src="/public/images/buttons/ring-icon.png" alt="Review Icon"
+        class="ml-auto my-auto w-6 h-6 review-icon inactive" />
+    </div>
+  </div>
+
+
+
+  <div id="app">
+    <div class="body">
+      <div class="main-section grid grid-cols-1 lg:grid-cols-2 " id="main-section">
+        <div class="landscape cols-span-1 sticky top-0 ringcanvas">
+          <canvas id="webgi-canvas" class="webgi-canvas"></canvas>
+        </div>
+
+        <div id="ring-customization" class="ring-customization col-span-1 mb-5">
+          <div class="type-div category" id="type-div"></div>
+
+          <div class="similiar-box">
+            <div class="styles" id="style">
               <h3>Ring Style & Design</h3>
-                <div class="style-div category" id="style-div"></div>
-
+              <div class="style-div category" id="style-div"></div>
             </div>
-
-            <div class="shape" id="shape">
-              <h3>Shape</h3>
-                <div class="shape-div category" id="shape-div"></div>
+            <div>
+              <div class="border-t-2 border-gray-100 py-4 w-full"></div>
             </div>
+          </div>
 
-            <div class="carat" id="carat">
-              <h3>center stone carat weight</h3>
-              <div class="carat-div category" id="carat-div"></div>
-            </div>
-
-            <div class="setting" id="setting">
-              <h3>Setting</h3>
-              <div class="setting-div category" id="setting-div"></div>
-            </div>
-
-            <div class="ring-metal" id="metal">
-              <h3>Gold type</h3>
-              <div class="metal-div category" id="metal-div"></div>
-            </div>
-
-            <div class="cart-details">
-              <div class="price">
-
-                <div id="total"></div>
+          <div>
+            <div class="similiar-box">
+              <div class="shape" id="shape">
+                <h3>Shape</h3>
+                <div class="shape-div category-shape" id="shape-div"></div>
               </div>
-              <div class="next">
-                <h3>NEXT</h3>
+              <div class="border-t-2 border-gray-100 py-4 w-full"></div>
+            </div>
+
+            <div class="similiar-box">
+              <div class="carat" id="carat">
+                <h3>Center Stone Carat Weight</h3>
+                <div class="carat-div category-weight" id="carat-div"></div>
               </div>
+              <div class="border-t-2 border-gray-100 py-4 w-full"></div>
+            </div>
+
+            <div class="similiar-box">
+              <div class="setting" id="setting">
+                <h3>Setting</h3>
+                <div class="setting-div category-setting" id="setting-div"></div>
+              </div>
+              <div class="border-t-2 border-gray-100 py-4 w-full"></div>
+            </div>
+          </div>
+
+          <div class="similiar-box">
+            <div class="flex justify-between flex-row metal-size">
+              <div class="ring-metal " id="metal">
+                <h3 class="mb-2">Ring Metal</h3>
+                <div class="metal-div category-metal" id="metal-div"></div>
+              </div>
+              <div class="ring-metal dropdown-section ">
+                <h3 class="mb-2">Size</h3>
+                <select id="size-select" class="w-full px-4 py-2 border border-gray-300 rounded-3xl">
+                  <option value="select">Select</option>
+                  <option value="small">Small</option>
+                  <option value="medium">Medium</option>
+                  <option value="large">Large</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="cart-details bg-gray-200 py-0 pl-6 flex justify-between items-center">
+            <div class="price">
+              <span class="text-5 mr-6 sm:text-1">Total: </span>
+              <p class="text-6" id="total"></p>
+            </div>
+            <div class="next text-white px-8 py-4">
+              <h3 class="nextText">NEXT</h3>
+              <img src="/public/images/buttons/right-arrow.png" alt="Arrow Right" class="ml-1 w-12 h-12 cursor-pointer"
+                id="next-arrow-button" />
             </div>
           </div>
         </div>
       </div>
     </div>
+  </div>
 
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+  <script type="module" src="/src/main.ts"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const buttons = document.querySelectorAll('.relative');
+
+      buttons.forEach((button, index) => {
+        button.addEventListener('click', function () {
+          if (this.classList.contains('active-button')) {
+            for (let i = index; i < buttons.length; i++) {
+              buttons[i].classList.remove('active-button');
+              buttons[i].classList.add('inactive-button');
+              buttons[i].querySelector('img').classList.remove('active');
+              buttons[i].querySelector('img').classList.add('inactive');
+            }
+          } else {
+            for (let i = 0; i <= index; i++) {
+              buttons[i].classList.add('active-button');
+              buttons[i].classList.remove('inactive-button');
+              buttons[i].querySelector('img').classList.add('active');
+              buttons[i].querySelector('img').classList.remove('inactive');
+            }
+          }
+        });
+      });
+    });
+
+  </script>
+</body>
+
 </html>

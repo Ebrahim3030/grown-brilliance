@@ -3,7 +3,7 @@
   border: none;
   cursor: pointer;
   left: 0;
-  bottom: 0;
+  bottom: 5px;
   background-color: white;
   transition: 0.1s;
   display: flex;
@@ -16,7 +16,7 @@
   border: none;
   cursor: pointer;
   right: 0;
-  bottom: 0;
+  bottom: 5px;
   background-color: white;
   transition: 0.1s;
   display: flex;

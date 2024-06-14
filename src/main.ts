@@ -4,7 +4,7 @@ import data from './updated-data.json';
 import { diamondMaterialConfiguration, getMaterialUrl } from "./viewer/Shared";
 import { Category } from "./components/Category";
 import { Carat, Metal, Setting, Shape, Style, Type } from "./api";
-import { updateContainerDimensions } from "./utils/utulitiesFunctions";
+// import { updateContainerDimensions } from "./utils/utulitiesFunctions";
 
 
 
@@ -49,7 +49,7 @@ window.categoryInstances = [];
         new Category(data.type[0].style, "style", true, true),
         new Category(data.shape, "shape", true, true),
         new Category(data.carat, "carat", false, true),
-        new Category(data.setting, "setting", true, true),
+        new Category(data.setting, "setting", false, true),
         new Category(data.metal, "metal", false, true)
     );
 
@@ -76,8 +76,8 @@ window.categoryInstances = [];
 
 
 
-updateContainerDimensions()
-window.addEventListener('resize', updateContainerDimensions);
+// updateContainerDimensions()
+// window.addEventListener('resize', updateContainerDimensions);
 
 
 

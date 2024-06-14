@@ -1,28 +1,127 @@
+.category, .category-setting {
+  display: flex;
+  align-items: flex-start;
+  align-self: flex-start;
+  overflow-x: visible;
+  overflow-y: visible;
+  flex-wrap: wrap;
+  width: 100%;
+  justify-content: left;
+}
+.category .button-container,
+.category-setting .button-container{
+  min-width: 16.667%;
+}
+.category-weight {
+  display: flex;
+  column-gap: 0.2rem;
+  align-items: center;
+  overflow-x: scroll;
+  overflow-y: hidden;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  margin-left: -6px;
+}
 
-
-.category{
+.category-shape {
   display: flex;
   column-gap: 1rem;
   align-items: center;
-  overflow-x: scroll; 
+  overflow-x: scroll;
   overflow-y: hidden;
   flex-wrap: nowrap;
-  position: relative;
-  padding: 35px 25px 0 25px;
-
+  justify-content: space-around; 
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
+.category-shape::-webkit-scrollbar {
+  display: none;
+}
+.category-metal {
+  display: flex;
+  column-gap: 1rem;
+  align-items: center;
+  overflow-x: scroll;
+  overflow-y: hidden;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+}
 
-.type-div{
-    margin:1.2rem 0 ;
-    overflow-x:hidden
+/* .category-setting {
+  display: flex;
+  column-gap: 1rem;
+  align-items: center;
+  overflow-x: visible;
+  overflow-y: hidden;
+  flex-wrap: wrap;
+  width: 100%;
+  justify-content: space-around;
+  position: relative;
+} */
+
+.type-div {
+  margin: 1.2rem 0;
+  overflow-x: hidden;
+}
+
+/* .style-div,.shape-div,.setting-div,.carat-div,.metal-div{
+
+
+  } */
+
+.style-div::-webkit-scrollbar,
+.shape-div::-webkit-scrollbar,
+.carat-div::-webkit-scrollbar,
+.setting-div::-webkit-scrollbar,
+.metal-div::-webkit-scrollbar {
+  height: 0;
+}
+
+.rotate-180 {
+  transform: rotate(180deg);
+  transition: transform 0.3s ease;
+}
+
+@media all and (max-width: 600px) {
+  .type-div {
+    width: 85%;
   }
-
-
-  .style-div::-webkit-scrollbar,.shape-div::-webkit-scrollbar,
-  .carat-div::-webkit-scrollbar,.setting-div::-webkit-scrollbar,
-  .metal-div::-webkit-scrollbar {
-    height: 0;
-  }
-
   
+.category{
+  justify-content: center;
+}
+  
+.category-setting {
+  
+  justify-content: center;
+  
+}
+.nextText{
+  font-size: 16px;
+}
+}
+
+@media (min-width:1024px) and (max-width:1270px){
+  .category .button-container,
+  .category-setting .button-container {
+    min-width: 25%;
+  }
+}
+@media all and (min-width: 850px) and (max-width: 950px) {
+  .metal-div {
+    column-gap: 0.3rem;
+  }
+}
+@media (max-width:670px){
+  .category .button-container,
+  .category-setting .button-container {
+    min-width: 25%;
+  }
+}
+@media (max-width:400px){
+  .category .button-container,
+  .category-setting .button-container {
+    min-width: 33%;
+  }
+}

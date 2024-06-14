@@ -457,20 +457,20 @@
         "id": 53,
         "name": "White Gold",
         "color": "White Gold",
-        "image": "/images/icons/metals/White Gold.png",
+        "image": "/images/Metals/white-1.png",
         "price": 7457
       },
       {
         "id": 54,
         "name": "Yellow Gold",
-        "image": "/images/icons/metals/Yellow Gold.png",
+        "image": "/images/Metals/yellow-2.png",
         "price": 3500,
         "color": "Yellow Gold"
       },
       {
         "id": 55,
         "name": "Rose Gold",
-        "image": "/images/icons/metals/Rose Gold.png",
+        "image": "/images/Metals/red-1.png",
         "price": 8468,
         "color": "Rose Gold"
       }

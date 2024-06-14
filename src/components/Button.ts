@@ -39,6 +39,15 @@ export class Button {
     button.classList.add("button");
     img.classList.add("img");
     span.classList.add("name");
+
+    if (this.category === "carat") {
+      button.classList.add("carat-button");
+    }
+    if (this.category === "metal") {
+      button.classList.add("ring-button");
+    }
+
+    
     let buttonClass = `${this.category}-option`;
     let imgClass = `${this.category}-img`;
     let spanClass = `${this.category}-name`;

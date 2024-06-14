@@ -23,7 +23,7 @@ async function setupViewer() {
     canvas: document.getElementById("webgi-canvas") as HTMLCanvasElement,
   });
   window.webgiViewer = viewer;
-  document.getElementById('loading-overlay')!.style.display = 'flex'; // Show loading overlay
+  // document.getElementById('loading-overlay')!.style.display = 'flex'; // Show loading overlay
 
 
   await addBasePlugins(viewer); 
@@ -43,7 +43,7 @@ export async function loadModel(model: string) {
     autoCenter: false,
     autoScale: false,
   }).finally(()=>{
-    document.getElementById('loading-overlay')!.style.display = 'none';
+    // document.getElementById('loading-overlay')!.style.display = 'none';
   });
   
 }
