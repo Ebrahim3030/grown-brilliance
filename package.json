@@ -13,10 +13,5 @@
     "typescript": "^5.2.2",
     "vite": "^5.0.8",
     "webgi": "https://dist.pixotronics.com/webgi/runtime/bundle-0.9.5.tgz"
-  },
-  "dependencies": {
-    "cors": "^2.8.5",
-    "express": "^4.18.2",
-    "node-fetch": "^3.3.2"
   }
 }
