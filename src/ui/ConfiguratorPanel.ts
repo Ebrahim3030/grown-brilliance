@@ -469,24 +469,27 @@ export class ConfiguratorPanel {
       }
     });
 
-    this.scrollBodyEl.addEventListener(
-      'scroll',
-      () => {
-        const sections = ['sec-band', 'sec-stone', 'sec-setting', 'sec-finish'];
-        const scrollTop = this.scrollBodyEl.scrollTop + 48;
-        let currentId = sections[0];
-        for (const id of sections) {
-          const el = this.root.querySelector(`#${id}`) as HTMLElement | null;
-          if (el && el.offsetTop - this.scrollBodyEl.offsetTop <= scrollTop) {
-            currentId = id;
-          }
+    const updateActiveTab = (container: HTMLElement) => {
+      const sections = ['sec-band', 'sec-stone', 'sec-setting', 'sec-finish'];
+      const scrollTop = container.scrollTop + 48;
+      let currentId = sections[0];
+      for (const id of sections) {
+        const el = this.root.querySelector(`#${id}`) as HTMLElement | null;
+        if (el && el.offsetTop - container.offsetTop <= scrollTop) {
+          currentId = id;
         }
-        this.root.querySelectorAll<HTMLElement>('.section-tab').forEach((tab) => {
-          tab.classList.toggle('is-active', tab.dataset.jump === currentId);
-        });
-      },
-      { passive: true }
-    );
+      }
+      this.root.querySelectorAll<HTMLElement>('.section-tab').forEach((tab) => {
+        tab.classList.toggle('is-active', tab.dataset.jump === currentId);
+      });
+    };
+
+    this.scrollBodyEl.addEventListener('scroll', () => updateActiveTab(this.scrollBodyEl), {
+      passive: true,
+    });
+    this.root.addEventListener('scroll', () => updateActiveTab(this.root), {
+      passive: true,
+    });
   }
 
   sync(state: ConfiguratorState): void {

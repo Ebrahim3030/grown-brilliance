@@ -1629,41 +1629,70 @@ button {
    Responsive Breakpoints
 ========================================================= */
 @media (max-width: 980px) {
+  html,
+  body {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
   .studio-shell {
     flex-direction: column;
-    height: auto;
-    min-height: 100dvh;
-    overflow-y: auto;
-    padding: 8px;
-    gap: 10px;
+    height: 100dvh;
+    overflow: hidden;
+    padding: 6px;
+    gap: 6px;
   }
 
   .studio-viewport {
-    flex: none;
-    height: 46vh;
-    min-height: 320px;
+    flex: 0 0 46dvh;
+    height: 46dvh;
+    min-height: 0;
+    border-radius: 14px;
   }
 
   .configurator-panel {
+    flex: 1 1 0;
+    min-height: 0;
     height: auto;
-    overflow: visible;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    border-radius: 14px;
+  }
+
+  .cfg-header {
+    padding: 12px 14px 10px;
   }
 
   .cfg-scroll-body {
-    overflow-y: visible;
+    flex: 0 0 auto;
+    overflow: visible;
     padding: 12px;
+    gap: 12px;
+  }
+
+  .cfg-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    padding: 10px 14px;
   }
 
   .setting-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
 
   .carat-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+  }
+
+  .carat-card {
+    padding: 7px 3px;
   }
 
   .swatch-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .modal-grid {
@@ -1676,5 +1705,68 @@ button {
 
   .vp-hide-sm {
     display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .viewport-overlay {
+    padding: 10px 12px;
+  }
+
+  .vp-brand-pill {
+    padding: 6px 10px;
+  }
+
+  .vp-spec-chip,
+  .vp-orbit-hint {
+    display: none;
+  }
+
+  .vp-icon-btn {
+    padding: 7px 10px;
+  }
+
+  .vp-camera-pills {
+    padding: 4px 6px;
+    gap: 2px;
+  }
+
+  .vp-cam-btn {
+    padding: 5px 9px;
+    font-size: 10.5px;
+  }
+
+  .cfg-title {
+    font-size: 19px;
+  }
+
+  .cfg-card {
+    padding: 13px 13px;
+    border-radius: 14px;
+  }
+
+  .setting-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .swatch-card {
+    padding: 8px 9px;
+    gap: 8px;
+  }
+
+  .cfg-price {
+    font-size: 22px;
+  }
+
+  .cfg-next-btn {
+    padding: 11px 18px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (max-width: 390px) {
+  .swatch-grid {
+    grid-template-columns: 1fr;
   }
 }
